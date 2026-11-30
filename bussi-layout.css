@@ -685,3 +685,7 @@ body { background: var(--bg); color: var(--ink); }
 
 #inbox .bussi-desk-thread .bussi-desk-thread-delivery { display:block; margin-top:3px; font-size:11px; color:#c3d1e7; }
 #inbox .bussi-desk-thread .bussi-desk-thread-delivery[data-visualizada="true"] { color:#99c9ff; }
+
+#inbox #deskModeChats91[hidden] { display:none; }
+#inbox .bussi-desk-thread.has-sent:not(.has-unread):not([aria-pressed="true"]) { opacity:.68; }
+#inbox .bussi-desk-thread.has-sent:hover,#inbox .bussi-desk-thread.has-sent:focus-visible { opacity:1; }
