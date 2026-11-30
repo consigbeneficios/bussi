@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-etiquetas91">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-perfil-whatsapp">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -306,7 +306,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div class="bussi-desk">
           <aside class="bussi-desk-list">
             <details id="deskProfile91" class="bussi-desk-sidebar-menu">
-              <summary>Meu perfil <span id="deskProfileName91"></span></summary>
+              <summary><img id="deskBusinessPhoto91" src="logo-bussi.svg" width="30" height="30" alt="" referrerpolicy="no-referrer"> Meu perfil <span id="deskProfileName91"></span></summary>
+              <div class="bussi-desk-business-profile">
+                <strong id="deskBusinessName91">Perfil comercial do WhatsApp</strong>
+                <p id="deskBusinessDetails91"></p>
+                <button id="deskSyncBusiness91" class="btn ghost" type="button">Sincronizar com WhatsApp</button>
+                <p id="deskBusinessStatus91" role="status"></p>
+              </div>
               <form id="deskProfileForm91">
                 <label>Nome no Atendimento <input id="deskProfileInput91" maxlength="80" autocomplete="off"></label>
                 <label>Assinatura para respostas <input id="deskSignature91" maxlength="160" autocomplete="off"></label>
@@ -342,7 +348,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <section class="bussi-desk-conversation" aria-labelledby="bussiDeskContact">
             <div class="bussi-desk-contact">
               <button class="btn ghost" type="button" id="bussiDeskBack" aria-label="Voltar às conversas">‹</button>
-              <img src="logo-bussi.svg" width="36" height="36" alt="">
+              <span id="deskContactAvatar91" class="bussi-desk-avatar" aria-hidden="true">•</span>
               <div><h3 id="bussiDeskContact">Selecione uma conversa</h3><p id="bussiDeskPhone"></p></div>
               <span id="bussiDeskWindow"></span>
               <div id="deskClientInfo91" class="bussi-desk-client-info" hidden>
@@ -1120,7 +1126,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-etiquetas91"></script>
+<script src="bussi-desk.js?v=20261130-perfil-whatsapp"></script>
 <script src="bussi-nitro.js?v=20261130-etiquetas91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
