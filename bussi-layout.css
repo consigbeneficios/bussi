@@ -698,3 +698,6 @@ body { background: var(--bg); color: var(--ink); }
 
 .bussi-desk-filterbar [data-desk-filter="respondeu"] span { background:#c5a3ff; }
 .bussi-desk-filterbar [data-desk-filter="mensagem_enviada"] span { background:#67d7ea; }
+
+.bussi-desk-filterbar [data-desk-filter="recebida_em_aberto"] span { background:#80dfaf; }
+.bussi-desk-filterbar [data-desk-filter="mensagem_com_erro"] span { background:#ff8794; }
