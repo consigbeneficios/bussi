@@ -31,7 +31,7 @@
   const tools91 = $("bussiDeskTools91");
   const quick91 = $("bussiDeskQuick91"), file91 = $("bussiDeskFile91"), record91 = $("bussiDeskRecord91");
   const sendFile91 = $("bussiDeskSendFile91"), loadModels91 = $("bussiDeskLoadModels91");
-  const models91 = $("bussiDeskModels91");
+  const models91 = $("bussiDeskModels91"), modelButtons91 = $("deskModelButtons91");
   const sendModel91 = $("bussiDeskSendModel91"), toolsStatus91 = $("bussiDeskToolsStatus91");
   const modelsByKey91 = new Map();
   const modelFields91 = $("deskModelFields91");
@@ -202,10 +202,23 @@
         if (contact91() !== phone) return;
         models91.replaceChildren(new Option("Selecionar modelo",""));
         modelsByKey91.clear();
+        modelButtons91.replaceChildren();
         for (const model of modelos) {
           modelsByKey91.set(model.key,model);
           const state = ({APPROVED:"Aprovado",PENDING:"Em análise",REJECTED:"Recusado",PAUSED:"Pausado",DISABLED:"Desativado"})[model.status] || model.status;
           models91.add(new Option(model.name+" · "+model.language+" · "+state,model.key));
+          const modelButton = document.createElement("button");
+          modelButton.type = "button";
+          modelButton.className = "btn ghost";
+          modelButton.textContent = model.name;
+          modelButton.title = model.language+" · "+state;
+          modelButton.dataset.modelo = model.key;
+          modelButton.setAttribute("aria-pressed","false");
+          modelButton.onclick = () => {
+            models91.value = model.key;
+            models91.dispatchEvent(new Event("change"));
+          };
+          modelButtons91.append(modelButton);
         }
         models91.dispatchEvent(new Event("change"));
         toolsStatus91.textContent = modelos.length ? modelos.length+" modelo(s) na conta do 91." : "Nenhum modelo encontrado na Meta.";
@@ -215,6 +228,7 @@
     let previewSequence91 = 0;
     models91.onchange = async () => {
       const sequence = ++previewSequence91;
+      for (const button of modelButtons91.children) button.setAttribute("aria-pressed",String(button.dataset.modelo === models91.value));
       const model = modelsByKey91.get(models91.value);
       modelFields91.replaceChildren();
       modelOffer91.hidden = model?.destination !== "oferta";
@@ -534,9 +548,35 @@
     } finally {offerSend91.disabled = false;}
   };
 
+  const confirmDirect91 = $("deskConfirmDirect91"), confirmPanel91 = $("deskConfirmPreview91"), confirmText91 = $("deskConfirmText91");
+  let confirmPhone91 = "", confirmSeq91 = 0;
+  function hideConfirmation91() {
+    ++confirmSeq91;
+    confirmPanel91.hidden = true;
+    confirmDirect91.setAttribute("aria-expanded","false");
+  }
+  confirmDirect91.onclick = async () => {
+    if (!confirmPanel91.hidden) {hideConfirmation91();return;}
+    const phone = contact91();
+    if (!phone) return;
+    const sequence = ++confirmSeq91;
+    const registration = directory91.find(row => row.telefone === phone);
+    confirmPanel91.hidden = false;
+    confirmDirect91.setAttribute("aria-expanded","true");
+    confirmText91.textContent = "Conferindo os dados da parcela…";
+    try {
+      const result = await api({action:"atendimento_previa_conferencia",telefone:phone,contrato:registration?.contrato || ""});
+      if (sequence !== confirmSeq91 || contact91() !== phone) return;
+      confirmText91.textContent = [result.preview,result.contrato ? "Contrato "+result.contrato : ""].filter(Boolean).join("\n\n");
+    } catch (error) {
+      if (sequence === confirmSeq91 && contact91() === phone) confirmText91.textContent = error.message;
+    }
+  };
+
   function renderClientInfo91() {
     const phone = contact91();
     clientInfo91.hidden = !phone;
+    if (phone !== confirmPhone91) {confirmPhone91 = phone;hideConfirmation91();}
     if (preparedOffer91 && preparedOffer91.telefone !== phone) closeDirectOffer91();
     if (!phone) return;
     const state = labels91.get(phone) || {};
@@ -550,6 +590,7 @@
     const registration = directory91.find(contact => contact.telefone === phone);
     const offer = registration?.oferta;
     offerToggle91.hidden = !offer || Boolean(state.oferta);
+    confirmDirect91.hidden = !offer && state.oferta !== "aceito";
     clientPhotoButton91.hidden = false;
     clientData91.textContent = [registration?.contrato ? "Contrato "+registration.contrato : "",registration?.email].filter(Boolean).join(" · ");
     $("deskClientInvoice91").textContent = !organizationLoaded91 ? "Consultando fatura…" : state.numero

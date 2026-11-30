@@ -669,3 +669,9 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-direct-offer[hidden] { display:none; }
 .bussi-desk-direct-offer p { flex-basis:100%; color:#e0eaff; }
 .bussi-desk-direct-offer p:empty { display:none; }
+
+.nav button[data-view="campaigns"][hidden], #inbox [data-desk-view="campaigns"][hidden], #bussiDeskModels91[hidden], .bussi-desk-confirm-preview[hidden] { display:none; }
+.bussi-desk-model-buttons { flex-basis:100%; display:flex; flex-wrap:wrap; gap:5px; }
+#inbox .bussi-desk-model-buttons .btn[aria-pressed="true"] { border-color:#86a9d4; background:#344760; }
+.bussi-desk-confirm-preview { flex-basis:100%; padding:9px; border:1px solid #4d607b; border-radius:8px; background:#222d3d; }
+#deskConfirmText91 { white-space:pre-wrap; overflow-wrap:anywhere; }

@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-oferta-preenchida">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-conferencia-direta">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -182,7 +182,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <button class="active" data-view="dashboard">Visão geral</button>
     <button data-view="crm">CRM / Clientes</button>
     <button data-view="inbox">Atendimento</button>
-    <button data-view="campaigns">Campanhas</button>
+    <button data-view="campaigns" hidden>Campanhas</button>
     <button data-view="charges">Faturas e Pix</button>
     <button data-view="integrations">Integrações</button>
     <button data-view="settings">Configurações</button>
@@ -284,7 +284,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           </div>
           <div class="toolbar bussi-desk-shortcuts" aria-label="Atalhos do Bussi">
             <button class="btn ghost" type="button" data-desk-view="crm">Clientes</button>
-            <button class="btn ghost" type="button" data-desk-view="campaigns">Campanhas</button>
+            <button class="btn ghost" type="button" data-desk-view="campaigns" hidden>Campanhas</button>
             <button class="btn ghost" type="button" id="showJanuaryDesk" aria-controls="bussiDeskJanuary" aria-expanded="false">Oferta de janeiro</button>
             <button class="btn ghost" type="button" data-desk-view="charges">Faturas e Pix</button>
             <button class="btn ghost" type="button" id="bussiDeskRefresh">Atualizar</button>
@@ -388,6 +388,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 </div></details>
                 <button id="deskManualInvoice91" class="btn primary" type="button" hidden>Gerar fatura manual</button>
                 <button id="deskPrepareOffer91" class="btn primary" type="button" aria-controls="deskDirectOffer91" aria-expanded="false" hidden>Preparar oferta</button>
+                <button id="deskConfirmDirect91" class="btn ghost" type="button" aria-controls="deskConfirmPreview91" aria-expanded="false" hidden>Conferir dados</button>
                 <button id="deskActivityToggle91" class="btn ghost" type="button" aria-controls="deskActivity91" aria-expanded="false" hidden>Atividade</button>
                 <button id="deskUseSignature91" class="btn ghost" type="button" hidden>Inserir assinatura</button>
                 </div>
@@ -396,6 +397,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
                   <p id="deskDirectOfferStatus91" role="status"></p>
                   <button id="deskDirectOfferSend91" class="btn primary" type="button">Enviar oferta de janeiro</button>
                   <button id="deskDirectOfferCancel91" class="btn ghost" type="button">Cancelar</button>
+                </div>
+                <div id="deskConfirmPreview91" class="bussi-desk-confirm-preview" hidden>
+                  <p id="deskConfirmText91" role="status"></p>
                 </div>
                 <ol id="deskActivity91" class="bussi-desk-activity" aria-label="Atividade da oferta" hidden></ol>
                 <div id="deskManualResult91" class="bussi-desk-invoice-result" hidden>
@@ -434,7 +438,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button id="bussiDeskSendFile91" class="btn primary" type="button">Enviar anexo</button>
               </div>
               <div id="deskModelsPanel91" class="bussi-desk-actionpanel" hidden><button id="bussiDeskLoadModels91" class="btn ghost" type="button">Atualizar modelos</button>
-                <label>Modelo <select id="bussiDeskModels91" class="bussi-desk-select"><option value="">Selecionar modelo</option></select></label>
+                <select id="bussiDeskModels91" hidden aria-label="Modelo"><option value=""></option></select>
+                <div id="deskModelButtons91" class="bussi-desk-model-buttons" role="group" aria-label="Modelos disponíveis"></div>
                 <p id="deskModelPreview91" style="white-space:pre-wrap;flex-basis:100%;margin:0"></p>
                 <div class="toolbar" id="deskModelFields91"></div>
                 <button id="deskModelOffer91" class="btn ghost" type="button" hidden>Abrir oferta de janeiro</button>
@@ -1182,7 +1187,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-previa-conferencia"></script>
+<script src="bussi-desk.js?v=20261130-conferencia-direta"></script>
 <script src="bussi-nitro.js?v=20261130-mensagens91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
