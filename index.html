@@ -311,6 +311,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <div class="bussi-desk-empty-wrap"><p id="bussiDeskEmpty">Escolha um contato na lista para ler e responder.</p></div>
               <div id="bussiDeskMessages" role="log" aria-label="Mensagens da conversa" aria-live="polite"></div>
             </div>
+            <details id="bussiDeskTools91" hidden>
+              <summary>Ferramentas do WhatsApp</summary>
+              <div class="toolbar">
+                <label>Resposta rápida <select id="bussiDeskQuick91">
+                  <option value="">Selecionar</option>
+                  <option value="Olá! Como posso ajudar?">Saudação</option>
+                  <option value="Vou conferir os dados da sua parcela e retorno por aqui.">Conferir parcela</option>
+                  <option value="Obrigado pelo contato. Se precisar de ajuda, seguimos à disposição.">Encerrar atendimento</option>
+                </select></label>
+                <label>Anexo ou áudio (até 4 MB) <input id="bussiDeskFile91" type="file" accept="image/jpeg,image/png,application/pdf,video/mp4,audio/mpeg,audio/mp4,audio/aac,audio/amr,audio/ogg"></label>
+                <button id="bussiDeskRecord91" class="btn ghost" type="button">Gravar áudio</button>
+                <button id="bussiDeskSendFile91" class="btn ghost" type="button">Enviar anexo</button>
+              </div>
+              <div class="toolbar">
+                <button id="bussiDeskLoadModels91" class="btn ghost" type="button">Consultar modelos aprovados</button>
+                <label>Modelo <select id="bussiDeskModels91"><option value="">Selecionar modelo</option></select></label>
+                <label><input id="bussiDeskConsent91" type="checkbox"> Contato autorizado</label>
+                <button id="bussiDeskSendModel91" class="btn ghost" type="button">Enviar modelo</button>
+              </div>
+              <p id="bussiDeskToolsStatus91" role="status"></p>
+            </details>
             <form id="bussiDeskComposer" class="bussi-desk-composer">
               <label for="bussiDeskText">Mensagem</label>
               <div class="bussi-desk-compose-row">
@@ -1066,7 +1087,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261124-novus-consulta"></script>
+<script src="bussi-desk.js?v=20261130-whatsapp-ferramentas"></script>
 <script src="bussi-nitro.js?v=20261130-meta91-confirmacao"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
