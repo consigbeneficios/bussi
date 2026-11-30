@@ -244,7 +244,16 @@
   }
 
   const directoryPanel91 = $("deskDirectory91");
-  const directoryFilter91 = $("deskContactFilter91");
+  const directoryFilters91 = $("deskContactFilters91");
+  const filterButtons91 = [...directoryFilters91.querySelectorAll("[data-desk-filter]")];
+  const contract91 = $("deskContract91");
+  const invoice91 = $("deskManualInvoice91");
+  const invoiceResult91 = $("deskManualResult91");
+  const invoiceUrl91 = $("deskManualUrl91");
+  const invoiceStatus91 = $("deskManualStatus91");
+  const profileAbout91 = $("deskProfileAbout91");
+  const profileFile91 = $("deskProfileFile91");
+  let selectedFilter91 = "", invoicePhone91 = "", metaPhoto91 = "";
   const directoryModeButton91 = $("deskModeContacts91");
   const chatsModeButton91 = $("deskModeChats91");
   const clientInfo91 = $("deskClientInfo91");
@@ -255,10 +264,15 @@
   const signature91 = $("deskSignature91");
   const addSignature91 = $("deskUseSignature91");
   const profileStatus91 = $("deskProfileStatus91");
-  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",aprovado:"Aprovado",encerrado:"Encerrado",pago:"Pago"};
+  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
   const money91 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   let directory91 = [], labels91 = new Map(), profile91 = {}, directoryMode91 = false, organizationBusy91 = false, organizationLoaded91 = false;
-  try {directoryFilter91.value = localStorage.getItem("bussi.desk91.label") || "";} catch {}
+  try {selectedFilter91 = localStorage.getItem("bussi.desk91.label") || "";} catch {}
+  if (!filterButtons91.some(button => button.dataset.deskFilter === selectedFilter91)) selectedFilter91 = "";
+  function paintFilters91() {
+    directoryFilters91.hidden = !directoryMode91;
+    filterButtons91.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.deskFilter === selectedFilter91)));
+  }
 
   const businessPhoto91 = $("deskBusinessPhoto91");
   const businessSync91 = $("deskSyncBusiness91");
@@ -277,7 +291,8 @@
       $("deskBusinessName91").textContent = profile.nome || "Perfil comercial do WhatsApp";
       $("deskBusinessDetails91").textContent = [profile.telefone,profile.sobre,profile.descricao,profile.endereco,profile.email,...profile.sites]
         .filter(Boolean).join("\n");
-      businessPhoto91.src = profile.foto || "logo-bussi.svg";
+      metaPhoto91 = profile.foto || "";
+      businessPhoto91.src = profile91.foto || metaPhoto91 || "logo-bussi.svg";
       businessStatus91.textContent = profile.foto ? "Perfil sincronizado com a Meta." : "Perfil sincronizado. A Meta não retornou uma foto.";
     } catch (error) {
       businessStatus91.textContent = error.message;
@@ -305,10 +320,11 @@
   function labelsFor91(contact) {
     const state = labels91.get(contact.telefone) || {};
     const labels = [];
-    if (organizationLoaded91 && contact.oferta && !state.oferta && !state.encerrado) labels.push("pronto");
+    if (organizationLoaded91 && contact.oferta && !state.oferta && !state.encerrado && !state.fechado && !state.pago) labels.push("pronto");
     if (state.oferta === "aceito") labels.push("enviado");
     if (state.aprovado) labels.push("aprovado");
     if (state.encerrado) labels.push("encerrado");
+    if (state.fechado || state.pago) labels.push("fechado");
     if (state.pago) labels.push("pago");
     return labels;
   }
@@ -329,6 +345,16 @@
         : "Cadastro sem oferta elegível";
     startSelected91.hidden = !directoryMode91;
     closeSelected91.hidden = !organizationLoaded91;
+    contract91.hidden = !organizationLoaded91;
+    contract91.textContent = state.fechado ? "Reabrir contrato" : "Fechar contrato";
+    invoice91.hidden = !offer;
+    invoice91.textContent = state.numero ? "Obter link da fatura" : "Gerar fatura manual";
+    if (invoicePhone91 !== phone) {
+      invoicePhone91 = phone;
+      invoiceResult91.hidden = true;
+      invoiceUrl91.value = "";
+      invoiceStatus91.textContent = "";
+    }
     closeSelected91.textContent = state.encerrado ? "Reabrir atendimento" : "Encerrar atendimento";
     addSignature91.hidden = !profile91.assinatura || !canReply;
   }
@@ -341,10 +367,12 @@
       labels91 = new Map(result.contatos.map(state => [state.telefone,state]));
       organizationLoaded91 = true;
       profile91 = result.perfil;
+      businessPhoto91.src = profile91.foto || metaPhoto91 || "logo-bussi.svg";
       $("deskProfileName91").textContent = profile91.nome ? " · "+profile91.nome : "";
       if (!profileForm91.contains(document.activeElement) && !$("deskProfile91").open) {
         profileName91.value = profile91.nome || "";
         signature91.value = profile91.assinatura || "";
+        profileAbout91.value = profile91.status || "";
       }
       renderContacts();
       renderClientInfo91();
@@ -356,7 +384,7 @@
   function setDirectoryMode91(enabled) {
     directoryMode91 = enabled;
     try {localStorage.setItem("bussi.desk91.directory",String(enabled));} catch {}
-    directoryFilter91.hidden = !enabled;
+    paintFilters91();
     directoryModeButton91.setAttribute("aria-pressed",String(enabled));
     chatsModeButton91.setAttribute("aria-pressed",String(!enabled));
     more.hidden = true;
@@ -366,8 +394,11 @@
 
   directoryModeButton91.onclick = () => setDirectoryMode91(true);
   chatsModeButton91.onclick = () => setDirectoryMode91(false);
-  directoryFilter91.onchange = () => {
-    try {localStorage.setItem("bussi.desk91.label",directoryFilter91.value);} catch {}
+  for (const button of filterButtons91) button.onclick = () => {
+    const label = button.dataset.deskFilter;
+    selectedFilter91 = selectedFilter91 === label ? "" : label;
+    try {localStorage.setItem("bussi.desk91.label",selectedFilter91);} catch {}
+    paintFilters91();
     renderContacts();
   };
   $("deskProfile91").addEventListener("toggle",() => {
@@ -375,14 +406,26 @@
     void syncBusiness91();
     profileName91.value = profile91.nome || "";
     signature91.value = profile91.assinatura || "";
+    profileAbout91.value = profile91.status || "";
   });
   profileForm91.onsubmit = async event => {
     event.preventDefault();
     if (provider.value !== "meta91" || !api) {profileStatus91.textContent = "Selecione o canal 91.";return;}
     try {
       const nome = profileName91.value.trim(), assinatura = signature91.value.trim();
-      await api({action:"atendimento_perfil",nome,assinatura});
-      profile91 = {nome,assinatura};
+      const status = profileAbout91.value.trim();
+      const file = profileFile91.files[0];
+      let foto;
+      if (file) {
+        if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 250 * 1024) {
+          throw Error("Use uma foto JPG, PNG ou WebP de até 250 KB.");
+        }
+        foto = "data:"+file.type+";base64,"+await mediaBase64(file);
+      }
+      await api({action:"atendimento_perfil",nome,assinatura,status,...(foto ? {foto} : {})});
+      profile91 = {...profile91,nome,assinatura,status,...(foto ? {foto} : {})};
+      businessPhoto91.src = profile91.foto || metaPhoto91 || "logo-bussi.svg";
+      profileFile91.value = "";
       $("deskProfileName91").textContent = nome ? " · "+nome : "";
       profileStatus91.textContent = "Perfil salvo.";
       renderClientInfo91();
@@ -411,6 +454,42 @@
     finally {closeSelected91.disabled = false;}
   };
 
+  contract91.onclick = async () => {
+    const phone = contact91();
+    if (!phone) return;
+    contract91.disabled = true;
+    try {
+      await api({action:labels91.get(phone)?.fechado ? "atendimento_contrato_reabrir" : "atendimento_contrato_fechar",telefone:phone});
+      await refreshOrganization91();
+    } catch (error) {note.textContent = error.message;}
+    finally {contract91.disabled = false;}
+  };
+
+  invoice91.onclick = async () => {
+    const phone = contact91();
+    const offer = directory91.find(contact => contact.telefone === phone)?.oferta;
+    if (!offer) return;
+    invoice91.disabled = true;
+    invoiceResult91.hidden = false;
+    invoiceUrl91.value = "";
+    $("deskCopyInvoice91").disabled = true;
+    invoiceStatus91.textContent = "Consultando fatura…";
+    try {
+      const result = await api({action:"atendimento_fatura_manual",telefone:phone,contrato:offer.contrato});
+      if (contact91() !== phone) return;
+      invoiceUrl91.value = result.url;
+      $("deskCopyInvoice91").disabled = false;
+      invoiceStatus91.textContent = result.existente ? "Link da fatura existente." : "Fatura gerada. Copie o link para encaminhar.";
+      await refreshOrganization91();
+    } catch (error) {if (contact91() === phone) invoiceStatus91.textContent = error.message;}
+    finally {invoice91.disabled = false;}
+  };
+  $("deskCopyInvoice91").onclick = async () => {
+    if (!invoiceUrl91.value) return;
+    try {await navigator.clipboard.writeText(invoiceUrl91.value);invoiceStatus91.textContent = "Link copiado.";}
+    catch {invoiceUrl91.focus();invoiceUrl91.select();invoiceStatus91.textContent = "Copie o link selecionado.";}
+  };
+
   function initials(name) {
     const words = name.trim().split(/\s+/);
     return /^[+\d]+$/.test(name) ? name.slice(-2) : words.slice(0,2).map(word => Array.from(word)[0]).join("").toUpperCase();
@@ -419,7 +498,7 @@
   function renderContacts() {
     threadBox.replaceChildren();
     const query = search.value.trim().toLocaleLowerCase("pt-BR");
-    const selectedLabel = directoryFilter91.value;
+    const selectedLabel = selectedFilter91;
     const rows = directoryMode91 && provider.value === "meta91" ? directory91.filter(contact =>
       (!query || contact.nome.toLocaleLowerCase("pt-BR").includes(query) || contact.telefone.includes(query)) &&
       (!selectedLabel || labelsFor91(contact).includes(selectedLabel))) : contacts;
@@ -599,7 +678,7 @@
       localStorage.setItem("bussi.desk.provider",provider.value);
       directoryMode91 = provider.value === "meta91" && localStorage.getItem("bussi.desk91.directory") === "true";
     } catch {}
-    directoryFilter91.hidden = !directoryMode91;
+    paintFilters91();
     directoryModeButton91.setAttribute("aria-pressed",String(directoryMode91));
     chatsModeButton91.setAttribute("aria-pressed",String(!directoryMode91));
     selected = null;
