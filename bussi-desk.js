@@ -246,6 +246,26 @@
   const directoryPanel91 = $("deskDirectory91");
   const directoryFilters91 = $("deskContactFilters91");
   const folder91 = $("deskChatFolder91");
+  const folderButtons91 = $("deskFoldersButtons91");
+  const folderItems91 = [...folderButtons91.querySelectorAll("[data-desk-folder]")];
+  const onlineBadge91 = $("deskOnline91"), onlineLabel91 = $("deskOnlineLabel91");
+  let lastDeskSync91 = 0;
+  function paintConnection91(state) {
+    const direct = provider.value === "meta91";
+    $("deskChannelNumber91").textContent = direct ? "(91) 92012-9392" : "Novus CRM";
+    onlineBadge91.hidden = !direct;
+    onlineBadge91.dataset.state = state;
+    onlineLabel91.textContent = state === "online" ? "BUSSI online" : state === "offline" ? "Sem conexão" : "Conectando ao BUSSI";
+    onlineBadge91.title = lastDeskSync91 ? "Última sincronização: "+shortTime.format(new Date(lastDeskSync91))+" (Brasília)" : "";
+  }
+  function paintFolders91() {
+    folderButtons91.hidden = directoryMode91;
+    folderItems91.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.deskFolder === folder91.value)));
+  }
+  for (const button of folderItems91) button.onclick = () => {
+    folder91.value = button.dataset.deskFolder;
+    setDirectoryMode91(false);
+  };
   const archive91 = $("deskArchive91"), trash91 = $("deskTrash91"), restore91 = $("deskRestore91");
   let folderAction91 = false;
   const filterButtons91 = [...directoryFilters91.querySelectorAll("[data-desk-filter]")];
@@ -499,6 +519,8 @@
     organizationBusy91 = true;
     try {
       const result = await api({action:"atendimento_organizacao"});
+      lastDeskSync91 = Date.now();
+      paintConnection91("online");
       labels91 = new Map(result.contatos.map(state => [state.telefone,state]));
       organizationLoaded91 = true;
       profile91 = result.perfil;
@@ -512,6 +534,7 @@
       renderContacts();
       renderClientInfo91();
     } catch (error) {
+      paintConnection91("offline");
       if (!organizationLoaded91) $("bussiDeskListStatus").textContent = error.message;
     } finally {organizationBusy91 = false;}
   }
@@ -520,7 +543,7 @@
     directoryMode91 = enabled;
     try {localStorage.setItem("bussi.desk91.directory",String(enabled));} catch {}
     paintFilters91();
-    folder91.hidden = directoryMode91;
+    paintFolders91();
     directoryModeButton91.setAttribute("aria-pressed",String(enabled));
     chatsModeButton91.setAttribute("aria-pressed",String(!enabled));
     more.hidden = true;
@@ -626,7 +649,8 @@
     catch {invoiceUrl91.focus();invoiceUrl91.select();invoiceStatus91.textContent = "Copie o link selecionado.";}
   };
 
-  folder91.onchange = () => setDirectoryMode91(false);
+  window.addEventListener("offline",() => paintConnection91("offline"));
+  window.addEventListener("online",() => {paintConnection91("pending");void refreshOrganization91();});
   for (const [button, action, message] of [
     [archive91,"atendimento_arquivar","Conversa arquivada."],
     [trash91,"atendimento_lixeira","Conversa movida para a lixeira."],
@@ -942,6 +966,7 @@
   provider.addEventListener("change", () => {
     ++historySeq;
     directoryPanel91.hidden = provider.value !== "meta91";
+    paintConnection91(lastDeskSync91 && Date.now()-lastDeskSync91 < 20000 ? "online" : "pending");
     $("deskProfile91").hidden = provider.value !== "meta91";
     directoryMode91 = false;
     try {

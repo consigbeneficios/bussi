@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-editar-responder">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-canal-online">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -275,7 +275,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <section class="view" id="inbox">
       <div class="section bussi-desk-section">
         <div class="sectionhead bussi-desk-toolbar">
-          <div><h2>Atendimento WhatsApp</h2></div>
+          <div class="bussi-desk-identity">
+            <h2>Atendimento WhatsApp</h2>
+            <div class="bussi-desk-channel-status">
+              <span id="deskChannelNumber91">(91) 92012-9392</span>
+              <span id="deskOnline91" class="bussi-desk-online" data-state="pending" role="status"><span></span><span id="deskOnlineLabel91">Conectando ao BUSSI</span></span>
+            </div>
+          </div>
           <div class="toolbar bussi-desk-shortcuts" aria-label="Atalhos do Bussi">
             <button class="btn ghost" type="button" data-desk-view="crm">Clientes</button>
             <button class="btn ghost" type="button" data-desk-view="campaigns">Campanhas</button>
@@ -328,7 +334,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button class="btn ghost" id="deskModeChats91" type="button" aria-pressed="true">Conversas</button>
                 <button class="btn ghost" id="deskModeContacts91" type="button" aria-pressed="false">Contatos e etiquetas</button>
               </div>
-              <select id="deskChatFolder91" aria-label="Pasta de conversas">
+              <div id="deskFoldersButtons91" class="bussi-desk-segments" role="group" aria-label="Pastas de conversas">
+                <button type="button" data-desk-folder="ativa" aria-pressed="true">Ativas</button>
+                <button type="button" data-desk-folder="arquivar" aria-pressed="false">Arquivadas</button>
+                <button type="button" data-desk-folder="lixeira" aria-pressed="false">Lixeira</button>
+              </div>
+              <select id="deskChatFolder91" aria-label="Pasta de conversas" hidden>
                 <option value="ativa">Conversas ativas</option>
                 <option value="arquivar">Arquivadas</option>
                 <option value="lixeira">Lixeira</option>
@@ -1163,7 +1174,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-editar-responder"></script>
+<script src="bussi-desk.js?v=20261130-canal-online"></script>
 <script src="bussi-nitro.js?v=20261130-mensagens91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>

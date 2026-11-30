@@ -618,3 +618,26 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-message-context p { margin:3px 0 0; font-size:12px; overflow-wrap:anywhere; }
 .bussi-desk-message-context textarea { flex:1 1 100%; min-width:0; padding:6px; border:1px solid #54637b; border-radius:6px; background:#161e2a; color:#f2f5fa; }
 .bussi-desk-bubble blockquote { margin:0 0 6px; padding:4px 7px; border-left:2px solid #9fbded; background:#18223055; font-size:12px; overflow-wrap:anywhere; }
+
+/* Cabeçalho e navegação do Atendimento */
+#inbox .bussi-desk-toolbar { padding:12px 15px; border:1px solid #3c4555; border-radius:14px; background:#202733; }
+#inbox .bussi-desk-identity { display:grid; gap:7px; min-width:0; }
+#inbox .bussi-desk-identity h2 { margin:0; line-height:1.2; }
+.bussi-desk-channel-status { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12px; color:#d9e5f6; }
+#deskChannelNumber91 { font-variant-numeric:tabular-nums; font-weight:650; }
+.bussi-desk-online { display:inline-flex; gap:6px; align-items:center; padding:3px 8px; border:1px solid #5a5669; border-radius:40px; background:#2c3240; }
+.bussi-desk-online[hidden], .bussi-desk-segments[hidden], #deskChatFolder91[hidden] { display:none; }
+.bussi-desk-online > span:first-child { width:7px; height:7px; border-radius:50%; background:#eec77a; }
+.bussi-desk-online[data-state="online"] { color:#c7f5df; border-color:#437458; background:#20362e; }
+.bussi-desk-online[data-state="online"] > span:first-child { background:#70e2a6; box-shadow:0 0 7px #65d8a177; }
+.bussi-desk-online[data-state="offline"] > span:first-child { background:#ff8998; }
+#inbox .bussi-desk-shortcuts .btn { min-height:34px; border-radius:9px; }
+#inbox .bussi-desk-list { padding:12px; }
+#inbox .bussi-desk-list-header { margin:10px 0 5px; gap:8px; flex-wrap:wrap; }
+#inbox .bussi-desk-list-header label { color:#c5cfde; font-size:11px; }
+#inbox .bussi-desk-list-header select { min-width:0; }
+.bussi-desk-segments { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin-top:8px; padding:3px; border:1px solid #454f60; border-radius:10px; background:#181d27; }
+.bussi-desk-segments button { min-height:30px; padding:4px; border:1px solid transparent; border-radius:7px; background:transparent; color:#d6deeb; cursor:pointer; font:inherit; font-size:11px; }
+.bussi-desk-segments button:is(:hover,[aria-pressed="true"]) { border-color:#596d89; background:#314259; color:#f2f6ff; }
+#inbox .bussi-desk-thread { margin-block:2px; }
+@media(max-width:650px){ #inbox .bussi-desk-toolbar { padding:9px 10px; } #inbox .bussi-desk-shortcuts .btn { min-height:32px; } }
