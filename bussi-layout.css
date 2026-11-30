@@ -522,3 +522,10 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-client-info[hidden], .bussi-desk-sidebar-menu[hidden], #deskContactFilter91[hidden] { display: none; }
 .bussi-desk-client-info p { font-size: 12px; margin: 0; }
 .bussi-desk-client-info .btn { font-size: 12px; padding: 5px 8px; }
+
+#deskProfile91 summary { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+#deskBusinessPhoto91 { border-radius:50%; object-fit:cover; background:#161318; }
+.bussi-desk-business-profile { display:grid; gap:6px; margin-top:8px; padding-bottom:8px; border-bottom:1px solid #493844; font-size:12px; }
+.bussi-desk-business-profile p { margin:0; white-space:pre-line; overflow-wrap:anywhere; }
+.bussi-desk-business-profile p:empty { display:none; }
+.bussi-desk-business-profile .btn { justify-self:start; }
