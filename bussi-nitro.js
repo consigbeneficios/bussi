@@ -40,7 +40,14 @@
     return data;
   }
 
-  window.BussiDesk?.setConnection(body => api("/functions/v1/bussi-whatsapp", body));
+  const deskProvider = $("bussiDeskProvider");
+  if (deskProvider) {
+    deskProvider.add(new Option("Meta direta · (91) 92012-9392", "meta91"));
+    window.BussiDesk?.setConnection(body => {
+      const endpoint = deskProvider.value === "meta91" ? "bussi-whatsapp-91" : "bussi-whatsapp";
+      return api("/functions/v1/" + endpoint, body);
+    });
+  }
   window.BussiClientStages?.setFixturesLoader(() => api("/functions/v1/bussi-whatsapp",{action:"clientes_teste"}));
   window.BussiClientStages?.setLoader(() => api("/functions/v1/bussi-whatsapp", {action:"etapas_clientes"}));
   const novusCheck = $("checkNovus");
