@@ -364,6 +364,29 @@ button:disabled{opacity:.5;cursor:not-allowed}
             </div>
           </figure>
         </div>
+          <section class="bussi-campaign-send" aria-labelledby="bussiJanuaryTitle">
+            <div class="sectionhead">
+              <div><h3 id="bussiJanuaryTitle">WhatsApp · (91) 92012-9392</h3><p>Campanha de janeiro · 50% de desconto</p></div>
+              <button class="btn ghost" id="openJanuaryDesk" type="button">Abrir caixa do 91</button>
+            </div>
+            <ol>
+              <li>Envie a oferta ao cliente selecionado.</li>
+              <li>Quando o cliente tocar em <strong>Eu quero</strong>, o BUSSI envia os dados da parcela.</li>
+              <li>O cliente pode <strong>Gerar fatura</strong> ou <strong>Falar com atendente</strong>.</li>
+            </ol>
+            <div class="field"><label for="januaryRecipient">Cliente da campanha</label><select id="januaryRecipient"><option value="">Selecione um cliente</option></select></div>
+            <div class="toolbar">
+              <button class="btn ghost" id="checkJanuaryModels" type="button">Verificar modelos</button>
+              <button class="btn primary" id="sendJanuaryOffer" type="button" disabled>Enviar oferta de janeiro</button>
+              <button class="btn ghost" id="refreshJanuaryFlow" type="button">Atualizar acompanhamento</button>
+            </div>
+            <p id="januaryStatus" role="status" aria-live="polite"></p>
+            <div class="tablewrap"><table class="table">
+              <caption>Acompanhamento das últimas 50 ofertas de janeiro</caption>
+              <thead><tr><th>Cliente</th><th>Oferta</th><th>Confirmação</th><th>Fatura</th><th>Atendimento</th></tr></thead>
+              <tbody id="januaryRows"></tbody>
+            </table></div>
+          </section>
           <details class="bussi-campaign-settings"><summary>Configuração e testes da campanha</summary>
           <div class="bussi-campaign-controls">
             <section class="bussi-campaign-send" aria-labelledby="bussiCampaignSendTitle">
@@ -1043,7 +1066,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
 <script src="bussi-desk.js?v=20261124-novus-consulta"></script>
-<script src="bussi-nitro.js?v=20261130-meta91"></script>
+<script src="bussi-nitro.js?v=20261130-meta91-janeiro"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
 </html>
