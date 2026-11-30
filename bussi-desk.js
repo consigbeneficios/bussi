@@ -33,6 +33,10 @@
   const sendFile91 = $("bussiDeskSendFile91"), loadModels91 = $("bussiDeskLoadModels91");
   const models91 = $("bussiDeskModels91"), consent91 = $("bussiDeskConsent91");
   const sendModel91 = $("bussiDeskSendModel91"), toolsStatus91 = $("bussiDeskToolsStatus91");
+  const modelsByKey91 = new Map();
+  const modelFields91 = $("deskModelFields91");
+  const modelPreview91 = $("deskModelPreview91");
+  const modelOffer91 = $("deskModelOffer91");
   let attachment91, recorder91, toolsContact91;
   const maxMedia91 = 4 * 1024 * 1024;
   const recordingType91 = ["audio/mp4","audio/ogg;codecs=opus"]
@@ -58,7 +62,8 @@
     record91.title = recordingType91 ? "" : "Use um arquivo de áudio neste navegador.";
     sendFile91.disabled = file91.disabled || !attachment91 || recorder91?.state === "recording";
     loadModels91.disabled = !phone || sending;
-    sendModel91.disabled = loadModels91.disabled || !models91.value || !consent91.checked;
+    sendModel91.disabled = loadModels91.disabled || !modelsByKey91.get(models91.value)?.manual || !consent91.checked ||
+      [...modelFields91.querySelectorAll("input")].some(field => !field.value.trim());
   }
 
   function mediaBase64(file) {
@@ -112,6 +117,24 @@
         showDeskAction91($(id).hidden ? id : null);
       };
     }
+    tools91.querySelectorAll("[data-desk-emoji]").forEach(button => {
+      button.disabled = false;
+      button.onclick = () => {
+        if (input.disabled) return;
+        input.setRangeText(button.dataset.deskEmoji,input.selectionStart,input.selectionEnd,"end");
+        input.dispatchEvent(new Event("input"));
+        input.focus();
+      };
+    });
+    modelOffer91.onclick = () => {
+      const toggle = $("showJanuaryDesk");
+      if (toggle.getAttribute("aria-expanded") === "false") toggle.click();
+      const recipient = $("januaryRecipient");
+      if ([...recipient.options].some(option => option.value === contact91())) {
+        recipient.value = contact91();
+        recipient.dispatchEvent(new Event("change"));
+      }
+    };
     quick91.onchange = () => {
       if (quick91.value) {
         input.value = input.value ? input.value + "\n" + quick91.value : quick91.value;
@@ -178,17 +201,45 @@
         const {modelos} = await api({action:"atendimento_modelos"});
         if (contact91() !== phone) return;
         models91.replaceChildren(new Option("Selecionar modelo",""));
-        for (const model of modelos) models91.add(new Option(model.name,model.name));
-        toolsStatus91.textContent = modelos.length ? modelos.length+" modelo(s) disponível(is)." : "Nenhum modelo simples aprovado disponível para envio manual.";
+        modelsByKey91.clear();
+        for (const model of modelos) {
+          modelsByKey91.set(model.key,model);
+          const state = ({APPROVED:"Aprovado",PENDING:"Em análise",REJECTED:"Recusado",PAUSED:"Pausado",DISABLED:"Desativado"})[model.status] || model.status;
+          models91.add(new Option(model.name+" · "+model.language+" · "+state,model.key));
+        }
+        models91.dispatchEvent(new Event("change"));
+        toolsStatus91.textContent = modelos.length ? modelos.length+" modelo(s) na conta do 91." : "Nenhum modelo encontrado na Meta.";
       } catch (error) {if (contact91() === phone) toolsStatus91.textContent = error.message;}
       finally {syncTools91();}
     };
-    models91.onchange = consent91.onchange = syncTools91;
+    models91.onchange = () => {
+      const model = modelsByKey91.get(models91.value);
+      modelFields91.replaceChildren();
+      consent91.checked = false;
+      modelOffer91.hidden = model?.destination !== "oferta";
+      const availability = !model ? "" : model.destination === "oferta" ? "Envie pelo fluxo Oferta de janeiro."
+        : model.destination === "fluxo" ? "Enviado automaticamente após EU QUERO."
+        : model.manual ? "" : "Indisponível para envio manual neste painel.";
+      modelPreview91.textContent = model ? [model.header,model.body,availability].filter(Boolean).join("\n\n") : "";
+      if (model?.manual) for (const field of model.fields) {
+        const label = document.createElement("label");
+        label.textContent = (field.section === "header" ? "Cabeçalho " : "Mensagem ") + field.name + " ";
+        const value = document.createElement("input");
+        value.name = field.key;
+        value.maxLength = 500;
+        value.oninput = syncTools91;
+        label.append(value);
+        modelFields91.append(label);
+      }
+      syncTools91();
+    };
+    consent91.onchange = syncTools91;
     sendModel91.onclick = () => {
       if (sendModel91.disabled) return;
       const modelo = models91.value;
+      const parametros = Object.fromEntries([...modelFields91.querySelectorAll("input")].map(field => [field.name,field.value]));
       consent91.checked = false;
-      void sendTool91("atendimento_modelo",async () => ({modelo,consentimento:true}));
+      void sendTool91("atendimento_modelo",async () => ({modelo,parametros,consentimento:true}));
     };
   }
 
@@ -417,7 +468,7 @@
     }
   });
   setComposer();
-  window.BussiDesk = {setConnection(value){api=value},open(contact){if (isNovus()) {provider.value="meta"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
+  window.BussiDesk = {setConnection(value){api=value}, start91(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} choose(contact); showDeskAction91("deskModelsPanel91"); void loadModels91.onclick();},open(contact){if (isNovus()) {provider.value="meta"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
   window.setInterval(() => {
     if (!document.hidden && pane.classList.contains("active")) {
       void loadContacts();
