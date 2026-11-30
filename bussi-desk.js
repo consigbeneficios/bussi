@@ -28,6 +28,153 @@
   const route = (direct, novus) => isNovus() ? novus : direct;
   const address = id => isNovus() ? {id} : {telefone:id};
 
+  const tools91 = $("bussiDeskTools91");
+  const quick91 = $("bussiDeskQuick91"), file91 = $("bussiDeskFile91"), record91 = $("bussiDeskRecord91");
+  const sendFile91 = $("bussiDeskSendFile91"), loadModels91 = $("bussiDeskLoadModels91");
+  const models91 = $("bussiDeskModels91"), consent91 = $("bussiDeskConsent91");
+  const sendModel91 = $("bussiDeskSendModel91"), toolsStatus91 = $("bussiDeskToolsStatus91");
+  let attachment91, recorder91, toolsContact91;
+  const maxMedia91 = 4 * 1024 * 1024;
+  const recordingType91 = ["audio/mp4","audio/ogg;codecs=opus"]
+    .find(type => window.MediaRecorder?.isTypeSupported(type));
+  const active91 = () => provider.value === "meta91" && !!selected;
+  const contact91 = () => active91() ? contactKey(selected) : null;
+
+  function syncTools91() {
+    if (!tools91) return;
+    const phone = contact91();
+    if (phone !== toolsContact91) {
+      toolsContact91 = phone;
+      if (recorder91?.state === "recording") recorder91.stop();
+      file91.value = "";
+      attachment91 = null;
+      consent91.checked = false;
+      toolsStatus91.textContent = "";
+    }
+    tools91.hidden = !phone;
+    quick91.disabled = file91.disabled = !phone || !canReply || sending;
+    record91.disabled = !phone || !canReply || sending || !recordingType91;
+    record91.title = recordingType91 ? "" : "Use um arquivo de áudio neste navegador.";
+    sendFile91.disabled = file91.disabled || !attachment91 || recorder91?.state === "recording";
+    loadModels91.disabled = !phone || sending;
+    sendModel91.disabled = loadModels91.disabled || !models91.value || !consent91.checked;
+  }
+
+  function mediaBase64(file) {
+    return new Promise((resolve,reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(Error("Não foi possível ler o arquivo."));
+      reader.onload = () => resolve(String(reader.result).split(",")[1]);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function sendTool91(action, fields) {
+    const phone = contact91();
+    if (!phone || sending || !api) return;
+    sending = true;
+    setComposer();
+    toolsStatus91.textContent = "Enviando…";
+    try {
+      const values = await fields();
+      if (contact91() !== phone) return;
+      const {status} = await api({action,telefone:phone,pedido:crypto.randomUUID(),...values});
+      if (contact91() !== phone) return;
+      toolsStatus91.textContent = states[status] || (status === "ja_registrado" ? "Envio já registrado." : "Confira o histórico.");
+      if (action === "atendimento_midia" && status !== "recusado") {
+        attachment91 = null;
+        file91.value = "";
+      }
+      void loadContacts();
+      await loadHistory();
+    } catch (error) {
+      if (contact91() === phone) toolsStatus91.textContent = error.message;
+    } finally {
+      sending = false;
+      setComposer();
+    }
+  }
+
+  if (tools91) {
+    quick91.onchange = () => {
+      if (quick91.value) {
+        input.value = input.value ? input.value + "\n" + quick91.value : quick91.value;
+        input.dispatchEvent(new Event("input"));
+        input.focus();
+      }
+      quick91.value = "";
+    };
+    file91.onchange = () => {
+      attachment91 = file91.files[0];
+      if (attachment91?.size > maxMedia91) {
+        file91.value = "";
+        attachment91 = null;
+        toolsStatus91.textContent = "O anexo pode ter até 4 MB.";
+      } else toolsStatus91.textContent = attachment91 ? "Anexo selecionado. Confira antes de enviar." : "";
+      syncTools91();
+    };
+    sendFile91.onclick = () => {
+      const file = attachment91;
+      if (!file || sendFile91.disabled) return;
+      void sendTool91("atendimento_midia",async () => ({
+        arquivo:await mediaBase64(file),mime:file.type.split(";")[0],nome_arquivo:file.name,
+      }));
+    };
+    record91.onclick = async () => {
+      if (recorder91?.state === "recording") {recorder91.stop(); return;}
+      const phone = contact91();
+      record91.disabled = true;
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({audio:true});
+        if (contact91() !== phone || !canReply) {stream.getTracks().forEach(track => track.stop()); return;}
+        const chunks = [];
+        const recording = new MediaRecorder(stream,{mimeType:recordingType91});
+        recorder91 = recording;
+        const limit = setTimeout(() => {if (recording.state === "recording") recording.stop();},120000);
+        recording.ondataavailable = event => {if (event.data.size) chunks.push(event.data);};
+        recording.onstop = () => {
+          clearTimeout(limit);
+          stream.getTracks().forEach(track => track.stop());
+          record91.textContent = "Gravar áudio";
+          if (contact91() === phone) {
+            const mime = recording.mimeType.split(";")[0];
+            const file = new File(chunks,"audio."+(mime === "audio/mp4" ? "m4a" : "ogg"),{type:mime});
+            attachment91 = file.size && file.size <= maxMedia91 ? file : null;
+            file91.value = "";
+            toolsStatus91.textContent = attachment91 ? "Áudio pronto. Clique em Enviar anexo para enviar." : "Áudio inválido ou acima de 4 MB.";
+          }
+          syncTools91();
+        };
+        recording.start();
+        record91.textContent = "Parar gravação";
+        toolsStatus91.textContent = "Gravando áudio…";
+      } catch {
+        stream?.getTracks().forEach(track => track.stop());
+        toolsStatus91.textContent = "Não foi possível abrir o microfone.";
+      } finally {syncTools91();}
+    };
+    loadModels91.onclick = async () => {
+      const phone = contact91();
+      loadModels91.disabled = true;
+      try {
+        const {modelos} = await api({action:"atendimento_modelos"});
+        if (contact91() !== phone) return;
+        models91.replaceChildren(new Option("Selecionar modelo",""));
+        for (const model of modelos) models91.add(new Option(model.name,model.name));
+        toolsStatus91.textContent = modelos.length ? modelos.length+" modelo(s) disponível(is)." : "Nenhum modelo simples aprovado disponível para envio manual.";
+      } catch (error) {if (contact91() === phone) toolsStatus91.textContent = error.message;}
+      finally {syncTools91();}
+    };
+    models91.onchange = consent91.onchange = syncTools91;
+    sendModel91.onclick = () => {
+      if (sendModel91.disabled) return;
+      const modelo = models91.value;
+      consent91.checked = false;
+      void sendTool91("atendimento_modelo",async () => ({modelo,consentimento:true}));
+    };
+  }
+
   function initials(name) {
     const words = name.trim().split(/\s+/);
     return /^[+\d]+$/.test(name) ? name.slice(-2) : words.slice(0,2).map(word => Array.from(word)[0]).join("").toUpperCase();
@@ -85,6 +232,7 @@
 
   function setComposer() {
     const novus = isNovus();
+    syncTools91();
     $("bussiDeskComposer").hidden = novus;
     $("bussiDeskOpenNovus").hidden = !novus;
     input.disabled = novus || !selected || !canReply;
