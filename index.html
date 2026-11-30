@@ -328,6 +328,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button class="btn ghost" id="deskModeChats91" type="button" aria-pressed="true">Conversas</button>
                 <button class="btn ghost" id="deskModeContacts91" type="button" aria-pressed="false">Contatos e etiquetas</button>
               </div>
+              <select id="deskChatFolder91" aria-label="Pasta de conversas">
+                <option value="ativa">Conversas ativas</option>
+                <option value="arquivar">Arquivadas</option>
+                <option value="lixeira">Lixeira</option>
+              </select>
               <div id="deskContactFilters91" class="bussi-desk-filterbar" role="group" aria-label="Filtrar por etiqueta" hidden>
                 <button type="button" data-desk-filter="pronto" aria-pressed="false" title="Liberado para enviar"><span></span>Liberado</button>
                 <button type="button" data-desk-filter="enviado" aria-pressed="false"><span></span>Enviado</button>
@@ -337,9 +342,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
             </div>
             <div class="bussi-desk-list-header">
               <h3 class="bussi-desk-list-heading">Conversas</h3>
-              <select id="bussiDeskProvider" aria-label="Origem das conversas">
+              <label for="bussiDeskProvider">Canal</label>
+              <select id="bussiDeskProvider" aria-label="Canal das conversas">
+                <option value="meta91">WhatsApp · (91) 92012-9392</option>
                 <option value="novus">Novus CRM</option>
-                <option value="meta">Meta direta</option>
               </select>
             </div>
             <label class="bussi-desk-search-label" for="bussiDeskSearch">Buscar conversa</label>
@@ -358,6 +364,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <p id="deskClientInvoice91"></p><p id="deskClientOffer91"></p>
                 <button id="deskStartSelected91" class="btn primary" type="button" hidden>Iniciar atendimento</button>
                 <button id="deskCloseSelected91" class="btn ghost" type="button" hidden>Encerrar atendimento</button>
+                <button id="deskArchive91" class="btn ghost" type="button" hidden>Arquivar conversa</button>
+                <button id="deskTrash91" class="btn ghost" type="button" hidden>Mover para a lixeira</button>
+                <button id="deskRestore91" class="btn ghost" type="button" hidden>Restaurar conversa</button>
                 <button id="deskContract91" class="btn ghost" type="button" hidden>Fechar contrato</button>
                 <button id="deskManualInvoice91" class="btn ghost" type="button" hidden>Gerar fatura manual</button>
                 <div id="deskManualResult91" class="bussi-desk-invoice-result" hidden>
@@ -1136,8 +1145,8 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-painel91"></script>
-<script src="bussi-nitro.js?v=20261130-etiquetas91"></script>
+<script src="bussi-desk.js?v=20261130-canal-pastas"></script>
+<script src="bussi-nitro.js?v=20261130-canal-pastas"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
 </html>
