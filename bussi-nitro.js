@@ -235,12 +235,85 @@
     }
   };
 
+  const januaryRecipient = $("januaryRecipient");
+  const januaryStatus = $("januaryStatus");
+  const januarySend = $("sendJanuaryOffer");
+  if (januaryRecipient && januaryStatus && januarySend) {
+    const januaryApi = (action, payload = {}) => api("/functions/v1/bussi-whatsapp-91", {action, ...payload});
+    const januaryModels = $("checkJanuaryModels");
+    const januaryRefresh = $("refreshJanuaryFlow");
+    const januaryRows = $("januaryRows");
+    const statusLabels = {
+      reservado:"Reservado", aceito:"Aceito pela Meta", recusado:"Recusado pela Meta", incerto:"A confirmar",
+      sent:"Enviado", delivered:"Entregue", read:"Lido", failed:"Falha na entrega",
+    };
+
+    function flowStatusLabel(states) {
+      const state = ["read", "delivered", "failed", "sent"].find(value => states.includes(value)) || states[0];
+      return statusLabels[state] || "—";
+    }
+
+    async function refreshJanuaryFlow() {
+      const {entregas} = await januaryApi("janeiro_acompanhar");
+      januaryRows.replaceChildren();
+      for (const row of entregas) {
+        const tr = januaryRows.insertRow();
+        for (const text of [
+          row.nome + " · " + row.telefone,
+          flowStatusLabel(row.oferta), flowStatusLabel(row.confirmacao),
+          row.fatura ? "Link habilitado" : "—", row.atendimento ? "Solicitado" : "—",
+        ]) tr.insertCell().textContent = text;
+      }
+      return entregas.length;
+    }
+
+    async function januaryAction(button, action) {
+      button.disabled = true;
+      januaryStatus.textContent = "Aguarde…";
+      try { januaryStatus.textContent = await action(); }
+      catch (error) { januaryStatus.textContent = error.message; }
+      finally { button.disabled = button === januarySend && !januaryRecipient.value; }
+    }
+
+    januaryRecipient.onchange = () => { januarySend.disabled = !januaryRecipient.value; };
+    januaryModels.onclick = () => void januaryAction(januaryModels, async () => {
+      const {imagem_pendente} = await januaryApi("janeiro_modelos");
+      return imagem_pendente ? "Modelos aprovados. Falta configurar a imagem da oferta." : "Modelos de janeiro disponíveis para o 91.";
+    });
+    januaryRefresh.onclick = () => void januaryAction(januaryRefresh, async () => {
+      const total = await refreshJanuaryFlow();
+      return total ? total + " oferta(s) no acompanhamento." : "Nenhuma oferta de janeiro registrada.";
+    });
+    januarySend.onclick = () => {
+      const client = campaignRecipients().find(({telefone}) => telefone === januaryRecipient.value);
+      if (!client) { januaryStatus.textContent = "Selecione um cliente com cadastro completo."; return; }
+      if (!window.confirm("Enviar a oferta de janeiro pelo número 91 para " + client.nome + "? Confirme somente se o cliente autorizou o contato pelo WhatsApp.")) return;
+      void januaryAction(januarySend, async () => {
+        const {status} = await januaryApi("janeiro_enviar", {...client, consentimento:true});
+        return status === "ja_registrado" ? "Já existe uma oferta para esse telefone. Consulte o acompanhamento."
+          : (statusLabels[status] || "Confira o acompanhamento.") + (status === "aceito" ? ". Aguarde a confirmação de entrega." : ".");
+      });
+    };
+    $("openJanuaryDesk").onclick = () => {
+      deskProvider.value = "meta91";
+      deskProvider.dispatchEvent(new Event("change"));
+      document.querySelector('[data-view="inbox"]')?.click();
+    };
+  }
+
   function fillCampaignRecipients() {
     const selected = recipientSelect.value;
     recipientSelect.replaceChildren(new Option("Selecione um cliente", ""));
     const recipients = campaignRecipients().sort((left, right) => left.nome.localeCompare(right.nome, "pt-BR"));
     for (const {nome, telefone} of recipients) recipientSelect.add(new Option(nome + " — " + telefone, telefone));
     if (recipients.some(({telefone}) => telefone === selected)) recipientSelect.value = selected;
+    if (januaryRecipient) {
+      const previous = januaryRecipient.value;
+      januaryRecipient.replaceChildren(new Option("Selecione um cliente", ""));
+      for (const {nome, telefone} of recipients) januaryRecipient.add(new Option(nome + " — " + telefone, telefone));
+      if (recipients.some(({telefone}) => telefone === previous)) januaryRecipient.value = previous;
+      januarySend.disabled = !januaryRecipient.value;
+    }
     announceCampaignRecipient();
     document.dispatchEvent(new CustomEvent("bussi:campaign-examples", {detail:window.BussiClientStages?.getTests() || []}));
   }
