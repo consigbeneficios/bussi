@@ -509,3 +509,16 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-history { grid-row: 2; }
 .bussi-desk-actions { grid-row: 3; }
 .bussi-desk-composer { grid-row: 4; }
+
+.bussi-desk-sidebar-menu { padding: 8px 0; border-bottom: 1px solid #493844; }
+.bussi-desk-sidebar-menu summary { cursor: pointer; font-size: 13px; font-weight: 700; }
+.bussi-desk-sidebar-menu form { display: grid; gap: 6px; padding-top: 8px; font-size: 12px; }
+.bussi-desk-sidebar-menu input { width: 100%; }
+#deskContactFilter91 { width: 100%; margin-top: 6px; }
+.bussi-desk-sidebar-menu [aria-pressed="true"] { border-color: #bd7c99; }
+.bussi-desk-labels { display: block; color: #e8aeca; font-size: 11px; margin-top: 3px; }
+#inbox .bussi-desk-contact:has(.bussi-desk-client-info:not([hidden])) { flex-wrap: wrap; }
+.bussi-desk-client-info { display: flex; flex-basis: 100%; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.bussi-desk-client-info[hidden], .bussi-desk-sidebar-menu[hidden], #deskContactFilter91[hidden] { display: none; }
+.bussi-desk-client-info p { font-size: 12px; margin: 0; }
+.bussi-desk-client-info .btn { font-size: 12px; padding: 5px 8px; }
