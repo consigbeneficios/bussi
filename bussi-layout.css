@@ -529,3 +529,15 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-business-profile p { margin:0; white-space:pre-line; overflow-wrap:anywhere; }
 .bussi-desk-business-profile p:empty { display:none; }
 .bussi-desk-business-profile .btn { justify-self:start; }
+
+.bussi-desk-filterbar { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0 2px; }
+.bussi-desk-filterbar[hidden], .bussi-desk-invoice-result[hidden] { display:none; }
+.bussi-desk-filterbar button { display:flex; gap:6px; align-items:center; min-height:32px; padding:5px 7px; border:1px solid #554353; border-radius:8px; color:inherit; background:#201b22; font:inherit; font-size:11px; text-align:left; cursor:pointer; }
+.bussi-desk-filterbar button[aria-pressed="true"] { background:#3d2936; border-color:#c18ca6; }
+.bussi-desk-filterbar span { width:8px; height:8px; border-radius:50%; flex:0 0 8px; background:#65d9a0; }
+.bussi-desk-filterbar [data-desk-filter="enviado"] span { background:#ffd069; }
+.bussi-desk-filterbar [data-desk-filter="encerrado"] span { background:#ff777f; }
+.bussi-desk-filterbar [data-desk-filter="fechado"] span { background:#82baff; }
+.bussi-desk-invoice-result { flex-basis:100%; display:flex; flex-wrap:wrap; gap:6px; }
+.bussi-desk-invoice-result input { flex:1; min-width:130px; }
+.bussi-desk-invoice-result p { flex-basis:100%; }
