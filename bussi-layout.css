@@ -487,3 +487,21 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-unread { display: block; width: max-content; min-width: 17px; margin: 4px 0 0 auto; padding: 1px 4px; border-radius: 9px; background: #71364c; color: #fff; text-align: center; }
 .bussi-desk-history { background-image: none; }
 #bussiDeskOpenNovus[hidden], #bussiDeskComposer[hidden] { display: none; }
+
+.bussi-desk-actions { padding: 10px 14px; background: #241c24; border-top: 1px solid #493844; }
+.bussi-desk-actionbar, .bussi-desk-actionpanel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bussi-desk-actionbar .btn { padding: 7px 10px; font-size: 12px; }
+.bussi-desk-actionbar [aria-expanded="true"] { border-color: #bd7c99; background: #452b39; }
+.bussi-desk-actionpanel { margin-top: 10px; padding: 10px; background: #18151a; border: 1px solid #493844; border-radius: 8px; }
+.bussi-desk-actionpanel label { font-size: 12px; }
+.bussi-desk-actionpanel input[type="file"] { max-width: 100%; }
+.bussi-desk-actions[hidden], .bussi-desk-actionpanel[hidden], .bussi-desk-january[hidden] { display: none; }
+#bussiDeskToolsStatus91 { margin: 8px 0 0; font-size: 12px; }
+#bussiDeskToolsStatus91:empty { display: none; }
+.bussi-desk-january { padding: 16px; margin: 0 0 14px; border: 1px solid #493844; border-radius: 12px; background: #241c24; }
+.bussi-desk-january .toolbar { margin-top: 10px; flex-wrap: wrap; }
+.bussi-desk-january caption { text-align: left; padding: 8px 0; }
+@media (max-width: 650px) {
+  .bussi-desk-actions { padding: 8px; }
+  .bussi-desk-actionpanel { max-height: 145px; overflow: auto; }
+}
