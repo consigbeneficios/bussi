@@ -681,10 +681,20 @@
 
   directoryModeButton91.onclick = () => {folder91.value="ativa";setDirectoryMode91(true);}
   chatsModeButton91.onclick = () => setDirectoryMode91(false);
+  function errorCount91(folder) {
+    return [...labels91.values()].filter(item => (item.pasta || "ativa") === folder && item.mensagem_com_erro).length;
+  }
+
   for (const button of filterButtons91) button.onclick = () => {
     const label = button.dataset.deskFilter;
     selectedFilter91 = selectedFilter91 === label ? "" : label;
     try {localStorage.setItem("bussi.desk91.label",selectedFilter91);} catch {}
+    if (selectedFilter91 === "mensagem_com_erro" && folder91.value === "ativa" &&
+        !errorCount91("ativa") && errorCount91("arquivar")) {
+      folder91.value = "arquivar";
+      setDirectoryMode91(false);
+      return;
+    }
     paintFilters91();
     renderContacts();
   };
@@ -863,7 +873,10 @@
             (!selectedLabel || labelsFor91(directory91.find(item => item.telefone === contact.telefone) || contact).includes(selectedLabel)))
           .sort((left,right) => (right.ocorrido_em || "").localeCompare(left.ocorrido_em || ""));
       }
-      $("bussiDeskListStatus").textContent = rows.length ? "" : "Nenhuma conversa ou contato nesta lista.";
+      const archivedErrors = selectedLabel === "mensagem_com_erro" && folder91.value !== "arquivar" ? errorCount91("arquivar") : 0;
+      $("bussiDeskListStatus").textContent = rows.length ? "" : archivedErrors
+        ? "Nenhum erro nesta pasta. Veja "+archivedErrors+" em Arquivadas."
+        : "Nenhuma conversa ou contato nesta lista.";
     }
     for (const contact of rows) {
       const item = document.createElement("button");
