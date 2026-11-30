@@ -414,6 +414,34 @@
     finally {clientPhotoButton91.disabled = false;}
   };
 
+  const editPanel91 = $("deskEdit91"), editText91 = $("deskEditText91"), editSave91 = $("deskEditSave91");
+  const replyPanel91 = $("deskReply91");
+  let editTarget91, replyTarget91;
+
+  function clearEdit91() {editTarget91 = null;editPanel91.hidden = true;editText91.value = "";}
+  function clearReply91() {replyTarget91 = null;replyPanel91.hidden = true;$("deskReplyText91").textContent = "";}
+  function renewDraft91() {
+    const phone = contact91();
+    if (phone) drafts.set(draftKey(phone),{text:input.value,pedido:crypto.randomUUID()});
+  }
+  $("deskEditCancel91").onclick = clearEdit91;
+  $("deskReplyCancel91").onclick = () => {clearReply91();renewDraft91();};
+  editSave91.onclick = async () => {
+    const target = editTarget91, texto = editText91.value.trim();
+    if (!target || target.phone !== contact91() || !texto) return;
+    editSave91.disabled = true;
+    try {
+      await api({action:"atendimento_editar_mensagem",telefone:target.phone,id:target.id,texto});
+      if (editTarget91 === target) {
+        clearEdit91();
+        note.textContent = "Edição salva no BUSSI.";
+        await loadHistory();
+        void loadContacts();
+      }
+    } catch (error) {if (editTarget91 === target) note.textContent = error.message;}
+    finally {editSave91.disabled = false;}
+  };
+
   function labelsFor91(contact) {
     const state = labels91.get(contact.telefone) || {};
     const labels = [];
@@ -753,6 +781,12 @@
       const time = item.estado_em ? shortTime.format(new Date(item.estado_em)) : "";
       footer.textContent = shortTime.format(new Date(item.ocorrido_em)) + (state ? " · "+state+(time ? " às "+time : "") : "");
       if (item.estado_em) footer.title = state + " em " + dateAndTime91(item.estado_em);
+      if (item.citacao) {
+        const quote = document.createElement("blockquote");
+        quote.textContent = item.citacao;
+        bubble.append(quote);
+      }
+      if (item.editada_em && !item.apagada) footer.textContent += " · Editada no BUSSI";
       bubble.append(content,footer);
       if (provider.value === "meta91" && !item.apagada) {
         const menu = document.createElement("details");
@@ -761,8 +795,40 @@
         toggle.textContent = "⋯";
         toggle.setAttribute("aria-label","Opções da mensagem");
         const controls = document.createElement("div");
+        const addAction = (label, run) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label;
+          button.onclick = run;
+          controls.append(button);
+          return button;
+        };
+        addAction("Responder",() => {
+          const phone = contact91();
+          if (!phone || !canReply) {note.textContent = "A resposta precisa de uma janela de atendimento aberta.";return;}
+          replyTarget91 = {phone,id:item.id};
+          $("deskReplyText91").textContent = item.texto.slice(0,180);
+          replyPanel91.hidden = false;
+          menu.open = false;
+          renewDraft91();
+          input.focus();
+        });
+        addAction("Copiar texto",async () => {
+          try {await navigator.clipboard.writeText(item.texto);note.textContent = "Texto copiado.";menu.open = false;}
+          catch {note.textContent = "Não foi possível copiar automaticamente.";}
+        });
+        if (item.editavel) addAction("Editar no BUSSI",() => {
+          const phone = contact91();
+          if (!phone) return;
+          editTarget91 = {phone,id:item.id};
+          editText91.value = item.texto;
+          editPanel91.hidden = false;
+          menu.open = false;
+          editText91.focus();
+        });
         const remove = document.createElement("button");
         remove.type = "button";
+        remove.className = "is-danger";
         remove.textContent = "Apagar mensagem";
         remove.onclick = () => {
           if (menuMessage91 !== item.id) {
@@ -819,7 +885,7 @@
       const byId = new Map(chat.map(m => [m.id,m]));
       for (const item of result.mensagens) byId.set(item.id,item);
       const next = [...byId.values()];
-      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.apagada !== chat[i]?.apagada || item.texto !== chat[i]?.texto);
+      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto);
       chat = next;
       if (before || !hadMessages) older.hidden = !result.mais || Boolean(before && !changed);
       if (changed || !hadMessages) renderMessages(!before && (atBottom || !hadMessages));
@@ -840,6 +906,8 @@
     selected = {...contact,nome:crmName91(contact)};
     showContactPhoto91($("deskContactAvatar91"),selected);
     menuMessage91 = null;
+    clearEdit91();
+    clearReply91();
     if (provider.value === "meta91") {
       returningPhone91 = selected.telefone;
       try {localStorage.setItem("bussi.desk91.lastPhone",returningPhone91);} catch {}
@@ -883,6 +951,8 @@
     directoryModeButton91.setAttribute("aria-pressed",String(directoryMode91));
     chatsModeButton91.setAttribute("aria-pressed",String(!directoryMode91));
     selected = null;
+    clearEdit91();
+    clearReply91();
     contacts = [];
     chat = [];
     canReply = false;
@@ -926,7 +996,7 @@
     if (isNovus() || !selected || !canReply || sending || !api) return;
     const phone = contactKey(selected);
     const key = draftKey(phone);
-    const novus = isNovus();
+    const reply = replyTarget91?.phone === phone ? replyTarget91 : null;
     const draft = drafts.get(key) || {text:input.value,pedido:crypto.randomUUID()};
     if (!draft.text.trim()) return;
     drafts.set(key,draft);
@@ -934,10 +1004,13 @@
     note.textContent = "Enviando resposta…";
     setComposer();
     try {
-      const {status} = await api({action:"atendimento_enviar",telefone:phone,texto:draft.text,pedido:draft.pedido});
+      const {status} = await api({action:"atendimento_enviar",telefone:phone,texto:draft.text,pedido:draft.pedido,...(reply ? {respondendo_id:reply.id} : {})});
       if (["aceito","ja_registrado","incerto"].includes(status) && drafts.get(key) === draft) {
         drafts.delete(key);
-        if (contactKey(selected) === phone) input.value = "";
+        if (contactKey(selected) === phone) {
+          input.value = "";
+          if (replyTarget91 === reply) clearReply91();
+        }
       }
       if (contactKey(selected) === phone) note.textContent = ({aceito:"Resposta aceita pela Meta.",ja_registrado:"Resposta já registrada.",
         recusado:"A resposta foi recusada. Confira o histórico.",incerto:"Resultado indeterminado. Confira o histórico."})[status] || "";

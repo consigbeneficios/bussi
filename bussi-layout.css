@@ -608,3 +608,13 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-message-actions[open] { z-index:3; }
 .bussi-desk-message-actions > div { position:absolute; right:0; min-width:max-content; padding:4px; border:1px solid #58647a; border-radius:8px; background:#222936; box-shadow:0 8px 20px #0005; }
 .bussi-desk-message-actions button { color:#ffd8df; background:#33242e; border:1px solid #6e4759; border-radius:6px; padding:6px 9px; cursor:pointer; }
+
+.bussi-desk-message-actions > div { display:grid; gap:2px; min-width:155px; padding:5px; border-color:#56647a; border-radius:10px; }
+.bussi-desk-message-actions button { width:100%; border:0; padding:8px 10px; color:#eef3fc; background:transparent; text-align:left; font:inherit; font-size:12px; }
+.bussi-desk-message-actions button:is(:hover,:focus-visible) { background:#38455b; }
+.bussi-desk-message-actions button.is-danger { color:#ffb6c0; }
+.bussi-desk-message-context { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:7px; margin-bottom:8px; padding:8px 10px; border:1px solid #46536b; border-left:3px solid #91baff; border-radius:8px; background:#1c2431; }
+.bussi-desk-message-context[hidden] { display:none; }
+.bussi-desk-message-context p { margin:3px 0 0; font-size:12px; overflow-wrap:anywhere; }
+.bussi-desk-message-context textarea { flex:1 1 100%; min-width:0; padding:6px; border:1px solid #54637b; border-radius:6px; background:#161e2a; color:#f2f5fa; }
+.bussi-desk-bubble blockquote { margin:0 0 6px; padding:4px 7px; border-left:2px solid #9fbded; background:#18223055; font-size:12px; overflow-wrap:anywhere; }

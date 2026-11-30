@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-mensagens91">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-editar-responder">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -423,6 +423,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <p id="bussiDeskToolsStatus91" role="status"></p>
             </div>
             <form id="bussiDeskComposer" class="bussi-desk-composer">
+              <div id="deskReply91" class="bussi-desk-message-context" hidden>
+                <div><strong>Respondendo a</strong><p id="deskReplyText91"></p></div>
+                <button id="deskReplyCancel91" class="btn ghost" type="button">Cancelar</button>
+              </div>
+              <div id="deskEdit91" class="bussi-desk-message-context" hidden>
+                <label for="deskEditText91">Editar no histórico do BUSSI</label>
+                <textarea id="deskEditText91" rows="2" maxlength="4096"></textarea>
+                <button id="deskEditSave91" class="btn primary" type="button">Salvar edição</button>
+                <button id="deskEditCancel91" class="btn ghost" type="button">Cancelar</button>
+              </div>
               <label for="bussiDeskText">Mensagem</label>
               <div class="bussi-desk-compose-row">
                 <textarea id="bussiDeskText" rows="2" maxlength="4096" placeholder="Escreva uma resposta" disabled></textarea>
@@ -1153,7 +1163,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-mensagens91"></script>
+<script src="bussi-desk.js?v=20261130-editar-responder"></script>
 <script src="bussi-nitro.js?v=20261130-mensagens91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
