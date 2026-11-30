@@ -375,6 +375,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <li>O cliente pode <strong>Gerar fatura</strong> ou <strong>Falar com atendente</strong>.</li>
             </ol>
             <div class="field"><label for="januaryRecipient">Cliente da campanha</label><select id="januaryRecipient"><option value="">Selecione um cliente</option></select></div>
+            <label><input type="checkbox" id="januaryConsent"> O cliente autorizou o contato pelo WhatsApp</label>
             <div class="toolbar">
               <button class="btn ghost" id="checkJanuaryModels" type="button">Verificar modelos</button>
               <button class="btn primary" id="sendJanuaryOffer" type="button" disabled>Enviar oferta de janeiro</button>
@@ -1066,7 +1067,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
 <script src="bussi-desk.js?v=20261124-novus-consulta"></script>
-<script src="bussi-nitro.js?v=20261130-meta91-janeiro"></script>
+<script src="bussi-nitro.js?v=20261130-meta91-confirmacao"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
 </html>
