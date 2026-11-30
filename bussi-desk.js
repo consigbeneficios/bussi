@@ -50,6 +50,7 @@
     if (phone !== toolsContact91) {
       toolsContact91 = phone;
       showDeskAction91(null);
+      if (models91.value) {models91.value = ""; models91.onchange?.();}
       if (recorder91?.state === "recording") recorder91.stop();
       file91.value = "";
       attachment91 = null;
@@ -211,7 +212,9 @@
       } catch (error) {if (contact91() === phone) toolsStatus91.textContent = error.message;}
       finally {syncTools91();}
     };
-    models91.onchange = () => {
+    let previewSequence91 = 0;
+    models91.onchange = async () => {
+      const sequence = ++previewSequence91;
       const model = modelsByKey91.get(models91.value);
       modelFields91.replaceChildren();
       modelOffer91.hidden = model?.destination !== "oferta";
@@ -219,6 +222,19 @@
         : model.destination === "fluxo" ? "Enviado automaticamente após EU QUERO."
         : model.manual ? "" : "Indisponível para envio manual neste painel.";
       modelPreview91.textContent = model ? [model.header,model.body,availability].filter(Boolean).join("\n\n") : "";
+      if (model?.destination === "fluxo") {
+        const phone = contact91();
+        const contact = directory91.find(row => row.telefone === phone);
+        modelPreview91.textContent = "Conferindo os dados da parcela…";
+        try {
+          const result = await api({action:"atendimento_previa_conferencia",telefone:phone,contrato:contact?.contrato || ""});
+          if (sequence === previewSequence91 && contact91() === phone) {
+            modelPreview91.textContent = [result.preview,result.contrato ? "Contrato "+result.contrato : "",availability].filter(Boolean).join("\n\n");
+          }
+        } catch (error) {
+          if (sequence === previewSequence91 && contact91() === phone) modelPreview91.textContent = error.message;
+        }
+      }
       if (model?.manual) for (const field of model.fields) {
         const label = document.createElement("label");
         label.textContent = field.section === "media" ? "Link HTTPS do anexo" : field.section === "url" ? "Sufixo do botão "+(Number(field.name)+1)
