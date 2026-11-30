@@ -278,12 +278,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <div><h2>Atendimento WhatsApp</h2></div>
           <div class="toolbar bussi-desk-shortcuts" aria-label="Atalhos do Bussi">
             <button class="btn ghost" type="button" data-desk-view="crm">Clientes</button>
-            <button class="btn primary" type="button" id="showJanuaryDesk" aria-controls="bussiDeskJanuary" aria-expanded="false">Oferta de janeiro</button>
+            <button class="btn primary" type="button" id="startDesk91" aria-controls="startDeskPanel91" aria-expanded="false">Iniciar atendimento</button>
+            <button class="btn ghost" type="button" id="showJanuaryDesk" aria-controls="bussiDeskJanuary" aria-expanded="false">Oferta de janeiro</button>
             <button class="btn ghost" type="button" data-desk-view="charges">Faturas e Pix</button>
             <button class="btn ghost" type="button" id="bussiDeskRefresh">Atualizar</button>
             <a class="btn primary" id="bussiDeskOpenNovus" href="https://app.novuscrm.com.br/chat" target="_blank" rel="noopener noreferrer">Abrir atendimento no Novus</a>
           </div>
         </div>
+        <form id="startDeskPanel91" class="bussi-desk-january" hidden>
+          <div class="sectionhead"><h3>Novo atendimento · (91) 92012-9392</h3></div>
+          <div class="field"><label for="startDeskContact91">Contato da oferta</label><select id="startDeskContact91" required><option value="">Selecione um contato</option></select></div>
+          <div class="toolbar"><button class="btn primary" type="submit">Abrir conversa</button></div>
+          <p id="startDeskStatus91" role="status"></p>
+        </form>
           <section id="bussiDeskJanuary" class="bussi-desk-january" aria-labelledby="bussiJanuaryTitle" hidden>
             <div class="sectionhead">
               <div><h3 id="bussiJanuaryTitle">Oferta de janeiro</h3><p>(91) 92012-9392 · 50% de desconto</p></div>
@@ -332,10 +339,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
             </div>
             <div id="bussiDeskTools91" class="bussi-desk-actions" hidden>
               <div class="bussi-desk-actionbar" role="group" aria-label="Ferramentas do WhatsApp">
+                <button type="button" class="btn ghost" aria-expanded="false" aria-controls="deskEmojiPanel91">Emojis</button>
                 <button type="button" class="btn ghost" aria-expanded="false" aria-controls="deskQuickPanel91">Respostas rápidas</button>
                 <button type="button" class="btn ghost" aria-expanded="false" aria-controls="deskMediaPanel91">Anexar arquivo</button>
                 <button id="bussiDeskRecord91" class="btn ghost" type="button">Gravar áudio</button>
                 <button type="button" class="btn ghost" aria-expanded="false" aria-controls="deskModelsPanel91">Modelos aprovados</button>
+              </div>
+              <div id="deskEmojiPanel91" class="bussi-desk-actionpanel" aria-label="Escolher emoji" hidden>
+                <button class="btn ghost" type="button" data-desk-emoji="😊" aria-label="Sorriso">😊</button>
+                <button class="btn ghost" type="button" data-desk-emoji="👍" aria-label="Positivo">👍</button>
+                <button class="btn ghost" type="button" data-desk-emoji="✅" aria-label="Confirmado">✅</button>
+                <button class="btn ghost" type="button" data-desk-emoji="🙏" aria-label="Obrigado">🙏</button>
               </div>
               <div id="deskQuickPanel91" class="bussi-desk-actionpanel" hidden><label>Resposta rápida <select id="bussiDeskQuick91">
                   <option value="">Selecionar</option>
@@ -348,6 +362,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
               </div>
               <div id="deskModelsPanel91" class="bussi-desk-actionpanel" hidden><button id="bussiDeskLoadModels91" class="btn ghost" type="button">Consultar modelos aprovados</button>
                 <label>Modelo <select id="bussiDeskModels91"><option value="">Selecionar modelo</option></select></label>
+                <p id="deskModelPreview91" style="white-space:pre-wrap;flex-basis:100%;margin:0"></p>
+                <div class="toolbar" id="deskModelFields91"></div>
+                <button id="deskModelOffer91" class="btn ghost" type="button" hidden>Abrir oferta de janeiro</button>
                 <label><input id="bussiDeskConsent91" type="checkbox"> Contato autorizado</label>
                 <button id="bussiDeskSendModel91" class="btn ghost" type="button">Enviar modelo</button></div>
               <p id="bussiDeskToolsStatus91" role="status"></p>
@@ -1083,8 +1100,8 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-atendimento91"></script>
-<script src="bussi-nitro.js?v=20261130-atendimento91"></script>
+<script src="bussi-desk.js?v=20261130-contatos91"></script>
+<script src="bussi-nitro.js?v=20261130-contatos91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
 </html>
