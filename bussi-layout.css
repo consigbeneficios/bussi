@@ -682,3 +682,6 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-message-actions[open] summary { position:absolute; inset:4px 4px auto auto; }
 #inbox .bussi-desk-message-actions[open] > div { position:static; min-width:0; width:max-content; max-width:100%; margin-top:4px; }
 #inbox .bussi-desk-message-actions[open] button { white-space:normal; }
+
+#inbox .bussi-desk-thread .bussi-desk-thread-delivery { display:block; margin-top:3px; font-size:11px; color:#c3d1e7; }
+#inbox .bussi-desk-thread .bussi-desk-thread-delivery[data-visualizada="true"] { color:#99c9ff; }

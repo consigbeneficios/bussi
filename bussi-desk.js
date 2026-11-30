@@ -861,6 +861,16 @@
       when.dateTime = contact.ocorrido_em;
       when.textContent = contact.ocorrido_em ? shortTime.format(new Date(contact.ocorrido_em)) : "";
       details.append(name,text);
+      if (provider.value === "meta91" && !directoryMode91 && contact.ultima_saida_em && states[contact.ultima_saida_estado]) {
+        const delivery = document.createElement("small");
+        const viewed = contact.ultima_saida_estado === "read";
+        const sent = shortTime.format(new Date(contact.ultima_saida_em));
+        const readTime = viewed && contact.ultima_saida_estado_em ? shortTime.format(new Date(contact.ultima_saida_estado_em)) : "";
+        delivery.className = "bussi-desk-thread-delivery";
+        delivery.dataset.visualizada = String(viewed);
+        delivery.textContent = "Último envio "+sent+" · "+(viewed ? "Visualizada" : states[contact.ultima_saida_estado])+(readTime ? " às "+readTime : "");
+        details.append(delivery);
+      }
       if (contact.nao_lidas > 0) {
         item.classList.add("has-unread");
         const badge = document.createElement("span");

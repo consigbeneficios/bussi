@@ -586,15 +586,18 @@
     cloudBusy=true;
     try{
       let snapshot=captureSnapshot(),sig=await snapshotSignature(snapshot);
-      if(!force&&sig===cloudSignature)return;
+      if(!force&&sig===cloudSignature){
+        const heads=await api(BACKUP_TABLE+"?select=id&order=criado_em.desc,id.desc&limit=1",undefined,"GET");
+        if(heads?.[0]?.id===cloudLastId)return;
+      }
       // Antes de gravar, verificar se outro navegador salvou uma versão mais recente.
-      const copies=await api(BACKUP_TABLE+"?select=id,conteudo&order=criado_em.desc&limit=1",undefined,"GET");
+      const copies=await api(BACKUP_TABLE+"?select=id,conteudo&order=criado_em.desc,id.desc&limit=1",undefined,"GET");
       const latest=Array.isArray(copies)?copies[0]:null;
       if(!latest?.id||!latest?.conteudo)throw Error("Backup remoto indisponível.");
       const remote=parseRemote(latest.conteudo);
       if(remote.resetId!==RESET_ID)throw Error("Versão remota incompatível com a base limpa.");
       if(cloudLastId && latest.id!==cloudLastId){
-        const pending=localStorage.getItem(DIRTY_KEY)==="1";
+        const pending=sig!==cloudSignature&&localStorage.getItem(DIRTY_KEY)==="1";
         // Dados de outro dispositivo nunca são substituídos por uma cópia antiga.
         restoreSnapshot(remote,pending);
         cloudLastId=latest.id;
@@ -632,7 +635,7 @@
     cloudReady=false;cloudSignature="";cloudLastId=null;clearTimeout(cloudTimer);
   }
   async function startCloudSync(){
-    const copies=await api(BACKUP_TABLE+"?select=id,conteudo,assinatura,criado_em&order=criado_em.desc&limit=1",undefined,"GET");
+    const copies=await api(BACKUP_TABLE+"?select=id,conteudo,assinatura,criado_em&order=criado_em.desc,id.desc&limit=1",undefined,"GET");
     const latest=Array.isArray(copies)?copies[0]:null;
     const local=captureSnapshot();
     const lastDeviceSignature=localStorage.getItem(MARKER_KEY);
