@@ -243,6 +243,131 @@
     };
   }
 
+  const directoryPanel91 = $("deskDirectory91");
+  const directoryFilter91 = $("deskContactFilter91");
+  const directoryModeButton91 = $("deskModeContacts91");
+  const chatsModeButton91 = $("deskModeChats91");
+  const clientInfo91 = $("deskClientInfo91");
+  const startSelected91 = $("deskStartSelected91");
+  const closeSelected91 = $("deskCloseSelected91");
+  const profileForm91 = $("deskProfileForm91");
+  const profileName91 = $("deskProfileInput91");
+  const signature91 = $("deskSignature91");
+  const addSignature91 = $("deskUseSignature91");
+  const profileStatus91 = $("deskProfileStatus91");
+  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",aprovado:"Aprovado",encerrado:"Encerrado",pago:"Pago"};
+  const money91 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+  let directory91 = [], labels91 = new Map(), profile91 = {}, directoryMode91 = false, organizationBusy91 = false, organizationLoaded91 = false;
+  try {directoryFilter91.value = localStorage.getItem("bussi.desk91.label") || "";} catch {}
+
+  function labelsFor91(contact) {
+    const state = labels91.get(contact.telefone) || {};
+    const labels = [];
+    if (organizationLoaded91 && contact.oferta && !state.oferta && !state.encerrado) labels.push("pronto");
+    if (state.oferta === "aceito") labels.push("enviado");
+    if (state.aprovado) labels.push("aprovado");
+    if (state.encerrado) labels.push("encerrado");
+    if (state.pago) labels.push("pago");
+    return labels;
+  }
+
+  function renderClientInfo91() {
+    const phone = contact91();
+    clientInfo91.hidden = !phone;
+    if (!phone) return;
+    const state = labels91.get(phone) || {};
+    const offer = directory91.find(contact => contact.telefone === phone)?.oferta;
+    $("deskClientInvoice91").textContent = !organizationLoaded91 ? "Consultando fatura…" : state.numero
+      ? "Fatura "+String(state.numero).padStart(4,"0")+" · "+(state.pago ? "Paga" : state.situacao || "Gerada")
+      : "Sem fatura de janeiro gerada";
+    const values = (original,desconto) => money91.format(original/100)+" → "+money91.format(desconto/100);
+    $("deskClientOffer91").textContent = state.oferta === "aceito"
+      ? "Oferta enviada · "+values(state.original,state.desconto)
+      : offer ? "Janeiro · Contrato "+offer.contrato+" · "+values(offer.original,offer.desconto)
+        : "Cadastro sem oferta elegível";
+    startSelected91.hidden = !directoryMode91;
+    closeSelected91.hidden = !organizationLoaded91;
+    closeSelected91.textContent = state.encerrado ? "Reabrir atendimento" : "Encerrar atendimento";
+    addSignature91.hidden = !profile91.assinatura || !canReply;
+  }
+
+  async function refreshOrganization91() {
+    if (!api || provider.value !== "meta91" || organizationBusy91) return;
+    organizationBusy91 = true;
+    try {
+      const result = await api({action:"atendimento_organizacao"});
+      labels91 = new Map(result.contatos.map(state => [state.telefone,state]));
+      organizationLoaded91 = true;
+      profile91 = result.perfil;
+      $("deskProfileName91").textContent = profile91.nome ? " · "+profile91.nome : "";
+      if (!profileForm91.contains(document.activeElement) && !$("deskProfile91").open) {
+        profileName91.value = profile91.nome || "";
+        signature91.value = profile91.assinatura || "";
+      }
+      renderContacts();
+      renderClientInfo91();
+    } catch (error) {
+      if (!organizationLoaded91) $("bussiDeskListStatus").textContent = error.message;
+    } finally {organizationBusy91 = false;}
+  }
+
+  function setDirectoryMode91(enabled) {
+    directoryMode91 = enabled;
+    try {localStorage.setItem("bussi.desk91.directory",String(enabled));} catch {}
+    directoryFilter91.hidden = !enabled;
+    directoryModeButton91.setAttribute("aria-pressed",String(enabled));
+    chatsModeButton91.setAttribute("aria-pressed",String(!enabled));
+    more.hidden = true;
+    if (enabled) {renderContacts();renderClientInfo91();void refreshOrganization91();}
+    else void loadContacts();
+  }
+
+  directoryModeButton91.onclick = () => setDirectoryMode91(true);
+  chatsModeButton91.onclick = () => setDirectoryMode91(false);
+  directoryFilter91.onchange = () => {
+    try {localStorage.setItem("bussi.desk91.label",directoryFilter91.value);} catch {}
+    renderContacts();
+  };
+  $("deskProfile91").addEventListener("toggle",() => {
+    if (!$("deskProfile91").open) return;
+    profileName91.value = profile91.nome || "";
+    signature91.value = profile91.assinatura || "";
+  });
+  profileForm91.onsubmit = async event => {
+    event.preventDefault();
+    if (provider.value !== "meta91" || !api) {profileStatus91.textContent = "Selecione o canal 91.";return;}
+    try {
+      const nome = profileName91.value.trim(), assinatura = signature91.value.trim();
+      await api({action:"atendimento_perfil",nome,assinatura});
+      profile91 = {nome,assinatura};
+      $("deskProfileName91").textContent = nome ? " · "+nome : "";
+      profileStatus91.textContent = "Perfil salvo.";
+      renderClientInfo91();
+    } catch (error) {profileStatus91.textContent = error.message;}
+  };
+  addSignature91.onclick = () => {
+    input.value += (input.value ? "\n\n" : "") + (profile91.assinatura || "");
+    input.dispatchEvent(new Event("input"));
+    input.focus();
+  };
+  startSelected91.onclick = () => {
+    if (!contact91()) return;
+    showDeskAction91("deskModelsPanel91");
+    if (!canReply) void loadModels91.onclick();
+    else input.focus();
+  };
+  closeSelected91.onclick = async () => {
+    const phone = contact91();
+    if (!phone) return;
+    const state = labels91.get(phone);
+    closeSelected91.disabled = true;
+    try {
+      await api({action:state?.encerrado ? "atendimento_reabrir" : "atendimento_encerrar",telefone:phone});
+      await refreshOrganization91();
+    } catch (error) {note.textContent = error.message;}
+    finally {closeSelected91.disabled = false;}
+  };
+
   function initials(name) {
     const words = name.trim().split(/\s+/);
     return /^[+\d]+$/.test(name) ? name.slice(-2) : words.slice(0,2).map(word => Array.from(word)[0]).join("").toUpperCase();
@@ -250,7 +375,13 @@
 
   function renderContacts() {
     threadBox.replaceChildren();
-    for (const contact of contacts) {
+    const query = search.value.trim().toLocaleLowerCase("pt-BR");
+    const selectedLabel = directoryFilter91.value;
+    const rows = directoryMode91 && provider.value === "meta91" ? directory91.filter(contact =>
+      (!query || contact.nome.toLocaleLowerCase("pt-BR").includes(query) || contact.telefone.includes(query)) &&
+      (!selectedLabel || labelsFor91(contact).includes(selectedLabel))) : contacts;
+    if (directoryMode91) $("bussiDeskListStatus").textContent = rows.length ? "" : "Nenhum contato neste filtro.";
+    for (const contact of rows) {
       const item = document.createElement("button");
       item.type = "button";
       item.className = "bussi-desk-thread";
@@ -262,10 +393,18 @@
       const name = document.createElement("strong");
       name.textContent = contact.nome;
       const text = document.createElement("small");
-      text.textContent = (contact.direcao === "saida" ? "Você: " : "") + contact.texto;
+      const known = directory91.find(row => row.telefone === contact.telefone);
+      const labels = provider.value === "meta91" ? labelsFor91(known || contact).map(label => stageNames91[label]) : [];
+      text.textContent = directoryMode91 ? contact.telefone : (contact.direcao === "saida" ? "Você: " : "") + contact.texto;
+      if (labels.length) {
+        const badges = document.createElement("small");
+        badges.className = "bussi-desk-labels";
+        badges.textContent = labels.join(" · ");
+        text.append(badges);
+      }
       const when = document.createElement("time");
       when.dateTime = contact.ocorrido_em;
-      when.textContent = shortTime.format(new Date(contact.ocorrido_em));
+      when.textContent = contact.ocorrido_em ? shortTime.format(new Date(contact.ocorrido_em)) : "";
       details.append(name,text);
       if (contact.nao_lidas > 0) {
         const badge = document.createElement("span");
@@ -280,6 +419,8 @@
   }
 
   async function loadContacts(append = false) {
+    if (provider.value === "meta91") void refreshOrganization91();
+    if (directoryMode91 && provider.value === "meta91") {renderContacts();return;}
     if (!api) return;
     const seq = ++listSeq;
     const page = append ? offset + 50 : 0;
@@ -301,6 +442,7 @@
   function setComposer() {
     const novus = isNovus();
     syncTools91();
+    renderClientInfo91();
     $("bussiDeskComposer").hidden = novus;
     $("bussiDeskOpenNovus").hidden = !novus;
     input.disabled = novus || !selected || !canReply;
@@ -401,6 +543,16 @@
   };
   provider.addEventListener("change", () => {
     ++historySeq;
+    directoryPanel91.hidden = provider.value !== "meta91";
+    $("deskProfile91").hidden = provider.value !== "meta91";
+    directoryMode91 = false;
+    try {
+      localStorage.setItem("bussi.desk.provider",provider.value);
+      directoryMode91 = provider.value === "meta91" && localStorage.getItem("bussi.desk91.directory") === "true";
+    } catch {}
+    directoryFilter91.hidden = !directoryMode91;
+    directoryModeButton91.setAttribute("aria-pressed",String(directoryMode91));
+    chatsModeButton91.setAttribute("aria-pressed",String(!directoryMode91));
     selected = null;
     contacts = [];
     chat = [];
@@ -467,8 +619,9 @@
       setComposer();
     }
   });
+  $("deskProfile91").hidden = provider.value !== "meta91";
   setComposer();
-  window.BussiDesk = {setConnection(value){api=value}, start91(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} choose(contact); showDeskAction91("deskModelsPanel91"); void loadModels91.onclick();},open(contact){if (isNovus()) {provider.value="meta"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
+  window.BussiDesk = {setDirectory(value){directory91=value;if(directoryMode91) renderContacts();renderClientInfo91();},setConnection(value){api=value}, start91(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} choose(contact); showDeskAction91("deskModelsPanel91"); void loadModels91.onclick();},open(contact){if (isNovus()) {provider.value="meta"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
   window.setInterval(() => {
     if (!document.hidden && pane.classList.contains("active")) {
       void loadContacts();
