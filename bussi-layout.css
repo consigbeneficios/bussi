@@ -641,3 +641,14 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-segments button:is(:hover,[aria-pressed="true"]) { border-color:#596d89; background:#314259; color:#f2f6ff; }
 #inbox .bussi-desk-thread { margin-block:2px; }
 @media(max-width:650px){ #inbox .bussi-desk-toolbar { padding:9px 10px; } #inbox .bussi-desk-shortcuts .btn { min-height:32px; } }
+
+.bussi-desk-channel-menu { position:relative; margin-inline-start:auto; }
+.bussi-desk-channel-menu summary { cursor:pointer; list-style:none; padding:4px 8px; border:1px solid #485568; border-radius:8px; color:#d7e1f0; background:#242b38; font-size:11px; }
+.bussi-desk-channel-menu summary::-webkit-details-marker { display:none; }
+.bussi-desk-channel-menu select { position:absolute; top:calc(100% + 4px); right:0; z-index:6; width:176px; }
+#inbox .bussi-desk-select, #inbox select { min-height:30px; padding:4px 22px 4px 8px; border:1px solid #4b586d; border-radius:8px; background-color:#202838; color:#e9eef9; font-size:12px; }
+#deskQuickPanel91, #deskModelsPanel91 { gap:8px; }
+#inbox .bussi-desk-message-actions summary { width:20px; height:19px; border-color:transparent; background:transparent; opacity:.58; }
+#inbox .bussi-desk-bubble:hover .bussi-desk-message-actions summary, #inbox .bussi-desk-message-actions:is([open],:focus-within) summary { opacity:1; background:#354155; }
+#inbox .bussi-desk-bubble:has(.bussi-desk-message-actions) { padding-inline-end:26px; }
+#inbox #bussiDeskLoadModels91 { padding:5px 8px; min-height:29px; font-size:11px; }

@@ -31,7 +31,7 @@
   const tools91 = $("bussiDeskTools91");
   const quick91 = $("bussiDeskQuick91"), file91 = $("bussiDeskFile91"), record91 = $("bussiDeskRecord91");
   const sendFile91 = $("bussiDeskSendFile91"), loadModels91 = $("bussiDeskLoadModels91");
-  const models91 = $("bussiDeskModels91"), consent91 = $("bussiDeskConsent91");
+  const models91 = $("bussiDeskModels91");
   const sendModel91 = $("bussiDeskSendModel91"), toolsStatus91 = $("bussiDeskToolsStatus91");
   const modelsByKey91 = new Map();
   const modelFields91 = $("deskModelFields91");
@@ -53,7 +53,6 @@
       if (recorder91?.state === "recording") recorder91.stop();
       file91.value = "";
       attachment91 = null;
-      consent91.checked = false;
       toolsStatus91.textContent = "";
     }
     tools91.hidden = !phone;
@@ -62,7 +61,7 @@
     record91.title = recordingType91 ? "" : "Use um arquivo de áudio neste navegador.";
     sendFile91.disabled = file91.disabled || !attachment91 || recorder91?.state === "recording";
     loadModels91.disabled = !phone || sending;
-    sendModel91.disabled = loadModels91.disabled || !modelsByKey91.get(models91.value)?.manual || !consent91.checked ||
+    sendModel91.disabled = loadModels91.disabled || !modelsByKey91.get(models91.value)?.manual ||
       [...modelFields91.querySelectorAll("input")].some(field => !field.value.trim());
   }
 
@@ -215,7 +214,6 @@
     models91.onchange = () => {
       const model = modelsByKey91.get(models91.value);
       modelFields91.replaceChildren();
-      consent91.checked = false;
       modelOffer91.hidden = model?.destination !== "oferta";
       const availability = !model ? "" : model.destination === "oferta" ? "Envie pelo fluxo Oferta de janeiro."
         : model.destination === "fluxo" ? "Enviado automaticamente após EU QUERO."
@@ -223,23 +221,30 @@
       modelPreview91.textContent = model ? [model.header,model.body,availability].filter(Boolean).join("\n\n") : "";
       if (model?.manual) for (const field of model.fields) {
         const label = document.createElement("label");
-        label.textContent = (field.section === "header" ? "Cabeçalho " : "Mensagem ") + field.name + " ";
+        label.textContent = field.section === "media" ? "Link HTTPS do anexo" : field.section === "url" ? "Sufixo do botão "+(Number(field.name)+1)
+          : (field.section === "header" ? "Cabeçalho " : "Mensagem ") + field.name;
         const value = document.createElement("input");
         value.name = field.key;
         value.maxLength = 500;
+        if (field.section === "media") {value.type = "url";value.placeholder = "https://";}
+        if (field.section === "header" || field.section === "body") {
+          const contact = directory91.find(row => row.telefone === contact91());
+          const known = {nome:contact?.nome,nome_cliente:contact?.nome,cliente:contact?.nome,telefone:contact?.telefone,
+            contrato:contact?.contrato,email:contact?.email};
+          if (Object.hasOwn(known,field.name.toLowerCase())) value.value = known[field.name.toLowerCase()] || "";
+
+        }
         value.oninput = syncTools91;
         label.append(value);
         modelFields91.append(label);
       }
       syncTools91();
     };
-    consent91.onchange = syncTools91;
     sendModel91.onclick = () => {
       if (sendModel91.disabled) return;
       const modelo = models91.value;
       const parametros = Object.fromEntries([...modelFields91.querySelectorAll("input")].map(field => [field.name,field.value]));
-      consent91.checked = false;
-      void sendTool91("atendimento_modelo",async () => ({modelo,parametros,consentimento:true}));
+      void sendTool91("atendimento_modelo",async () => ({modelo,parametros}));
     };
   }
 
@@ -502,7 +507,7 @@
     closeSelected91.hidden = !organizationLoaded91;
     contract91.hidden = !organizationLoaded91;
     contract91.textContent = state.fechado ? "Reabrir contrato" : "Fechar contrato";
-    invoice91.hidden = !offer;
+    invoice91.hidden = !offer && !state.numero;
     invoice91.textContent = state.numero ? "Obter link da fatura" : "Gerar fatura manual";
     if (invoicePhone91 !== phone) {
       invoicePhone91 = phone;
@@ -627,18 +632,18 @@
   invoice91.onclick = async () => {
     const phone = contact91();
     const offer = directory91.find(contact => contact.telefone === phone)?.oferta;
-    if (!offer) return;
+    if (!phone || (!offer && !labels91.get(phone)?.numero)) return;
     invoice91.disabled = true;
     invoiceResult91.hidden = false;
     invoiceUrl91.value = "";
     $("deskCopyInvoice91").disabled = true;
     invoiceStatus91.textContent = "Consultando fatura…";
     try {
-      const result = await api({action:"atendimento_fatura_manual",telefone:phone,contrato:offer.contrato});
+      const result = await api({action:"atendimento_fatura_manual",telefone:phone,contrato:offer?.contrato || ""});
       if (contact91() !== phone) return;
       invoiceUrl91.value = result.url;
       $("deskCopyInvoice91").disabled = false;
-      invoiceStatus91.textContent = result.existente ? "Link da fatura existente." : "Fatura gerada. Copie o link para encaminhar.";
+      invoiceStatus91.textContent = result.existente ? (result.vigente === false ? "Link original da fatura. O prazo de pagamento expirou." : "Link da fatura existente.") : "Fatura gerada. Copie o link para encaminhar.";
       await refreshOrganization91();
     } catch (error) {if (contact91() === phone) invoiceStatus91.textContent = error.message;}
     finally {invoice91.disabled = false;}

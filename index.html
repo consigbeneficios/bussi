@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-canal-online">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-controles-compactos">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -353,11 +353,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
             </div>
             <div class="bussi-desk-list-header">
               <h3 class="bussi-desk-list-heading">Conversas</h3>
-              <label for="bussiDeskProvider">Canal</label>
-              <select id="bussiDeskProvider" aria-label="Canal das conversas">
+              <details class="bussi-desk-channel-menu">
+                <summary title="Trocar canal">Canal <span aria-hidden="true">⌄</span></summary>
+              <select id="bussiDeskProvider" aria-label="Canal das conversas" class="bussi-desk-select">
                 <option value="meta91">WhatsApp · (91) 92012-9392</option>
                 <option value="novus">Novus CRM</option>
               </select>
+              </details>
             </div>
             <label class="bussi-desk-search-label" for="bussiDeskSearch">Buscar conversa</label>
             <input id="bussiDeskSearch" type="search" placeholder="Nome ou telefone">
@@ -415,7 +417,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button class="btn ghost" type="button" data-desk-emoji="✅" aria-label="Confirmado">✅</button>
                 <button class="btn ghost" type="button" data-desk-emoji="🙏" aria-label="Obrigado">🙏</button>
               </div>
-              <div id="deskQuickPanel91" class="bussi-desk-actionpanel" hidden><label>Resposta rápida <select id="bussiDeskQuick91">
+              <div id="deskQuickPanel91" class="bussi-desk-actionpanel" hidden><label>Resposta rápida <select id="bussiDeskQuick91" class="bussi-desk-select">
                   <option value="">Selecionar</option>
                   <option value="Olá! Como posso ajudar?">Saudação</option>
                   <option value="Vou conferir os dados da sua parcela e retorno por aqui.">Conferir parcela</option>
@@ -424,12 +426,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <div id="deskMediaPanel91" class="bussi-desk-actionpanel" hidden><label>Anexo ou áudio (até 4 MB) <input id="bussiDeskFile91" type="file" accept="image/jpeg,image/png,application/pdf,video/mp4,audio/mpeg,audio/mp4,audio/aac,audio/amr,audio/ogg"></label>
                 <button id="bussiDeskSendFile91" class="btn primary" type="button">Enviar anexo</button>
               </div>
-              <div id="deskModelsPanel91" class="bussi-desk-actionpanel" hidden><button id="bussiDeskLoadModels91" class="btn ghost" type="button">Consultar modelos aprovados</button>
-                <label>Modelo <select id="bussiDeskModels91"><option value="">Selecionar modelo</option></select></label>
+              <div id="deskModelsPanel91" class="bussi-desk-actionpanel" hidden><button id="bussiDeskLoadModels91" class="btn ghost" type="button">Atualizar modelos</button>
+                <label>Modelo <select id="bussiDeskModels91" class="bussi-desk-select"><option value="">Selecionar modelo</option></select></label>
                 <p id="deskModelPreview91" style="white-space:pre-wrap;flex-basis:100%;margin:0"></p>
                 <div class="toolbar" id="deskModelFields91"></div>
                 <button id="deskModelOffer91" class="btn ghost" type="button" hidden>Abrir oferta de janeiro</button>
-                <label><input id="bussiDeskConsent91" type="checkbox"> Contato autorizado</label>
                 <button id="bussiDeskSendModel91" class="btn ghost" type="button">Enviar modelo</button></div>
               <p id="bussiDeskToolsStatus91" role="status"></p>
             </div>
@@ -1174,7 +1175,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-canal-online"></script>
+<script src="bussi-desk.js?v=20261130-controles-compactos"></script>
 <script src="bussi-nitro.js?v=20261130-mensagens91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
