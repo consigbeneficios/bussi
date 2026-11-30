@@ -260,6 +260,48 @@
   let directory91 = [], labels91 = new Map(), profile91 = {}, directoryMode91 = false, organizationBusy91 = false, organizationLoaded91 = false;
   try {directoryFilter91.value = localStorage.getItem("bussi.desk91.label") || "";} catch {}
 
+  const businessPhoto91 = $("deskBusinessPhoto91");
+  const businessSync91 = $("deskSyncBusiness91");
+  const businessStatus91 = $("deskBusinessStatus91");
+  let businessSynced91 = 0, businessBusy91 = false, returningPhone91 = "";
+  try { returningPhone91 = localStorage.getItem("bussi.desk91.lastPhone") || ""; } catch {}
+
+  async function syncBusiness91(force = false) {
+    if (!api || provider.value !== "meta91" || businessBusy91 || (!force && Date.now()-businessSynced91 < 300000)) return;
+    businessBusy91 = true;
+    businessSync91.disabled = true;
+    businessStatus91.textContent = "Sincronizando…";
+    try {
+      const profile = await api({action:"atendimento_perfil_whatsapp"});
+      businessSynced91 = Date.now();
+      $("deskBusinessName91").textContent = profile.nome || "Perfil comercial do WhatsApp";
+      $("deskBusinessDetails91").textContent = [profile.telefone,profile.sobre,profile.descricao,profile.endereco,profile.email,...profile.sites]
+        .filter(Boolean).join("\n");
+      businessPhoto91.src = profile.foto || "logo-bussi.svg";
+      businessStatus91.textContent = profile.foto ? "Perfil sincronizado com a Meta." : "Perfil sincronizado. A Meta não retornou uma foto.";
+    } catch (error) {
+      businessStatus91.textContent = error.message;
+    } finally {
+      businessBusy91 = false;
+      businessSync91.disabled = false;
+    }
+  }
+
+  businessPhoto91.onerror = () => {
+    if (businessPhoto91.getAttribute("src") !== "logo-bussi.svg") {
+      businessPhoto91.src = "logo-bussi.svg";
+      businessStatus91.textContent = "A foto não carregou. Use Sincronizar com WhatsApp para tentar novamente.";
+    }
+  };
+  businessSync91.onclick = () => void syncBusiness91(true);
+
+  function restoreConversation91() {
+    if (provider.value !== "meta91" || selected || !returningPhone91 || !pane.classList.contains("active")) return;
+    const contact = contacts.find(item => item.telefone === returningPhone91) ||
+      directory91.find(item => item.telefone === returningPhone91);
+    if (contact) choose(contact);
+  }
+
   function labelsFor91(contact) {
     const state = labels91.get(contact.telefone) || {};
     const labels = [];
@@ -330,6 +372,7 @@
   };
   $("deskProfile91").addEventListener("toggle",() => {
     if (!$("deskProfile91").open) return;
+    void syncBusiness91();
     profileName91.value = profile91.nome || "";
     signature91.value = profile91.assinatura || "";
   });
@@ -420,7 +463,7 @@
 
   async function loadContacts(append = false) {
     if (provider.value === "meta91") void refreshOrganization91();
-    if (directoryMode91 && provider.value === "meta91") {renderContacts();return;}
+    if (directoryMode91 && provider.value === "meta91") {renderContacts();restoreConversation91();return;}
     if (!api) return;
     const seq = ++listSeq;
     const page = append ? offset + 50 : 0;
@@ -431,6 +474,7 @@
       const merged = new Map((append ? contacts : []).map(row => [contactKey(row),row]));
       for (const row of result.conversas) merged.set(contactKey(row),row);
       contacts = [...merged.values()];
+      restoreConversation91();
       more.hidden = !result.mais;
       renderContacts();
       $("bussiDeskListStatus").textContent = contacts.length ? "" : "Nenhuma conversa encontrada.";
@@ -514,6 +558,11 @@
       return;
     }
     selected = {...contact, nome:String(contact.nome || contact.telefone)};
+    $("deskContactAvatar91").textContent = initials(selected.nome);
+    if (provider.value === "meta91") {
+      returningPhone91 = selected.telefone;
+      try {localStorage.setItem("bussi.desk91.lastPhone",returningPhone91);} catch {}
+    }
     desk.classList.add("has-thread");
     chat = [];
     canReply = false;
@@ -562,6 +611,8 @@
     older.hidden = true;
     more.hidden = true;
     $("bussiDeskContact").textContent = "Selecione uma conversa";
+    $("deskContactAvatar91").textContent = "•";
+    if (provider.value === "meta91") void syncBusiness91();
     $("bussiDeskPhone").textContent = "";
     desk.classList.remove("has-thread");
     renderContacts();
@@ -570,9 +621,9 @@
     $("bussiDeskListStatus").textContent = "Carregando conversas…";
     void loadContacts();
   });
-  $("bussiDeskRefresh").onclick = () => {void loadContacts(); void loadHistory();};
+  $("bussiDeskRefresh").onclick = () => {void syncBusiness91(true); void loadContacts(); void loadHistory();};
   $("bussiDeskBack").onclick = () => {desk.classList.remove("has-thread"); search.focus();};
-  nav.addEventListener("click",() => {void loadContacts(); void loadHistory();});
+  nav.addEventListener("click",() => {void syncBusiness91(); void loadContacts(); void loadHistory();});
   pane.querySelectorAll("[data-desk-view]").forEach(button => {
     button.addEventListener("click",() => {
       const destination = [...document.querySelectorAll(".nav button[data-view]")]
@@ -621,7 +672,7 @@
   });
   $("deskProfile91").hidden = provider.value !== "meta91";
   setComposer();
-  window.BussiDesk = {setDirectory(value){directory91=value;if(directoryMode91) renderContacts();renderClientInfo91();},setConnection(value){api=value}, start91(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} choose(contact); showDeskAction91("deskModelsPanel91"); void loadModels91.onclick();},open(contact){if (isNovus()) {provider.value="meta"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
+  window.BussiDesk = {setDirectory(value){directory91=value;if(directoryMode91) renderContacts();restoreConversation91();renderClientInfo91();},setConnection(value){api=value}, start91(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} choose(contact); showDeskAction91("deskModelsPanel91"); void loadModels91.onclick();},open(contact){if (isNovus()) {provider.value="meta"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
   window.setInterval(() => {
     if (!document.hidden && pane.classList.contains("active")) {
       void loadContacts();
