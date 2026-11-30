@@ -664,3 +664,8 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-thread-menu button { width:100%; padding:7px 8px; border:0; border-radius:5px; text-align:left; background:transparent; color:#ebf1fa; font:inherit; font-size:12px; cursor:pointer; }
 .bussi-desk-thread-menu button:hover,.bussi-desk-thread-menu button:focus-visible { background:#394760; }
 .bussi-desk-thread-menu button.is-danger { color:#ffb9c4; }
+
+.bussi-desk-direct-offer { flex-basis:100%; display:flex; flex-wrap:wrap; align-items:center; gap:6px; border:1px solid #4d607b; border-radius:8px; background:#222d3d; padding:8px; }
+.bussi-desk-direct-offer[hidden] { display:none; }
+.bussi-desk-direct-offer p { flex-basis:100%; color:#e0eaff; }
+.bussi-desk-direct-offer p:empty { display:none; }

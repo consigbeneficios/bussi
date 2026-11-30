@@ -479,9 +479,49 @@
     return labels;
   }
 
+  const offerToggle91 = $("deskPrepareOffer91"), offerPanel91 = $("deskDirectOffer91");
+  const offerSummary91 = $("deskDirectOfferSummary91"), offerStatus91 = $("deskDirectOfferStatus91");
+  const offerSend91 = $("deskDirectOfferSend91");
+  let preparedOffer91;
+  function closeDirectOffer91() {
+    preparedOffer91 = null;
+    offerPanel91.hidden = true;
+    offerToggle91.setAttribute("aria-expanded","false");
+  }
+  offerToggle91.onclick = () => {
+    if (!offerPanel91.hidden) {closeDirectOffer91();return;}
+    const registration = directory91.find(row => row.telefone === contact91());
+    const offer = registration?.oferta;
+    if (!offer) return;
+    preparedOffer91 = offer;
+    offerSummary91.textContent = [offer.nome,offer.telefone,"Contrato "+offer.contrato,
+      money91.format(offer.original/100)+" → "+money91.format(offer.desconto/100)].join(" · ");
+    offerStatus91.textContent = "";
+    offerPanel91.hidden = false;
+    offerToggle91.setAttribute("aria-expanded","true");
+  };
+  $("deskDirectOfferCancel91").onclick = closeDirectOffer91;
+  offerSend91.onclick = async () => {
+    const offer = preparedOffer91;
+    if (!offer || offer.telefone !== contact91() || offerSend91.disabled) return;
+    offerSend91.disabled = true;
+    offerStatus91.textContent = "Conferindo cadastro e enviando…";
+    try {
+      const result = await api({action:"janeiro_enviar",...offer,consentimento:true});
+      if (preparedOffer91 !== offer) return;
+      offerStatus91.textContent = ({aceito:"Oferta aceita pela Meta.",ja_registrado:"Já existe uma oferta para este contato.",
+        recusado:"A Meta recusou o envio.",incerto:"Envio a confirmar. Consulte o acompanhamento."})[result.status] || "Confira o acompanhamento.";
+      await refreshOrganization91();
+      await loadHistory();
+    } catch (error) {
+      if (preparedOffer91 === offer) offerStatus91.textContent = error.message;
+    } finally {offerSend91.disabled = false;}
+  };
+
   function renderClientInfo91() {
     const phone = contact91();
     clientInfo91.hidden = !phone;
+    if (preparedOffer91 && preparedOffer91.telefone !== phone) closeDirectOffer91();
     if (!phone) return;
     const state = labels91.get(phone) || {};
     paintActivity91(phone,state);
@@ -493,6 +533,7 @@
     showContactPhoto91($("deskContactAvatar91"),selected);
     const registration = directory91.find(contact => contact.telefone === phone);
     const offer = registration?.oferta;
+    offerToggle91.hidden = !offer || Boolean(state.oferta);
     clientPhotoButton91.hidden = false;
     clientData91.textContent = [registration?.contrato ? "Contrato "+registration.contrato : "",registration?.email].filter(Boolean).join(" · ");
     $("deskClientInvoice91").textContent = !organizationLoaded91 ? "Consultando fatura…" : state.numero

@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-acoes-conversa">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-oferta-preenchida">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -387,8 +387,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button id="deskContract91" class="btn ghost" type="button" hidden>Fechar contrato</button>
                 </div></details>
                 <button id="deskManualInvoice91" class="btn primary" type="button" hidden>Gerar fatura manual</button>
+                <button id="deskPrepareOffer91" class="btn primary" type="button" aria-controls="deskDirectOffer91" aria-expanded="false" hidden>Preparar oferta</button>
                 <button id="deskActivityToggle91" class="btn ghost" type="button" aria-controls="deskActivity91" aria-expanded="false" hidden>Atividade</button>
                 <button id="deskUseSignature91" class="btn ghost" type="button" hidden>Inserir assinatura</button>
+                </div>
+                <div id="deskDirectOffer91" class="bussi-desk-direct-offer" hidden>
+                  <p id="deskDirectOfferSummary91"></p>
+                  <p id="deskDirectOfferStatus91" role="status"></p>
+                  <button id="deskDirectOfferSend91" class="btn primary" type="button">Enviar oferta de janeiro</button>
+                  <button id="deskDirectOfferCancel91" class="btn ghost" type="button">Cancelar</button>
                 </div>
                 <ol id="deskActivity91" class="bussi-desk-activity" aria-label="Atividade da oferta" hidden></ol>
                 <div id="deskManualResult91" class="bussi-desk-invoice-result" hidden>
@@ -1175,7 +1182,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-acoes-conversa"></script>
+<script src="bussi-desk.js?v=20261130-oferta-preenchida"></script>
 <script src="bussi-nitro.js?v=20261130-mensagens91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
