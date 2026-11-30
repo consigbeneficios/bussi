@@ -312,6 +312,9 @@
   }
   for (const button of folderItems91) button.onclick = () => {
     folder91.value = button.dataset.deskFolder;
+    selectedFilter91 = "";
+    search.value = "";
+    try {localStorage.removeItem("bussi.desk91.label");} catch {}
     setDirectoryMode91(folder91.value === "ativa");
   };
   const archive91 = $("deskArchive91"), trash91 = $("deskTrash91"), restore91 = $("deskRestore91");
@@ -681,16 +684,17 @@
 
   directoryModeButton91.onclick = () => {folder91.value="ativa";setDirectoryMode91(true);}
   chatsModeButton91.onclick = () => setDirectoryMode91(false);
-  function errorCount91(folder) {
-    return [...labels91.values()].filter(item => (item.pasta || "ativa") === folder && item.mensagem_com_erro).length;
+  function folderCount91(folder, label) {
+    return [...labels91.values()].filter(item => (item.pasta || "ativa") === folder && item[label]).length;
   }
 
   for (const button of filterButtons91) button.onclick = () => {
     const label = button.dataset.deskFilter;
     selectedFilter91 = selectedFilter91 === label ? "" : label;
     try {localStorage.setItem("bussi.desk91.label",selectedFilter91);} catch {}
-    if (selectedFilter91 === "mensagem_com_erro" && folder91.value === "ativa" &&
-        !errorCount91("ativa") && errorCount91("arquivar")) {
+    const showArchived = ["mensagem_com_erro","encerrado"].includes(selectedFilter91) &&
+      !folderCount91("ativa",selectedFilter91) && folderCount91("arquivar",selectedFilter91);
+    if (folder91.value === "ativa" && showArchived) {
       folder91.value = "arquivar";
       setDirectoryMode91(false);
       return;
@@ -873,9 +877,10 @@
             (!selectedLabel || labelsFor91(directory91.find(item => item.telefone === contact.telefone) || contact).includes(selectedLabel)))
           .sort((left,right) => (right.ocorrido_em || "").localeCompare(left.ocorrido_em || ""));
       }
-      const archivedErrors = selectedLabel === "mensagem_com_erro" && folder91.value !== "arquivar" ? errorCount91("arquivar") : 0;
-      $("bussiDeskListStatus").textContent = rows.length ? "" : archivedErrors
-        ? "Nenhum erro nesta pasta. Veja "+archivedErrors+" em Arquivadas."
+      const archivedMatches = ["mensagem_com_erro","encerrado"].includes(selectedLabel) && folder91.value !== "arquivar"
+        ? folderCount91("arquivar",selectedLabel) : 0;
+      $("bussiDeskListStatus").textContent = rows.length ? "" : archivedMatches
+        ? "Veja "+archivedMatches+" em Arquivadas."
         : "Nenhuma conversa ou contato nesta lista.";
     }
     for (const contact of rows) {
