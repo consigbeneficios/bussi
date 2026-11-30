@@ -331,7 +331,7 @@
   }
   function paintActivity91(phone,state) {
     const entries = [
-      state.oferta === "aceito" && ["Oferta enviada",state.oferta_em],
+      state.oferta === "aceito" && [state.oferta_falhou ? "Falha na entrega da oferta" : "Oferta enviada",state.oferta_em],
       state.oferta_lida && ["Oferta visualizada",state.oferta_lida_em],
       state.resposta_em && ["Cliente respondeu EU QUERO",state.resposta_em],
       state.confirmacao_lida && ["Confirmação visualizada",state.confirmacao_lida_em],
@@ -379,7 +379,7 @@
   const signature91 = $("deskSignature91");
   const addSignature91 = $("deskUseSignature91");
   const profileStatus91 = $("deskProfileStatus91");
-  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
+  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
   const money91 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   let directory91 = [], labels91 = new Map(), profile91 = {}, directoryMode91 = false, organizationBusy91 = false, organizationLoaded91 = false;
   try {selectedFilter91 = localStorage.getItem("bussi.desk91.label") || "";} catch {}
@@ -510,11 +510,17 @@
     finally {editSave91.disabled = false;}
   };
 
+  function failureDetail91(code) {
+    if (Number(code) === 130472) return "130472 · Destinatário em experimento de marketing da Meta";
+    return code ? "Código Meta "+code : "";
+  }
+
   function labelsFor91(contact) {
     const state = labels91.get(contact.telefone) || {};
     const labels = [];
     if (organizationLoaded91 && contact.oferta && !state.oferta && !state.encerrado && !state.fechado && !state.pago) labels.push("pronto");
-    if (state.oferta === "aceito") labels.push("enviado");
+    if (state.oferta_falhou) labels.push("falha");
+    else if (state.oferta === "aceito") labels.push("enviado");
     if (state.aprovado) labels.push("aprovado");
     if (state.encerrado) labels.push("encerrado");
     if (state.fechado || state.pago) labels.push("fechado");
@@ -610,7 +616,9 @@
       ? "Fatura "+String(state.numero).padStart(4,"0")+" · "+(state.pago ? "Paga" : state.situacao || "Gerada") + (state.fatura_em ? " · " + dateAndTime91(state.fatura_em) : "")
       : "Sem fatura de janeiro gerada";
     const values = (original,desconto) => money91.format(original/100)+" → "+money91.format(desconto/100);
-    $("deskClientOffer91").textContent = state.oferta === "aceito"
+    $("deskClientOffer91").textContent = state.oferta_falhou
+      ? ["Falha na entrega da oferta",failureDetail91(state.oferta_erro)].filter(Boolean).join(" · ")
+      : state.oferta === "aceito"
       ? "Oferta enviada · "+values(state.original,state.desconto)
       : offer ? "Janeiro · Contrato "+offer.contrato+" · "+values(offer.original,offer.desconto)
         : "Cadastro sem oferta elegível";
@@ -872,6 +880,7 @@
         const badges = document.createElement("small");
         badges.className = "bussi-desk-labels";
         badges.textContent = labels.join(" · ");
+        if (labels91.get(contact.telefone)?.oferta_falhou) badges.classList.add("has-failure");
         text.append(badges);
       }
       const when = document.createElement("time");
@@ -886,6 +895,11 @@
         delivery.className = "bussi-desk-thread-delivery";
         delivery.dataset.visualizada = String(viewed);
         delivery.textContent = "Último envio "+sent+" · "+(viewed ? "Visualizada" : states[contact.ultima_saida_estado])+(readTime ? " às "+readTime : "");
+        if (contact.ultima_saida_estado === "failed") {
+          delivery.classList.add("has-failure");
+          const failure = failureDetail91(contact.ultima_saida_erro);
+          if (failure) delivery.textContent += " · "+failure;
+        }
         details.append(delivery);
       }
       if (contact.nao_lidas > 0) {
@@ -1002,6 +1016,11 @@
         quote.textContent = item.citacao;
         bubble.append(quote);
       }
+      if (item.estado === "failed" && !item.apagada) {
+        footer.classList.add("has-failure");
+        const failure = failureDetail91(item.codigo_erro);
+        if (failure) footer.textContent += " · "+failure;
+      }
       if (item.editada_em && !item.apagada) footer.textContent += " · Editada no BUSSI";
       bubble.append(content,footer);
       if (provider.value === "meta91" && !item.apagada) {
@@ -1117,7 +1136,7 @@
       const byId = new Map(chat.map(m => [m.id,m]));
       for (const item of result.mensagens) byId.set(item.id,item);
       const next = [...byId.values()];
-      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto);
+      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.codigo_erro !== chat[i]?.codigo_erro || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto);
       chat = next;
       if (before || !hadMessages) older.hidden = !result.mais || Boolean(before && !changed);
       if (changed || !hadMessages) renderMessages(!before && (atBottom || !hadMessages));

@@ -689,3 +689,5 @@ body { background: var(--bg); color: var(--ink); }
 #inbox #deskModeChats91[hidden] { display:none; }
 #inbox .bussi-desk-thread.has-sent:not(.has-unread):not([aria-pressed="true"]) { opacity:.68; }
 #inbox .bussi-desk-thread.has-sent:hover,#inbox .bussi-desk-thread.has-sent:focus-visible { opacity:1; }
+
+#inbox .bussi-desk-thread .has-failure, #inbox .bussi-desk-bubble small.has-failure { color:#ffb2bc; white-space:normal; overflow-wrap:anywhere; }
