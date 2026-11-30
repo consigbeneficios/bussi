@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-perfil-whatsapp">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-painel91">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -278,6 +278,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <div><h2>Atendimento WhatsApp</h2></div>
           <div class="toolbar bussi-desk-shortcuts" aria-label="Atalhos do Bussi">
             <button class="btn ghost" type="button" data-desk-view="crm">Clientes</button>
+            <button class="btn ghost" type="button" data-desk-view="campaigns">Campanhas</button>
             <button class="btn ghost" type="button" id="showJanuaryDesk" aria-controls="bussiDeskJanuary" aria-expanded="false">Oferta de janeiro</button>
             <button class="btn ghost" type="button" data-desk-view="charges">Faturas e Pix</button>
             <button class="btn ghost" type="button" id="bussiDeskRefresh">Atualizar</button>
@@ -314,6 +315,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <p id="deskBusinessStatus91" role="status"></p>
               </div>
               <form id="deskProfileForm91">
+                <label>Status do perfil no BUSSI <input id="deskProfileAbout91" maxlength="139" autocomplete="off"></label>
+                <label>Foto do perfil no BUSSI <input id="deskProfileFile91" type="file" accept="image/jpeg,image/png,image/webp"></label>
                 <label>Nome no Atendimento <input id="deskProfileInput91" maxlength="80" autocomplete="off"></label>
                 <label>Assinatura para respostas <input id="deskSignature91" maxlength="160" autocomplete="off"></label>
                 <button class="btn ghost" type="submit">Salvar perfil</button>
@@ -325,12 +328,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button class="btn ghost" id="deskModeChats91" type="button" aria-pressed="true">Conversas</button>
                 <button class="btn ghost" id="deskModeContacts91" type="button" aria-pressed="false">Contatos e etiquetas</button>
               </div>
-              <label for="deskContactFilter91" hidden>Etiqueta</label>
-              <select id="deskContactFilter91" aria-label="Filtrar contatos por etiqueta" hidden>
-                <option value="">Todos os contatos</option><option value="pronto">Prontos para enviar</option>
-                <option value="enviado">Enviados</option><option value="aprovado">Aprovados</option>
-                <option value="encerrado">Encerrados</option><option value="pago">Pagos</option>
-              </select>
+              <div id="deskContactFilters91" class="bussi-desk-filterbar" role="group" aria-label="Filtrar por etiqueta" hidden>
+                <button type="button" data-desk-filter="pronto" aria-pressed="false" title="Liberado para enviar"><span></span>Liberado</button>
+                <button type="button" data-desk-filter="enviado" aria-pressed="false"><span></span>Enviado</button>
+                <button type="button" data-desk-filter="encerrado" aria-pressed="false"><span></span>Encerrado</button>
+                <button type="button" data-desk-filter="fechado" aria-pressed="false"><span></span>Contrato fechado</button>
+              </div>
             </div>
             <div class="bussi-desk-list-header">
               <h3 class="bussi-desk-list-heading">Conversas</h3>
@@ -355,6 +358,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <p id="deskClientInvoice91"></p><p id="deskClientOffer91"></p>
                 <button id="deskStartSelected91" class="btn primary" type="button" hidden>Iniciar atendimento</button>
                 <button id="deskCloseSelected91" class="btn ghost" type="button" hidden>Encerrar atendimento</button>
+                <button id="deskContract91" class="btn ghost" type="button" hidden>Fechar contrato</button>
+                <button id="deskManualInvoice91" class="btn ghost" type="button" hidden>Gerar fatura manual</button>
+                <div id="deskManualResult91" class="bussi-desk-invoice-result" hidden>
+                  <input id="deskManualUrl91" type="url" readonly aria-label="Link da fatura gerada">
+                  <button id="deskCopyInvoice91" class="btn ghost" type="button">Copiar link</button>
+                  <p id="deskManualStatus91" role="status"></p>
+                </div>
                 <button id="deskUseSignature91" class="btn ghost" type="button" hidden>Inserir assinatura</button>
               </div>
             </div>
@@ -1126,7 +1136,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-perfil-whatsapp"></script>
+<script src="bussi-desk.js?v=20261130-painel91"></script>
 <script src="bussi-nitro.js?v=20261130-etiquetas91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
