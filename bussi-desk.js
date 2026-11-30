@@ -385,7 +385,7 @@
   try {selectedFilter91 = localStorage.getItem("bussi.desk91.label") || "";} catch {}
   if (!filterButtons91.some(button => button.dataset.deskFilter === selectedFilter91)) selectedFilter91 = "";
   function paintFilters91() {
-    directoryFilters91.hidden = !directoryMode91;
+    directoryFilters91.hidden = provider.value !== "meta91";
     filterButtons91.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.deskFilter === selectedFilter91)));
   }
 
@@ -857,7 +857,8 @@
       } else {
         rows = [...labels91.values()].filter(item => item.pasta === folder91.value)
           .map(item => ({telefone:item.telefone,nome:item.nome_whatsapp || item.telefone,texto:item.ultima_mensagem || "",
-            ocorrido_em:item.ultima_em,direcao:item.direcao})).filter(matches)
+            ocorrido_em:item.ultima_em,direcao:item.direcao})).filter(contact => matches(contact) &&
+            (!selectedLabel || labelsFor91(directory91.find(item => item.telefone === contact.telefone) || contact).includes(selectedLabel)))
           .sort((left,right) => (right.ocorrido_em || "").localeCompare(left.ocorrido_em || ""));
       }
       $("bussiDeskListStatus").textContent = rows.length ? "" : "Nenhuma conversa ou contato nesta lista.";
