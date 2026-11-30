@@ -691,7 +691,35 @@
     return /^[+\d]+$/.test(name) ? name.slice(-2) : words.slice(0,2).map(word => Array.from(word)[0]).join("").toUpperCase();
   }
 
+  let threadActionBusy91 = false;
+  async function runThreadAction91(contact, action) {
+    if (!api || threadActionBusy91 || provider.value !== "meta91") return;
+    const phone = contact.telefone;
+    const current = labels91.get(phone) || {telefone:phone};
+    threadActionBusy91 = true;
+    try {
+      if (action === "continuar") {
+        if (["arquivar","lixeira"].includes(current.pasta)) await api({action:"atendimento_restaurar",telefone:phone});
+        if (current.encerrado) await api({action:"atendimento_reabrir",telefone:phone});
+        labels91.set(phone,{...current,pasta:"ativa",encerrado:false});
+        choose(contact);
+        if (!input.disabled) input.focus();
+      } else {
+        const request = {encerrar:"atendimento_encerrar",arquivar:"atendimento_arquivar",apagar:"atendimento_lixeira"}[action];
+        await api({action:request,telefone:phone});
+        labels91.set(phone,{...current,...(action === "encerrar"
+          ? {encerrado:true} : {pasta:action === "apagar" ? "lixeira" : "arquivar"})});
+      }
+      renderContacts();
+      renderClientInfo91();
+      await refreshOrganization91();
+    } catch (error) {
+      $("bussiDeskListStatus").textContent = error.message;
+    } finally {threadActionBusy91 = false;}
+  }
+
   function renderContacts() {
+    const openThread = threadBox.querySelector(".bussi-desk-thread-menu[open]")?.dataset.phone;
     threadBox.replaceChildren();
     const query = search.value.trim().toLocaleLowerCase("pt-BR");
     const selectedLabel = selectedFilter91;
@@ -743,7 +771,39 @@
       }
       item.append(avatar,details,when);
       item.addEventListener("click",() => choose(contact));
-      threadBox.append(item);
+      if (provider.value !== "meta91" || directoryMode91) {
+        threadBox.append(item);
+        continue;
+      }
+      const card = document.createElement("div");
+      card.className = "bussi-desk-thread-card";
+      const menu = document.createElement("details");
+      menu.className = "bussi-desk-thread-menu";
+      menu.dataset.phone = contact.telefone;
+      menu.open = openThread === contact.telefone;
+      const toggle = document.createElement("summary");
+      toggle.textContent = "⋯";
+      toggle.setAttribute("aria-label","Ações da conversa com "+crmName91(contact));
+      toggle.title = "Ações da conversa";
+      const panel = document.createElement("div");
+      const status = labels91.get(contact.telefone) || {};
+      for (const [id,label,available] of [
+        ["continuar","Continuar atendimento",true],
+        ["encerrar","Encerrar",!status.encerrado && status.pasta !== "lixeira"],
+        ["arquivar","Arquivar",status.pasta !== "arquivar" && status.pasta !== "lixeira"],
+        ["apagar","Apagar",status.pasta !== "lixeira"],
+      ]) {
+        if (!available) continue;
+        const action = document.createElement("button");
+        action.type = "button";
+        action.textContent = label;
+        if (id === "apagar") {action.className = "is-danger";action.title = "Mover para a lixeira";}
+        action.onclick = () => {menu.open = false;void runThreadAction91(contact,id);};
+        panel.append(action);
+      }
+      menu.append(toggle,panel);
+      card.append(item,menu);
+      threadBox.append(card);
     }
   }
 
