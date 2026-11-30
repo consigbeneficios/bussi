@@ -302,7 +302,18 @@
           : (statusLabels[status] || "Confira o acompanhamento.") + (status === "aceito" ? ". Aguarde a confirmação de entrega." : ".");
       });
     };
+    const januaryPanel = $("bussiDeskJanuary");
+    const januaryToggle = $("showJanuaryDesk");
+    if (januaryPanel && januaryToggle) januaryToggle.onclick = () => {
+      januaryPanel.hidden = !januaryPanel.hidden;
+      januaryToggle.setAttribute("aria-expanded",String(!januaryPanel.hidden));
+      if (!januaryPanel.hidden) januaryRecipient.focus();
+    };
     $("openJanuaryDesk").onclick = () => {
+      if (januaryPanel && januaryToggle) {
+        januaryPanel.hidden = true;
+        januaryToggle.setAttribute("aria-expanded","false");
+      }
       deskProvider.value = "meta91";
       deskProvider.dispatchEvent(new Event("change"));
       document.querySelector('[data-view="inbox"]')?.click();
