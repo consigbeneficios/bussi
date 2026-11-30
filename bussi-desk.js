@@ -856,7 +856,32 @@
     } finally {threadActionBusy91 = false;}
   }
 
+  function paintFilterCounts91() {
+    if (provider.value !== "meta91") return;
+    const currentFolder = folder91.value;
+    const entries = new Map([...labels91.values()].map(item => [item.telefone,{telefone:item.telefone}]));
+    for (const contact of directory91) entries.set(contact.telefone,contact);
+    const counts = new Map();
+    for (const contact of entries.values()) {
+      if ((labels91.get(contact.telefone)?.pasta || "ativa") !== currentFolder) continue;
+      for (const label of labelsFor91(contact)) counts.set(label,(counts.get(label) || 0)+1);
+    }
+    for (const button of filterButtons91) {
+      let badge = button.querySelector(".bussi-desk-filter-count");
+      if (!badge) {
+        badge = document.createElement("small");
+        badge.className = "bussi-desk-filter-count";
+        badge.setAttribute("aria-hidden","true");
+        button.append(badge);
+      }
+      const count = counts.get(button.dataset.deskFilter) || 0;
+      badge.textContent = organizationLoaded91 ? String(count) : "–";
+      button.setAttribute("aria-description",organizationLoaded91 ? count+" nesta pasta" : "Carregando quantidade");
+    }
+  }
+
   function renderContacts() {
+    paintFilterCounts91();
     const openThread = threadBox.querySelector(".bussi-desk-thread-menu[open]")?.dataset.phone;
     threadBox.replaceChildren();
     const query = search.value.trim().toLocaleLowerCase("pt-BR");

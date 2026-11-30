@@ -703,3 +703,6 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-filterbar [data-desk-filter="mensagem_com_erro"] span { background:#ff8794; }
 
 .bussi-desk-filterbar [data-desk-filter="mensagem_visualizada"] span { background:#8ebaff; }
+
+#inbox .bussi-desk-filter-count { margin-inline-start:auto; font-size:10px; color:#aebad0; font-variant-numeric:tabular-nums; }
+#inbox .bussi-desk-filterbar button[aria-pressed="true"] .bussi-desk-filter-count { color:#deebff; }
