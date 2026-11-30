@@ -338,7 +338,8 @@
       if (!/^55\d{10,11}$/.test(telefone)) continue;
       const current = directory.get(telefone);
       directory.set(telefone,{telefone,nome:current?.nome || String(client.name || telefone),
-        oferta:eligible.get(telefone) || null});
+        oferta:eligible.get(telefone) || null,contrato:current?.contrato || String(client.contract || ""),
+        email:current?.email || String(client.email || "")});
     }
     window.BussiDesk?.setDirectory([...directory.values()]);
     if (januaryRecipient) {

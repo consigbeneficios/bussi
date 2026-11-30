@@ -370,6 +370,50 @@
       || contact.nome || phone || "Contato";
   }
 
+  const contactPhotos91 = new Map();
+  const clientPhotoButton91 = $("deskClientPhoto91");
+  const clientPhotoFile91 = $("deskClientPhotoFile91");
+  const clientData91 = $("deskClientData91");
+  let menuMessage91 = null;
+
+  function showContactPhoto91(element,contact) {
+    const name = crmName91(contact);
+    const picture = provider.value === "meta91" ? contactPhotos91.get(contact.telefone) : null;
+    if (!picture) {
+      if (element.textContent !== initials(name) || element.firstElementChild) element.textContent = initials(name);
+      return;
+    }
+    if (element.firstElementChild?.getAttribute("src") === picture) return;
+    const image = document.createElement("img");
+    image.alt = "";
+    image.src = picture;
+    image.onerror = () => {element.textContent = initials(name);};
+    element.replaceChildren(image);
+  }
+
+  clientPhotoButton91.onclick = () => clientPhotoFile91.click();
+  clientPhotoFile91.onchange = async () => {
+    const phone = contact91(), file = clientPhotoFile91.files[0];
+    clientPhotoFile91.value = "";
+    if (!phone || !file) return;
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 250 * 1024) {
+      note.textContent = "Use uma foto JPG, PNG ou WebP de até 250 KB.";
+      return;
+    }
+    clientPhotoButton91.disabled = true;
+    try {
+      const foto = "data:"+file.type+";base64,"+await mediaBase64(file);
+      const result = await api({action:"atendimento_foto_contato",telefone:phone,foto});
+      contactPhotos91.set(phone,result.foto);
+      renderContacts();
+      if (contact91() === phone) {
+        renderClientInfo91();
+        note.textContent = "Foto do contato salva.";
+      }
+    } catch (error) {if (contact91() === phone) note.textContent = error.message;}
+    finally {clientPhotoButton91.disabled = false;}
+  };
+
   function labelsFor91(contact) {
     const state = labels91.get(contact.telefone) || {};
     const labels = [];
@@ -393,8 +437,11 @@
     restore91.hidden = !organizationLoaded91 || !["arquivar","lixeira"].includes(state.pasta);
     const currentName = crmName91(selected);
     $("bussiDeskContact").textContent = currentName;
-    $("deskContactAvatar91").textContent = initials(currentName);
-    const offer = directory91.find(contact => contact.telefone === phone)?.oferta;
+    showContactPhoto91($("deskContactAvatar91"),selected);
+    const registration = directory91.find(contact => contact.telefone === phone);
+    const offer = registration?.oferta;
+    clientPhotoButton91.hidden = false;
+    clientData91.textContent = [registration?.contrato ? "Contrato "+registration.contrato : "",registration?.email].filter(Boolean).join(" · ");
     $("deskClientInvoice91").textContent = !organizationLoaded91 ? "Consultando fatura…" : state.numero
       ? "Fatura "+String(state.numero).padStart(4,"0")+" · "+(state.pago ? "Paga" : state.situacao || "Gerada") + (state.fatura_em ? " · " + dateAndTime91(state.fatura_em) : "")
       : "Sem fatura de janeiro gerada";
@@ -613,7 +660,7 @@
       item.setAttribute("aria-pressed",String(contactKey(contact) === contactKey(selected)));
       const avatar = document.createElement("span");
       avatar.className = "bussi-desk-avatar";
-      avatar.textContent = initials(crmName91(contact));
+      showContactPhoto91(avatar,contact);
       const details = document.createElement("span");
       const name = document.createElement("strong");
       name.textContent = crmName91(contact);
@@ -699,13 +746,55 @@
       const bubble = document.createElement("div");
       bubble.className = "bussi-desk-bubble" + (item.direcao === "saida" ? " outbound" : "");
       const content = document.createElement("p");
-      content.textContent = item.texto;
+      content.textContent = item.apagada ? "Mensagem apagada" : item.texto;
+      bubble.classList.toggle("is-deleted",Boolean(item.apagada));
       const footer = document.createElement("small");
       const state = item.direcao === "saida" ? states[item.estado] : "";
       const time = item.estado_em ? shortTime.format(new Date(item.estado_em)) : "";
       footer.textContent = shortTime.format(new Date(item.ocorrido_em)) + (state ? " · "+state+(time ? " às "+time : "") : "");
       if (item.estado_em) footer.title = state + " em " + dateAndTime91(item.estado_em);
       bubble.append(content,footer);
+      if (provider.value === "meta91" && !item.apagada) {
+        const menu = document.createElement("details");
+        menu.className = "bussi-desk-message-actions";
+        const toggle = document.createElement("summary");
+        toggle.textContent = "⋯";
+        toggle.setAttribute("aria-label","Opções da mensagem");
+        const controls = document.createElement("div");
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Apagar mensagem";
+        remove.onclick = () => {
+          if (menuMessage91 !== item.id) {
+            menuMessage91 = item.id;
+            remove.textContent = "Confirmar exclusão no BUSSI";
+            return;
+          }
+          const phone = contact91();
+          if (!phone) return;
+          remove.disabled = true;
+          void api({action:"atendimento_apagar_mensagem",telefone:phone,id:item.id}).then(async () => {
+            menuMessage91 = null;
+            if (contact91() === phone) {
+              chat = chat.map(row => row.id === item.id ? {...row,apagada:true,texto:""} : row);
+              renderMessages(false);
+              note.textContent = "Mensagem apagada no BUSSI.";
+              await loadHistory();
+            }
+            void loadContacts();
+          }).catch(error => {if (contact91() === phone) note.textContent = error.message;})
+            .finally(() => {remove.disabled = false;});
+        };
+        menu.addEventListener("toggle",() => {
+          if (!menu.open && menuMessage91 === item.id) {
+            menuMessage91 = null;
+            remove.textContent = "Apagar mensagem";
+          }
+        });
+        controls.append(remove);
+        menu.append(toggle,controls);
+        bubble.append(menu);
+      }
       messages.append(bubble);
     }
     if (scrollToEnd) history.scrollTop = history.scrollHeight;
@@ -719,6 +808,10 @@
     try {
       const result = await api({action:route("atendimento_historico","novus_historico"),...address(phone),antes:before ?? null});
       if (seq !== historySeq || contactKey(selected) !== phone) return;
+      if (provider.value === "meta91" && Object.hasOwn(result,"foto") && contactPhotos91.get(phone) !== result.foto) {
+        contactPhotos91.set(phone,result.foto);
+        renderContacts();
+      }
       const hadMessages = chat.length > 0;
       const windowChanged = canReply !== result.pode_responder;
       canReply = result.pode_responder;
@@ -726,7 +819,7 @@
       const byId = new Map(chat.map(m => [m.id,m]));
       for (const item of result.mensagens) byId.set(item.id,item);
       const next = [...byId.values()];
-      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.texto !== chat[i]?.texto);
+      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.apagada !== chat[i]?.apagada || item.texto !== chat[i]?.texto);
       chat = next;
       if (before || !hadMessages) older.hidden = !result.mais || Boolean(before && !changed);
       if (changed || !hadMessages) renderMessages(!before && (atBottom || !hadMessages));
@@ -745,7 +838,8 @@
       return;
     }
     selected = {...contact,nome:crmName91(contact)};
-    $("deskContactAvatar91").textContent = initials(selected.nome);
+    showContactPhoto91($("deskContactAvatar91"),selected);
+    menuMessage91 = null;
     if (provider.value === "meta91") {
       returningPhone91 = selected.telefone;
       try {localStorage.setItem("bussi.desk91.lastPhone",returningPhone91);} catch {}

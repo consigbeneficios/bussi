@@ -593,3 +593,18 @@ body { background: var(--bg); color: var(--ink); }
   .bussi-desk-contact-summary { flex-basis:100%; }
   .bussi-desk-manage-menu { inset-inline-start:0; inset-inline-end:auto; }
 }
+
+#deskProfile91 summary, .bussi-desk-manage summary { border:1px solid #526077; border-radius:9px; background:#252d3a; color:#eff4ff; }
+#deskProfile91 summary { min-height:36px; padding:5px 8px; }
+#deskClientData91 { color:#bdc7d6; overflow-wrap:anywhere; }
+#deskClientData91:empty { display:none; }
+#inbox .bussi-desk-avatar img { width:100%; height:100%; border-radius:inherit; object-fit:cover; }
+#inbox .bussi-desk-bubble { position:relative; }
+#inbox .bussi-desk-bubble:has(.bussi-desk-message-actions) { padding-inline-end:32px; }
+#inbox .bussi-desk-bubble.is-deleted p { font-style:italic; color:#c5cedc; }
+.bussi-desk-message-actions { position:absolute; inset:4px 4px auto auto; }
+.bussi-desk-message-actions summary { display:grid; place-items:center; width:25px; height:23px; border:1px solid #58647a; border-radius:7px; background:#303849; color:#f1f5ff; font-size:17px; cursor:pointer; }
+.bussi-desk-message-actions summary::-webkit-details-marker { display:none; }
+.bussi-desk-message-actions[open] { z-index:3; }
+.bussi-desk-message-actions > div { position:absolute; right:0; min-width:max-content; padding:4px; border:1px solid #58647a; border-radius:8px; background:#222936; box-shadow:0 8px 20px #0005; }
+.bussi-desk-message-actions button { color:#ffd8df; background:#33242e; border:1px solid #6e4759; border-radius:6px; padding:6px 9px; cursor:pointer; }
