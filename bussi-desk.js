@@ -382,7 +382,7 @@
   const signature91 = $("deskSignature91");
   const addSignature91 = $("deskUseSignature91");
   const profileStatus91 = $("deskProfileStatus91");
-  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",respondeu:"Respondeu",mensagem_enviada:"Mensagem enviada",recebida_em_aberto:"Aguardando resposta",mensagem_com_erro:"Com erro",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
+  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",respondeu:"Respondeu",mensagem_enviada:"Mensagem enviada",recebida_em_aberto:"Aguardando resposta",mensagem_com_erro:"Com erro",mensagem_visualizada:"Visualizada",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
   const money91 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   let directory91 = [], labels91 = new Map(), profile91 = {}, directoryMode91 = false, organizationBusy91 = false, organizationLoaded91 = false;
   try {selectedFilter91 = localStorage.getItem("bussi.desk91.label") || "";} catch {}
@@ -529,6 +529,7 @@
     if (state.mensagem_enviada) labels.push("mensagem_enviada");
     if (state.recebida_em_aberto) labels.push("recebida_em_aberto");
     if (state.mensagem_com_erro) labels.push("mensagem_com_erro");
+    if (state.mensagem_visualizada) labels.push("mensagem_visualizada");
     if (state.encerrado) labels.push("encerrado");
     if (state.fechado || state.pago) labels.push("fechado");
     if (state.pago) labels.push("pago");
@@ -692,7 +693,7 @@
     const label = button.dataset.deskFilter;
     selectedFilter91 = selectedFilter91 === label ? "" : label;
     try {localStorage.setItem("bussi.desk91.label",selectedFilter91);} catch {}
-    const showArchived = ["mensagem_com_erro","encerrado"].includes(selectedFilter91) &&
+    const showArchived = ["mensagem_com_erro","encerrado","mensagem_visualizada"].includes(selectedFilter91) &&
       !folderCount91("ativa",selectedFilter91) && folderCount91("arquivar",selectedFilter91);
     if (folder91.value === "ativa" && showArchived) {
       folder91.value = "arquivar";
@@ -877,7 +878,7 @@
             (!selectedLabel || labelsFor91(directory91.find(item => item.telefone === contact.telefone) || contact).includes(selectedLabel)))
           .sort((left,right) => (right.ocorrido_em || "").localeCompare(left.ocorrido_em || ""));
       }
-      const archivedMatches = ["mensagem_com_erro","encerrado"].includes(selectedLabel) && folder91.value !== "arquivar"
+      const archivedMatches = ["mensagem_com_erro","encerrado","mensagem_visualizada"].includes(selectedLabel) && folder91.value !== "arquivar"
         ? folderCount91("arquivar",selectedLabel) : 0;
       $("bussiDeskListStatus").textContent = rows.length ? "" : archivedMatches
         ? "Veja "+archivedMatches+" em Arquivadas."

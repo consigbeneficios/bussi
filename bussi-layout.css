@@ -701,3 +701,5 @@ body { background: var(--bg); color: var(--ink); }
 
 .bussi-desk-filterbar [data-desk-filter="recebida_em_aberto"] span { background:#80dfaf; }
 .bussi-desk-filterbar [data-desk-filter="mensagem_com_erro"] span { background:#ff8794; }
+
+.bussi-desk-filterbar [data-desk-filter="mensagem_visualizada"] span { background:#8ebaff; }
