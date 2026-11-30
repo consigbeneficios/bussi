@@ -985,6 +985,51 @@
     if (!novus && selected && !canReply && !note.textContent) note.textContent = "A resposta livre fica disponível por 24 horas após a última mensagem do cliente.";
   }
 
+  const openImages91 = new Map();
+  function addMessageImage91(bubble,item) {
+    const phone = contact91();
+    const key = phone+":"+item.id;
+    if (item.apagada || item.tipo !== "image" || !phone) return;
+    const picture = openImages91.get(key);
+    if (picture) {
+      const image = document.createElement("img");
+      image.className = "bussi-desk-message-image";
+      image.src = picture;
+      image.alt = "Imagem da conversa";
+      bubble.append(image);
+      return;
+    }
+    if (!item.imagem_disponivel) {
+      const notice = document.createElement("small");
+      notice.className = "bussi-desk-image-note";
+      notice.textContent = "Arquivo indisponível nesta mensagem.";
+      bubble.append(notice);
+      return;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn ghost bussi-desk-image-open";
+    button.textContent = "Abrir imagem";
+    button.onclick = async () => {
+      button.disabled = true;
+      button.textContent = "Abrindo imagem…";
+      try {
+        const result = await api({action:"atendimento_abrir_imagem",telefone:phone,id:item.id});
+        if (contact91() !== phone || !chat.some(row => row.id === item.id && !row.apagada)) return;
+        if (openImages91.size >= 4) openImages91.delete(openImages91.keys().next().value);
+        openImages91.set(key,"data:"+result.mime+";base64,"+result.arquivo);
+        renderMessages(false);
+        messages.querySelector('[data-message-id="'+item.id+'"]')?.scrollIntoView({block:"nearest"});
+      } catch (error) {
+        if (contact91() === phone) note.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Abrir imagem";
+      }
+    };
+    bubble.append(button);
+  }
+
   function renderMessages(scrollToEnd) {
     messages.replaceChildren();
     $("bussiDeskEmpty").hidden = chat.length > 0;
@@ -1022,7 +1067,10 @@
         if (failure) footer.textContent += " · "+failure;
       }
       if (item.editada_em && !item.apagada) footer.textContent += " · Editada no BUSSI";
-      bubble.append(content,footer);
+      bubble.dataset.messageId = String(item.id);
+      bubble.append(content);
+      addMessageImage91(bubble,item);
+      bubble.append(footer);
       if (provider.value === "meta91" && !item.apagada) {
         const menu = document.createElement("details");
         menu.className = "bussi-desk-message-actions";
@@ -1136,7 +1184,7 @@
       const byId = new Map(chat.map(m => [m.id,m]));
       for (const item of result.mensagens) byId.set(item.id,item);
       const next = [...byId.values()];
-      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.codigo_erro !== chat[i]?.codigo_erro || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto);
+      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.codigo_erro !== chat[i]?.codigo_erro || item.imagem_disponivel !== chat[i]?.imagem_disponivel || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto);
       chat = next;
       if (before || !hadMessages) older.hidden = !result.mais || Boolean(before && !changed);
       if (changed || !hadMessages) renderMessages(!before && (atBottom || !hadMessages));
@@ -1155,6 +1203,7 @@
       void loadHistory();
       return;
     }
+    openImages91.clear();
     selected = {...contact,nome:crmName91(contact)};
     showContactPhoto91($("deskContactAvatar91"),selected);
     menuMessage91 = null;
