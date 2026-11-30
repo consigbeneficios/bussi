@@ -45,6 +45,7 @@
     const phone = contact91();
     if (phone !== toolsContact91) {
       toolsContact91 = phone;
+      showDeskAction91(null);
       if (recorder91?.state === "recording") recorder91.stop();
       file91.value = "";
       attachment91 = null;
@@ -95,7 +96,22 @@
     }
   }
 
+  const actionButtons91 = [...(tools91?.querySelectorAll("button[aria-controls]") ?? [])];
+  function showDeskAction91(id) {
+    for (const button of actionButtons91) {
+      const panel = $(button.getAttribute("aria-controls"));
+      panel.hidden = panel.id !== id;
+      button.setAttribute("aria-expanded",String(!panel.hidden));
+    }
+  }
+
   if (tools91) {
+    for (const button of actionButtons91) {
+      button.onclick = () => {
+        const id = button.getAttribute("aria-controls");
+        showDeskAction91($(id).hidden ? id : null);
+      };
+    }
     quick91.onchange = () => {
       if (quick91.value) {
         input.value = input.value ? input.value + "\n" + quick91.value : quick91.value;
@@ -142,6 +158,7 @@
             const file = new File(chunks,"audio."+(mime === "audio/mp4" ? "m4a" : "ogg"),{type:mime});
             attachment91 = file.size && file.size <= maxMedia91 ? file : null;
             file91.value = "";
+            if (attachment91) showDeskAction91("deskMediaPanel91");
             toolsStatus91.textContent = attachment91 ? "Áudio pronto. Clique em Enviar anexo para enviar." : "Áudio inválido ou acima de 4 MB.";
           }
           syncTools91();
