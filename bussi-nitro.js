@@ -320,12 +320,39 @@
     };
   }
 
+  const startContact91 = $("startDeskContact91");
+  const startPanel91 = $("startDeskPanel91");
+  const startButton91 = $("startDesk91");
+  if (startPanel91 && startButton91) {
+    startButton91.onclick = () => {
+      startPanel91.hidden = !startPanel91.hidden;
+      startButton91.setAttribute("aria-expanded",String(!startPanel91.hidden));
+      if (!startPanel91.hidden) startContact91.focus();
+    };
+    startPanel91.onsubmit = event => {
+      event.preventDefault();
+      const contact = campaignRecipients().find(({telefone}) => telefone === startContact91.value);
+      if (!contact) return;
+      startPanel91.hidden = true;
+      startButton91.setAttribute("aria-expanded","false");
+      window.BussiDesk?.start91({nome:contact.nome,telefone:contact.telefone});
+    };
+    window.addEventListener("bussi:client-saved",() => fillCampaignRecipients());
+  }
+
   function fillCampaignRecipients() {
     const selected = recipientSelect.value;
     recipientSelect.replaceChildren(new Option("Selecione um cliente", ""));
     const recipients = campaignRecipients().sort((left, right) => left.nome.localeCompare(right.nome, "pt-BR"));
     for (const {nome, telefone} of recipients) recipientSelect.add(new Option(nome + " — " + telefone, telefone));
     if (recipients.some(({telefone}) => telefone === selected)) recipientSelect.value = selected;
+    if (startContact91) {
+      const previous = startContact91.value;
+      startContact91.replaceChildren(new Option("Selecione um contato",""));
+      for (const {nome,telefone} of recipients) startContact91.add(new Option(nome+" — "+telefone,telefone));
+      if (recipients.some(({telefone}) => telefone === previous)) startContact91.value = previous;
+      $("startDeskStatus91").textContent = recipients.length ? "" : "Nenhum contato elegível na base da oferta.";
+    }
     if (januaryRecipient) {
       const previous = januaryRecipient.value;
       januaryRecipient.replaceChildren(new Option("Selecione um cliente", ""));
