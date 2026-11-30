@@ -695,3 +695,6 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-message-image { display:block; width:auto; max-width:100%; max-height:min(420px,50vh); object-fit:contain; border-radius:8px; margin-top:7px; }
 #inbox .bussi-desk-image-open { margin-top:6px; padding:5px 8px; font-size:11px; }
 #inbox .bussi-desk-image-note { text-align:left; color:#b9c3d4; }
+
+.bussi-desk-filterbar [data-desk-filter="respondeu"] span { background:#c5a3ff; }
+.bussi-desk-filterbar [data-desk-filter="mensagem_enviada"] span { background:#67d7ea; }

@@ -379,7 +379,7 @@
   const signature91 = $("deskSignature91");
   const addSignature91 = $("deskUseSignature91");
   const profileStatus91 = $("deskProfileStatus91");
-  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
+  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",respondeu:"Respondeu",mensagem_enviada:"Mensagem enviada",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
   const money91 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   let directory91 = [], labels91 = new Map(), profile91 = {}, directoryMode91 = false, organizationBusy91 = false, organizationLoaded91 = false;
   try {selectedFilter91 = localStorage.getItem("bussi.desk91.label") || "";} catch {}
@@ -522,6 +522,8 @@
     if (state.oferta_falhou) labels.push("falha");
     else if (state.oferta === "aceito") labels.push("enviado");
     if (state.aprovado) labels.push("aprovado");
+    if (state.respondeu) labels.push("respondeu");
+    if (state.mensagem_enviada) labels.push("mensagem_enviada");
     if (state.encerrado) labels.push("encerrado");
     if (state.fechado || state.pago) labels.push("fechado");
     if (state.pago) labels.push("pago");
@@ -874,7 +876,8 @@
       name.textContent = crmName91(contact);
       const text = document.createElement("small");
       const known = directory91.find(row => row.telefone === contact.telefone);
-      const labels = provider.value === "meta91" ? labelsFor91(known || contact).map(label => stageNames91[label]) : [];
+      const labels = provider.value === "meta91" ? labelsFor91(known || contact).filter(label => label !== "mensagem_enviada" || !labels91.get(contact.telefone)?.oferta || labels91.get(contact.telefone)?.oferta_falhou)
+        .map(label => stageNames91[label]) : [];
       text.textContent = contact.texto ? (contact.direcao === "saida" ? "Você: " : "") + contact.texto : contact.telefone || "";
       if (labels.length) {
         const badges = document.createElement("small");

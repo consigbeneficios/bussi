@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-imagens">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-filtros-mensagem">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -349,6 +349,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button type="button" data-desk-filter="enviado" aria-pressed="false"><span></span>Enviado</button>
                 <button type="button" data-desk-filter="encerrado" aria-pressed="false"><span></span>Encerrado</button>
                 <button type="button" data-desk-filter="fechado" aria-pressed="false"><span></span>Contrato fechado</button>
+                <button type="button" data-desk-filter="respondeu" aria-pressed="false"><span></span>Responderam</button>
+                <button type="button" data-desk-filter="mensagem_enviada" aria-pressed="false"><span></span>Mensagem enviada</button>
               </div>
             </div>
             <div class="bussi-desk-list-header">
@@ -1184,7 +1186,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-imagens"></script>
+<script src="bussi-desk.js?v=20261130-filtros-mensagem"></script>
 <script src="bussi-nitro.js?v=20261130-contatos-auto"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
