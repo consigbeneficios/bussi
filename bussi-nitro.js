@@ -240,6 +240,7 @@
   const januarySend = $("sendJanuaryOffer");
   if (januaryRecipient && januaryStatus && januarySend) {
     const januaryApi = (action, payload = {}) => api("/functions/v1/bussi-whatsapp-91", {action, ...payload});
+    const januaryConsent = $("januaryConsent");
     const januaryModels = $("checkJanuaryModels");
     const januaryRefresh = $("refreshJanuaryFlow");
     const januaryRows = $("januaryRows");
@@ -275,7 +276,10 @@
       finally { button.disabled = button === januarySend && !januaryRecipient.value; }
     }
 
-    januaryRecipient.onchange = () => { januarySend.disabled = !januaryRecipient.value; };
+    januaryRecipient.onchange = () => {
+      januarySend.disabled = !januaryRecipient.value;
+      januaryConsent.checked = false;
+    };
     januaryModels.onclick = () => void januaryAction(januaryModels, async () => {
       const {imagem_pendente} = await januaryApi("janeiro_modelos");
       return imagem_pendente ? "Modelos aprovados. Falta configurar a imagem da oferta." : "Modelos de janeiro disponíveis para o 91.";
@@ -287,7 +291,11 @@
     januarySend.onclick = () => {
       const client = campaignRecipients().find(({telefone}) => telefone === januaryRecipient.value);
       if (!client) { januaryStatus.textContent = "Selecione um cliente com cadastro completo."; return; }
-      if (!window.confirm("Enviar a oferta de janeiro pelo número 91 para " + client.nome + "? Confirme somente se o cliente autorizou o contato pelo WhatsApp.")) return;
+      if (!januaryConsent.checked) {
+        januaryStatus.textContent = "Confirme a autorização do cliente antes de enviar.";
+        return;
+      }
+      januaryConsent.checked = false;
       void januaryAction(januarySend, async () => {
         const {status} = await januaryApi("janeiro_enviar", {...client, consentimento:true});
         return status === "ja_registrado" ? "Já existe uma oferta para esse telefone. Consulte o acompanhamento."
