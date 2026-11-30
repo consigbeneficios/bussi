@@ -251,6 +251,50 @@
   const filterButtons91 = [...directoryFilters91.querySelectorAll("[data-desk-filter]")];
   const contract91 = $("deskContract91");
   const invoice91 = $("deskManualInvoice91");
+  const activity91 = $("deskActivity91"), activityToggle91 = $("deskActivityToggle91");
+  let activityPhone91 = "", activityKey91 = "";
+  activityToggle91.onclick = () => {
+    activity91.hidden = !activity91.hidden;
+    activityToggle91.setAttribute("aria-expanded",String(!activity91.hidden));
+  };
+  function dateAndTime91(value) {
+    const date = new Date(value ?? NaN);
+    return Number.isFinite(date.valueOf()) ? timestamp.format(date) : "";
+  }
+  function paintActivity91(phone,state) {
+    const entries = [
+      state.oferta === "aceito" && ["Oferta enviada",state.oferta_em],
+      state.oferta_lida && ["Oferta visualizada",state.oferta_lida_em],
+      state.resposta_em && ["Cliente respondeu EU QUERO",state.resposta_em],
+      state.confirmacao_lida && ["Confirmação visualizada",state.confirmacao_lida_em],
+      state.fatura_em && ["Fatura gerada",state.fatura_em],
+    ].filter(Boolean);
+    if (activityPhone91 !== phone) {
+      activityPhone91 = phone;
+      activity91.hidden = true;
+      activityToggle91.setAttribute("aria-expanded","false");
+    }
+    activityToggle91.hidden = !entries.length;
+    const key = JSON.stringify([phone,entries]);
+    if (!entries.length) {
+      activity91.hidden = true;
+      activityToggle91.setAttribute("aria-expanded","false");
+    }
+    if (activityKey91 === key) return;
+    activityKey91 = key;
+    activity91.replaceChildren();
+    entries.sort((left,right) => (left[1] || "").localeCompare(right[1] || ""));
+    for (const [label,at] of entries) {
+      const li = document.createElement("li");
+      const title = document.createElement("strong");
+      title.textContent = label;
+      const time = document.createElement(at ? "time" : "span");
+      if (at) time.dateTime = at;
+      time.textContent = dateAndTime91(at) || "Hora indisponível";
+      li.append(title,time);
+      activity91.append(li);
+    }
+  }
   const invoiceResult91 = $("deskManualResult91");
   const invoiceUrl91 = $("deskManualUrl91");
   const invoiceStatus91 = $("deskManualStatus91");
@@ -343,6 +387,7 @@
     clientInfo91.hidden = !phone;
     if (!phone) return;
     const state = labels91.get(phone) || {};
+    paintActivity91(phone,state);
     archive91.hidden = !organizationLoaded91 || state.pasta === "arquivar" || state.pasta === "lixeira";
     trash91.hidden = !organizationLoaded91 || state.pasta === "lixeira";
     restore91.hidden = !organizationLoaded91 || !["arquivar","lixeira"].includes(state.pasta);
@@ -351,7 +396,7 @@
     $("deskContactAvatar91").textContent = initials(currentName);
     const offer = directory91.find(contact => contact.telefone === phone)?.oferta;
     $("deskClientInvoice91").textContent = !organizationLoaded91 ? "Consultando fatura…" : state.numero
-      ? "Fatura "+String(state.numero).padStart(4,"0")+" · "+(state.pago ? "Paga" : state.situacao || "Gerada")
+      ? "Fatura "+String(state.numero).padStart(4,"0")+" · "+(state.pago ? "Paga" : state.situacao || "Gerada") + (state.fatura_em ? " · " + dateAndTime91(state.fatura_em) : "")
       : "Sem fatura de janeiro gerada";
     const values = (original,desconto) => money91.format(original/100)+" → "+money91.format(desconto/100);
     $("deskClientOffer91").textContent = state.oferta === "aceito"
@@ -656,7 +701,10 @@
       const content = document.createElement("p");
       content.textContent = item.texto;
       const footer = document.createElement("small");
-      footer.textContent = shortTime.format(new Date(item.ocorrido_em)) + (item.direcao === "saida" && states[item.estado] ? " · " + states[item.estado] : "");
+      const state = item.direcao === "saida" ? states[item.estado] : "";
+      const time = item.estado_em ? shortTime.format(new Date(item.estado_em)) : "";
+      footer.textContent = shortTime.format(new Date(item.ocorrido_em)) + (state ? " · "+state+(time ? " às "+time : "") : "");
+      if (item.estado_em) footer.title = state + " em " + dateAndTime91(item.estado_em);
       bubble.append(content,footer);
       messages.append(bubble);
     }
@@ -678,7 +726,7 @@
       const byId = new Map(chat.map(m => [m.id,m]));
       for (const item of result.mensagens) byId.set(item.id,item);
       const next = [...byId.values()];
-      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.texto !== chat[i]?.texto);
+      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.texto !== chat[i]?.texto);
       chat = next;
       if (before || !hadMessages) older.hidden = !result.mais || Boolean(before && !changed);
       if (changed || !hadMessages) renderMessages(!before && (atBottom || !hadMessages));
