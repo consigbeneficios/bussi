@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-atendimento91-grid">
+<link rel="stylesheet" href="bussi-layout.css?v=20261130-etiquetas91">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -278,19 +278,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <div><h2>Atendimento WhatsApp</h2></div>
           <div class="toolbar bussi-desk-shortcuts" aria-label="Atalhos do Bussi">
             <button class="btn ghost" type="button" data-desk-view="crm">Clientes</button>
-            <button class="btn primary" type="button" id="startDesk91" aria-controls="startDeskPanel91" aria-expanded="false">Iniciar atendimento</button>
             <button class="btn ghost" type="button" id="showJanuaryDesk" aria-controls="bussiDeskJanuary" aria-expanded="false">Oferta de janeiro</button>
             <button class="btn ghost" type="button" data-desk-view="charges">Faturas e Pix</button>
             <button class="btn ghost" type="button" id="bussiDeskRefresh">Atualizar</button>
             <a class="btn primary" id="bussiDeskOpenNovus" href="https://app.novuscrm.com.br/chat" target="_blank" rel="noopener noreferrer">Abrir atendimento no Novus</a>
           </div>
         </div>
-        <form id="startDeskPanel91" class="bussi-desk-january" hidden>
-          <div class="sectionhead"><h3>Novo atendimento · (91) 92012-9392</h3></div>
-          <div class="field"><label for="startDeskContact91">Contato da oferta</label><select id="startDeskContact91" required><option value="">Selecione um contato</option></select></div>
-          <div class="toolbar"><button class="btn primary" type="submit">Abrir conversa</button></div>
-          <p id="startDeskStatus91" role="status"></p>
-        </form>
           <section id="bussiDeskJanuary" class="bussi-desk-january" aria-labelledby="bussiJanuaryTitle" hidden>
             <div class="sectionhead">
               <div><h3 id="bussiJanuaryTitle">Oferta de janeiro</h3><p>(91) 92012-9392 · 50% de desconto</p></div>
@@ -312,6 +305,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
           </section>
         <div class="bussi-desk">
           <aside class="bussi-desk-list">
+            <details id="deskProfile91" class="bussi-desk-sidebar-menu">
+              <summary>Meu perfil <span id="deskProfileName91"></span></summary>
+              <form id="deskProfileForm91">
+                <label>Nome no Atendimento <input id="deskProfileInput91" maxlength="80" autocomplete="off"></label>
+                <label>Assinatura para respostas <input id="deskSignature91" maxlength="160" autocomplete="off"></label>
+                <button class="btn ghost" type="submit">Salvar perfil</button>
+                <p id="deskProfileStatus91" role="status"></p>
+              </form>
+            </details>
+            <div class="bussi-desk-sidebar-menu" id="deskDirectory91" hidden>
+              <div class="bussi-desk-actionbar" role="group" aria-label="Modo da lista do 91">
+                <button class="btn ghost" id="deskModeChats91" type="button" aria-pressed="true">Conversas</button>
+                <button class="btn ghost" id="deskModeContacts91" type="button" aria-pressed="false">Contatos e etiquetas</button>
+              </div>
+              <label for="deskContactFilter91" hidden>Etiqueta</label>
+              <select id="deskContactFilter91" aria-label="Filtrar contatos por etiqueta" hidden>
+                <option value="">Todos os contatos</option><option value="pronto">Prontos para enviar</option>
+                <option value="enviado">Enviados</option><option value="aprovado">Aprovados</option>
+                <option value="encerrado">Encerrados</option><option value="pago">Pagos</option>
+              </select>
+            </div>
             <div class="bussi-desk-list-header">
               <h3 class="bussi-desk-list-heading">Conversas</h3>
               <select id="bussiDeskProvider" aria-label="Origem das conversas">
@@ -331,6 +345,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <img src="logo-bussi.svg" width="36" height="36" alt="">
               <div><h3 id="bussiDeskContact">Selecione uma conversa</h3><p id="bussiDeskPhone"></p></div>
               <span id="bussiDeskWindow"></span>
+              <div id="deskClientInfo91" class="bussi-desk-client-info" hidden>
+                <p id="deskClientInvoice91"></p><p id="deskClientOffer91"></p>
+                <button id="deskStartSelected91" class="btn primary" type="button" hidden>Iniciar atendimento</button>
+                <button id="deskCloseSelected91" class="btn ghost" type="button" hidden>Encerrar atendimento</button>
+                <button id="deskUseSignature91" class="btn ghost" type="button" hidden>Inserir assinatura</button>
+              </div>
             </div>
             <div class="bussi-desk-history">
               <button class="btn ghost" type="button" id="bussiDeskOlder" hidden>Mensagens anteriores</button>
@@ -1100,8 +1120,8 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-contatos91"></script>
-<script src="bussi-nitro.js?v=20261130-contatos91"></script>
+<script src="bussi-desk.js?v=20261130-etiquetas91"></script>
+<script src="bussi-nitro.js?v=20261130-etiquetas91"></script>
 <script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
 </body>
 </html>
