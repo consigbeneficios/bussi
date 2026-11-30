@@ -862,9 +862,11 @@
       when.textContent = contact.ocorrido_em ? shortTime.format(new Date(contact.ocorrido_em)) : "";
       details.append(name,text);
       if (contact.nao_lidas > 0) {
+        item.classList.add("has-unread");
         const badge = document.createElement("span");
         badge.className = "bussi-desk-unread";
         badge.textContent = String(contact.nao_lidas);
+        badge.setAttribute("aria-label",contact.nao_lidas+" mensagens não lidas");
         when.append(badge);
       }
       item.append(avatar,details,when);
@@ -1039,6 +1041,7 @@
             .finally(() => {remove.disabled = false;});
         };
         menu.addEventListener("toggle",() => {
+          if (menu.open) menu.scrollIntoView({block:"nearest",inline:"nearest"});
           if (!menu.open && menuMessage91 === item.id) {
             menuMessage91 = null;
             remove.textContent = "Apagar mensagem";
@@ -1051,6 +1054,21 @@
       messages.append(bubble);
     }
     if (scrollToEnd) history.scrollTop = history.scrollHeight;
+  }
+
+  const readMarkers91 = new Map();
+  async function markVisibleMessages91(phone,rows) {
+    if (provider.value !== "meta91" || contact91() !== phone || document.hidden || !pane.classList.contains("active")) return;
+    const newest = rows.reduce((max,row) => row.direcao === "entrada" ? Math.max(max,Number(row.id)) : max,0);
+    const previous = readMarkers91.get(phone) || 0;
+    if (!Number.isSafeInteger(newest) || newest <= previous) return;
+    readMarkers91.set(phone,newest);
+    try {
+      await api({action:"atendimento_marcar_lida",telefone:phone,ate:newest});
+      if (provider.value === "meta91") void loadContacts();
+    } catch {
+      if (readMarkers91.get(phone) === newest) readMarkers91.set(phone,previous);
+    }
   }
 
   async function loadHistory(before) {
@@ -1078,6 +1096,7 @@
       if (changed || !hadMessages) renderMessages(!before && (atBottom || !hadMessages));
       if (before) history.scrollTop = previousTop + history.scrollHeight - previousHeight;
       setComposer();
+      if (!before) void markVisibleMessages91(phone,result.mensagens);
     } catch (error) {
       if (seq === historySeq) note.textContent = error.message;
     }

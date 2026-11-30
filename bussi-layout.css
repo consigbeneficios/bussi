@@ -675,3 +675,10 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-model-buttons .btn[aria-pressed="true"] { border-color:#86a9d4; background:#344760; }
 .bussi-desk-confirm-preview { flex-basis:100%; padding:9px; border:1px solid #4d607b; border-radius:8px; background:#222d3d; }
 #deskConfirmText91 { white-space:pre-wrap; overflow-wrap:anywhere; }
+
+#inbox .bussi-desk-thread.has-unread { border-color:#5a9f82; box-shadow:inset 3px 0 #6bd6a1; }
+#inbox .bussi-desk-thread .bussi-desk-unread { background:#80dfaf; color:#10251c; font-weight:750; border-radius:12px; min-width:18px; text-align:center; }
+#inbox .bussi-desk-message-actions[open] { position:static; margin-top:5px; }
+#inbox .bussi-desk-message-actions[open] summary { position:absolute; inset:4px 4px auto auto; }
+#inbox .bussi-desk-message-actions[open] > div { position:static; min-width:0; width:max-content; max-width:100%; margin-top:4px; }
+#inbox .bussi-desk-message-actions[open] button { white-space:normal; }
