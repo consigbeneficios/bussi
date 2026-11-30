@@ -96,12 +96,12 @@
       client ? "Prévia com o cadastro selecionado. Nenhuma mensagem é enviada." : "Simulação com dados fictícios. Nenhuma mensagem é enviada.";
     reset.hidden = false;
     renderList();
-    const offer = bubble("*Black Friday 50%OFF - P/Referente ao Mês - 12/Dezembro*\nConfirme os dados, a baixo!\n\nNome: " +
+    const offer = bubble("*Antecipação de janeiro | 50% de desconto*\nConfira os dados da sua parcela.\n\nNome: " +
       person.nome.replaceAll("*","") + "\nTelefone:" + person.telefone + "\nParcela original: *R$" + original +
       "*\nValor com desconto: *R$" + discounted + "*\n\nDados incorretos? Selecione *\"Falar com Atendente\"*");
     const image = document.createElement("img");
     image.className = "bussi-message-media";
-    image.alt = "Imagem da campanha Black Friday";
+    image.alt = "Imagem da oferta de janeiro";
     image.src = mediaPreview || officialArtwork;
     offer.prepend(image);
     actions(offer, [["EU QUERO", () => {
@@ -144,7 +144,7 @@
     reset.hidden = true;
     chat.replaceChildren();
     const timeline = [
-      ["Oferta Black Friday · " + (statusLabels[row.oferta_status] || "Aguardando"), row.oferta_em],
+      ["Oferta de janeiro · " + (statusLabels[row.oferta_status] || "Aguardando"), row.oferta_em],
       ["EU QUERO", row.resposta_em, true],
       ["Mensagem de fatura · " + (statusLabels[row.fatura_status] || "Aguardando"), row.fatura_em],
       ["Fatura aberta no navegador", row.abertura_em, true],
