@@ -1597,3 +1597,23 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-list .bussi-desk-sidebar-menu { border-color: #26292d; }
 #inbox .bussi-desk-thread:not(.has-unread):not(:hover):not([aria-pressed="true"]) { background: transparent; }
 #inbox .bussi-desk-thread[aria-pressed="true"]:not(.has-unread) { background: #25282c; }
+
+/* Tipografia e contraste no Atendimento. */
+#inbox { --desk-muted: #c5cbd2; --desk-message-size: clamp(14px, .76vw, 19px); }
+#inbox .bussi-desk-history {
+  background-color: #17191d;
+  background-image: radial-gradient(circle, #3a424c 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+#inbox .bussi-desk-thread-name strong { font-size: max(14px, .78vw); font-weight: 650; }
+#inbox .bussi-desk-thread small,
+#inbox .bussi-desk-thread .bussi-desk-thread-delivery { font-size: 11px; line-height: 1.35; }
+#inbox .bussi-desk-thread time { color: #b9c2cc; font-size: 11px; }
+#inbox .bussi-desk-bubble:not(.outbound) { background: #2b3139; }
+#inbox .bussi-desk-bubble.outbound { background: #25443f; }
+#inbox .bussi-desk-template-actions li { color: #deeee9; }
+#inbox .bussi-desk-contact-summary p { font-size: 12px; line-height: 1.4; }
+#inbox .bussi-desk-contact h3 { font-size: 15px; font-weight: 650; }
+@media (min-width: 2560px) {
+  #inbox .bussi-desk-thread-name strong { font-size: var(--desk-message-size); }
+}
