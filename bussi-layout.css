@@ -1498,3 +1498,41 @@ body { background: var(--bg); color: var(--ink); }
   #inbox .bussi-desk-history { background-size: clamp(192px, 8vw, 288px) auto, auto; }
   #inbox #bussiDeskMessages { max-width: clamp(1180px, 64vw, 1900px); }
 }
+
+/* Hierarquia da conversa e controles do Atendimento. */
+#inbox .bussi-desk-client-info:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 16px;
+  padding-top: 7px;
+  border-top: 1px solid #343b43;
+}
+#inbox .bussi-desk-client-info > :not(.bussi-desk-contact-summary, .bussi-desk-contact-actions) { grid-column: 1 / -1; }
+#inbox .bussi-desk-contact-summary { display: grid; gap: 3px; }
+#inbox .bussi-desk-contact-summary p { color: #c4cbd2; overflow-wrap: anywhere; }
+#inbox .bussi-desk-contact-summary p:empty { display: none; }
+#inbox #deskClientInvoice91 { color: #eef1f4; font-weight: 650; }
+#inbox .bussi-desk-contact-actions,
+#inbox .bussi-desk-actions .bussi-desk-actionbar { gap: 6px; }
+#inbox .bussi-desk-contact-actions :is(.btn,summary),
+#inbox .bussi-desk-actions .bussi-desk-actionbar .btn,
+#inbox .bussi-desk-header-actions :is(.btn,summary),
+#inbox .bussi-desk-shortcuts .btn {
+  min-height: 30px;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#inbox .bussi-desk-header-actions .bussi-desk-channel-menu summary { display: flex; align-items: center; gap: 5px; }
+#inbox .bussi-desk-contact-actions .btn.primary { background: #334c60; border-color: #638198; }
+#inbox .bussi-desk-contact-actions .bussi-desk-manage-menu .btn:not([hidden]) { padding-inline: 8px; font-weight: 500; }
+#inbox .bussi-desk-compose-row { align-items: stretch; gap: 8px; }
+#inbox .bussi-desk-compose-row textarea { min-height: 37px; }
+@media (max-width: 1150px) {
+  #inbox .bussi-desk-client-info:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  #inbox .bussi-desk-contact-actions { justify-content: flex-start; }
+}
