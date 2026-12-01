@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261201-encerradas">
+<link rel="stylesheet" href="bussi-layout.css?v=20261201-pastas-compactas">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -349,14 +349,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button class="btn ghost" id="deskModeChats91" type="button" aria-pressed="false" hidden>Conversas</button>
                 <button class="btn ghost" id="deskModeContacts91" type="button" aria-pressed="false">Contatos</button>
               </div>
+              <details id="deskFoldersMenu91" class="bussi-desk-filter-menu"><summary id="deskFoldersToggle91">Pastas · Ativas</summary>
               <div id="deskFoldersButtons91" class="bussi-desk-segments" role="group" aria-label="Pastas de conversas">
                 <button type="button" data-desk-folder="ativa" aria-pressed="true">Ativas</button>
                 <button type="button" data-desk-folder="arquivar" aria-pressed="false">Arquivadas</button>
                 <button type="button" data-desk-folder="encerrada" aria-pressed="false">Encerradas</button>
                 <button type="button" data-desk-folder="lixeira" aria-pressed="false">Lixeira</button>
               </div>
+              </details>
               <select id="deskChatFolder91" aria-label="Pasta de conversas" hidden>
-                <option value="ativa">Conversas ativas</option>
+                <option value="ativa" selected>Conversas ativas</option><option value="todos">Todos os contratos</option>
                 <option value="arquivar">Arquivadas</option>
                 <option value="encerrada">Encerradas</option>
                 <option value="lixeira">Lixeira</option>
@@ -1211,7 +1213,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261201-encerradas"></script>
+<script src="bussi-desk.js?v=20261201-pastas-compactas"></script>
 <script src="bussi-nitro.js?v=20261130-contatos-auto"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>

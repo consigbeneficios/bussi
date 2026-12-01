@@ -758,3 +758,7 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-filterbar [data-desk-filter="nao_lidas"] span { background:#86e8b4; }
 
 #inbox .bussi-desk-segments { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+#inbox #deskDirectory91 > .bussi-desk-actionbar { justify-content:center; }
+#inbox #deskModeContacts91 { min-width:92px; justify-content:center; text-align:center; }
+#inbox #deskFoldersMenu91 summary { font-size:11px; color:#c4cfe1; }

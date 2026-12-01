@@ -294,7 +294,7 @@
   const directoryPanel91 = $("deskDirectory91");
   const directoryFilters91 = $("deskContactFilters91");
   const folder91 = $("deskChatFolder91");
-  const folderButtons91 = $("deskFoldersButtons91");
+  const folderButtons91 = $("deskFoldersButtons91"), folderMenu91 = $("deskFoldersMenu91");
   const folderItems91 = [...folderButtons91.querySelectorAll("[data-desk-folder]")];
   const onlineBadge91 = $("deskOnline91"), onlineLabel91 = $("deskOnlineLabel91");
   let lastDeskSync91 = 0;
@@ -312,10 +312,13 @@
   }
   function paintFolders91() {
     folderButtons91.hidden = false;
+    const active = folderItems91.find(button => button.dataset.deskFolder === folder91.value);
+    $("deskFoldersToggle91").textContent = active ? "Pastas · "+active.textContent : "Pastas";
     folderItems91.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.deskFolder === folder91.value)));
   }
   for (const button of folderItems91) button.onclick = () => {
     folder91.value = button.dataset.deskFolder;
+    folderMenu91.open = false;
     selectedFilter91 = "";
     search.value = "";
     try {localStorage.removeItem("bussi.desk91.label");} catch {}
@@ -838,14 +841,21 @@
     try {localStorage.setItem("bussi.desk91.directory",String(enabled));} catch {}
     paintFilters91();
     paintFolders91();
-    directoryModeButton91.setAttribute("aria-pressed",String(enabled));
+    directoryModeButton91.setAttribute("aria-pressed",String(folder91.value === "todos"));
     chatsModeButton91.setAttribute("aria-pressed",String(!enabled));
     more.hidden = true;
     if (enabled) {renderContacts();renderClientInfo91();}
     void loadContacts();
   }
 
-  directoryModeButton91.onclick = () => {folder91.value="ativa";setDirectoryMode91(true);}
+  directoryModeButton91.onclick = () => {
+    folder91.value = "todos";
+    selectedFilter91 = "";
+    search.value = "";
+    folderMenu91.open = false;
+    try {localStorage.removeItem("bussi.desk91.label");} catch {}
+    setDirectoryMode91(true);
+  };
   chatsModeButton91.onclick = () => setDirectoryMode91(false);
   function folderCount91(folder, label) {
     return [...labels91.values()].filter(item => (item.pasta || "ativa") === folder && item[label]).length;
@@ -1038,7 +1048,7 @@
     for (const contact of directory91) entries.set(contact.telefone,contact);
     const counts = new Map();
     for (const contact of entries.values()) {
-      if ((labels91.get(contact.telefone)?.pasta || "ativa") !== currentFolder) continue;
+      if (currentFolder !== "todos" && (labels91.get(contact.telefone)?.pasta || "ativa") !== currentFolder) continue;
       for (const label of labelsFor91(contact)) counts.set(label,(counts.get(label) || 0)+1);
     }
     for (const button of filterButtons91) {
@@ -1068,7 +1078,7 @@
         const combined = new Map(contacts.map(contact => [contact.telefone,contact]));
         for (const contact of directory91) combined.set(contact.telefone,{...combined.get(contact.telefone),...contact});
         rows = [...combined.values()].filter(contact => matches(contact) && (!selectedLabel || labelsFor91(contact).includes(selectedLabel))
-          && !["arquivar","lixeira","encerrada"].includes(labels91.get(contact.telefone)?.pasta));
+          && (folder91.value === "todos" || !["arquivar","lixeira","encerrada"].includes(labels91.get(contact.telefone)?.pasta)));
       } else if (folder91.value === "ativa") {
         rows = contacts.filter(contact => !["arquivar","lixeira","encerrada"].includes(labels91.get(contact.telefone)?.pasta));
       } else {
@@ -1178,7 +1188,7 @@
 
   async function loadContacts(append = false) {
     if (provider.value === "meta91") void refreshOrganization91();
-    if (provider.value === "meta91" && folder91.value !== "ativa") {renderContacts();restoreConversation91();return;}
+    if (provider.value === "meta91" && !["ativa","todos"].includes(folder91.value)) {renderContacts();restoreConversation91();return;}
     if (!api) return;
     const seq = ++listSeq;
     const page = append ? offset + 50 : 0;
@@ -1508,7 +1518,7 @@
         directoryMode91 = provider.value === "meta91";
     } catch {}
     paintFilters91();
-    directoryModeButton91.setAttribute("aria-pressed",String(directoryMode91));
+    directoryModeButton91.setAttribute("aria-pressed",String(folder91.value === "todos"));
     chatsModeButton91.setAttribute("aria-pressed",String(!directoryMode91));
     selected = null;
     clearEdit91();
