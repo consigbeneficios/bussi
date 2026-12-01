@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fatura | Vem Benefícios</title><link rel="stylesheet" href="/fatura/fatura.css"></head><body>
+<main><section class="expiry-screen" id="intro"><img src="/fatura/logo-vem.webp" alt=""><h1>Fatura Vem Benefícios</h1><p id="notice" role="status">Abra o link individual que você recebeu para consultar sua fatura.</p><button id="retry" class="copy-btn" hidden>Tentar novamente</button></section><section class="checkout" id="invoice" hidden>
+ <section class="top-shell">
+ <button class="download" id="downloadCharge" type="button" aria-label="Baixar fatura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg><span>Baixar fatura</span></button>
+ <div class="hero"><img class="company-logo" src="/fatura/logo-vem.webp" alt="VEM BENEFÍCIOS"><h1 class="company-name">VEM BENEFÍCIOS</h1><p class="cnpj">CNPJ 44.100.799/0001-63</p>
+ <div class="amount"><span data-value="total"></span></div><p class="due"><span id="valid"></span></p><div class="charge"><span id='number'></span></div>
+ <div class="saving-badge"><span id="badge"></span></div></div>
+ <div class="rule"></div>
+ <div class="collapsible" id="detailsBlock"><div class="details">
+ <div class="item-head"><div><div class="item-title">Vem Benefícios</div><div class="qty">Quantidade: 1</div><div class="qty"><span id="description"></span></div></div><div class="item-price"><span data-value="total"></span></div></div>
+ <div class="summary-row original"><span>Valor original</span><span><span id="original"></span></span></div>
+ <div class="summary-row discount"><span><span id="discountLabel">Desconto</span></span><span>− <span id="discount"></span></span></div>
+ <div class="summary-row"><span>Valor com desconto</span><span><span data-value="total"></span></span></div>
+ <div class="summary-row total"><span>Valor a ser pago</span><span><span data-value="total"></span></span></div>
+ </div></div><button class="details-toggle" aria-expanded="true" aria-controls="detailsBlock" id="toggleDetails" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 14 5-5 5 5"/></svg><span>Mostrar menos</span></button>
+ </section>
+ <section class="pay-band"><div class="pay-card"><div class="pix-brand"><svg viewBox="0 0 64 40" aria-hidden="true"><g fill="#49b8ab"><path d="M19.3 2.5a7 7 0 0 1 9.9 0l5.6 5.6-6.1 6.1-5.5-5.5a1.8 1.8 0 0 0-2.6 0l-9.2 9.2a1.8 1.8 0 0 0 0 2.6l9.2 9.2a1.8 1.8 0 0 0 2.6 0l5.5-5.5 6.1 6.1-5.6 5.6a7 7 0 0 1-9.9 0L3.9 20.5a1.8 1.8 0 0 1 0-2.6L19.3 2.5Z"/><path d="m35.3 8.2 5.6-5.6a7 7 0 0 1 9.9 0l9.3 9.3-6.1 6.1-9.2-9.2a1.8 1.8 0 0 0-2.6 0l-.8.8-6.1-6.1Z" opacity=".92"/><path d="m54 22 6.1 6.1-9.3 9.3a7 7 0 0 1-9.9 0l-5.6-5.6 6.1-6.1.8.8a1.8 1.8 0 0 0 2.6 0L54 22Z" opacity=".92"/></g></svg><span class="pix-word">pix</span></div><h2 id="payTitle">Pagar com Pix</h2><p id="status"></p><p id="confirmed" hidden></p><a id="receipt" class="copy-btn" rel="noreferrer" hidden>Abrir comprovante</a><button class="pay-btn" id="pay" type="button" hidden>Pagar</button>
+<section id="pix" hidden><h2>Pagamento via Pix</h2><img id="qr" alt="QR Code Pix" hidden><label>Pix Copia e Cola<textarea id="pixCode" readonly rows="3"></textarea></label>
+<button class="copy-btn" id="copy" type="button">Copiar código Pix</button></section>
+<p id="feedback" role="status" aria-live="polite"></p><button type="button" id="refresh" class="details-toggle">Atualizar situação</button></div></section><footer class="footer">Cobrança emitida por <strong>VEM BENEFÍCIOS</strong> · CNPJ 44.100.799/0001-63<br><a href="/termos-de-uso.html">Termos de Uso</a> · <a href="/politica-de-privacidade.html">Privacidade</a> · <a href="/exclusao-de-dados.html">Exclusão de dados</a></footer></section></main><script src="/fatura/fatura.js"></script></body></html>
