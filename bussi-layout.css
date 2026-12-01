@@ -1442,3 +1442,15 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-online[data-state="online"],
 #inbox #bussiDeskWindow.is-open { background: #293c34; color: #c4e3d3; border-color: #59796a; }
 #inbox .bussi-desk-whatsapp-mark { color: #7dc9a1; }
+
+/* Proporção do histórico em monitores largos. */
+#inbox .bussi-desk-whatsapp-mark { color: #fff; width: 20px; height: 20px; }
+#inbox .bussi-desk-history {
+  padding-inline: clamp(9px, 2.6vw, 36px);
+  background: radial-gradient(circle, rgb(183 194 201 / 10%) 1px, transparent 1.4px) 0 0 / 26px 26px;
+}
+#inbox #bussiDeskMessages { max-width: 1180px; margin-inline: auto; }
+#inbox .bussi-desk-bubble { max-width: min(84%, 430px); }
+@media (min-width: 2000px) {
+  #inbox .bussi-desk-bubble { max-width: min(78%, 29em); }
+}
