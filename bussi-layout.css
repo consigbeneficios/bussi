@@ -1564,3 +1564,29 @@ body { background: var(--bg); color: var(--ink); }
 }
 #inbox .bussi-desk-template-heading { line-height: 1.4; }
 #inbox .bussi-desk-template-actions li { font-size: max(12px, .78em); }
+#inbox .bussi-desk-list { background: #000; }
+#inbox .bussi-desk-threads { scrollbar-color: #737c85 #000; }
+#inbox [data-desk-filter="ligacoes"] span { background: #72d5a9; }
+#inbox .bussi-desk-channel-options {
+  position: absolute;
+  inset: calc(100% + 5px) 0 auto auto;
+  z-index: 10;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: 80vw;
+  padding: 5px;
+  border: 1px solid #48515a;
+  border-radius: 8px;
+  background: #252a30;
+}
+#inbox .bussi-desk-channel-options button {
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #edf0f2;
+  text-align: start;
+}
+#inbox .bussi-desk-channel-options button:is(:hover,[aria-pressed="true"]) { background: #394550; border-color: #596773; }
+#inbox #bussiDeskProvider[hidden] { display: none; }

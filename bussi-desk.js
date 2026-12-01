@@ -40,6 +40,20 @@
   let contacts = [], chat = [], offset = 0;
   const drafts = new Map();
   const provider = $("bussiDeskProvider");
+  const channelButtons91 = [...pane.querySelectorAll("[data-desk-channel]")];
+  const paintChannels91 = () => channelButtons91.forEach(button =>
+    button.setAttribute("aria-pressed",String(button.dataset.deskChannel === provider.value)));
+  for (const button of channelButtons91) button.onclick = () => {
+    button.closest("details").open = false;
+    if (provider.value !== button.dataset.deskChannel) {
+      provider.value = button.dataset.deskChannel;
+      provider.dispatchEvent(new Event("change"));
+    }
+    button.closest("details").querySelector("summary").focus();
+  };
+  provider.addEventListener("change",paintChannels91);
+  paintChannels91();
+
   const isNovus = () => provider.value === "novus";
   const contactKey = contact => isNovus() ? contact?.id : contact?.telefone;
   const draftKey = id => provider.value + ":" + id;
@@ -547,9 +561,22 @@
     return code ? "Código Meta "+code : "";
   }
 
+  const callsKey91 = "bussi.janeiro2027.ligacoes";
+  function loadCalls91() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(callsKey91) || "[]");
+      return new Set(Array.isArray(saved) ? saved : []);
+    } catch {return new Set();}
+  }
+  let calls91 = loadCalls91();
+  function refreshCalls91() {calls91 = loadCalls91();renderContacts();}
+  window.addEventListener("bussi:january-calls",refreshCalls91);
+  window.addEventListener("storage",event => {if (event.key === callsKey91) refreshCalls91();});
+
   function labelsFor91(contact) {
     const state = labels91.get(contact.telefone) || {};
     const labels = [];
+    if (calls91.has(contact.telefone)) labels.push("ligacoes");
     if (organizationLoaded91 && contact.oferta && !state.oferta && !state.encerrado && !state.fechado && !state.pago) labels.push("pronto");
     if (state.oferta_falhou) labels.push("falha");
     else if (state.oferta === "aceito") labels.push("enviado");
@@ -686,7 +713,7 @@
   const incomingNotice91 = $("deskIncomingNotice91");
   const exportConversation91 = $("deskExportConversation91");
   const bulkExport91 = $("deskBulkExport91"), bulkStatus91 = $("deskBulkExportStatus91");
-  let audio91, soundEnabled91 = false, lastIncomingId91 = null, incomingTimeout91;
+  let audio91, soundEnabled91 = true, lastIncomingId91 = null, incomingTimeout91;
 
   function playIncomingSound91() {
     if (audio91?.state !== "running") return;
@@ -700,21 +727,24 @@
     oscillator.start(now);
     oscillator.stop(now+0.3);
   }
+  function enableSound91() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio || audio91?.state === "running") return;
+    try {
+      audio91 ??= new Audio();
+      void audio91.resume().catch(() => {});
+    } catch {}
+  }
+  function unlockSound91(event) {
+    if (!event.isTrusted) return;
+    enableSound91();
+  }
+  document.addEventListener("pointerdown",unlockSound91,true);
+  document.addEventListener("keydown",unlockSound91,true);
   soundButton91.onclick = async () => {
-    if (soundEnabled91) {
-      soundEnabled91 = false;
-    } else {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) {note.textContent = "Som indisponível neste navegador.";return;}
-      try {
-        audio91 ??= new AudioContext();
-        await audio91.resume();
-        soundEnabled91 = audio91.state === "running";
-        if (soundEnabled91) playIncomingSound91();
-      } catch {note.textContent = "O navegador não liberou o som.";}
-    }
-    soundButton91.textContent = soundEnabled91 ? "Som ligado" : "Ativar som";
-    soundButton91.setAttribute("aria-pressed",String(soundEnabled91));
+    enableSound91();
+    try {await audio91?.resume();} catch {}
+    if (audio91?.state === "running") playIncomingSound91();
   };
   function updateIncomingNotice91(value) {
     const id = Number(value);
@@ -1083,7 +1113,7 @@
         button.append(badge);
       }
       const closed = button.dataset.deskFilter === "encerrado";
-      const count = closed ? folderCount91("encerrada","encerrado") : counts.get(button.dataset.deskFilter) || 0;
+      const count = button.dataset.deskFilter === "ligacoes" ? calls91.size : closed ? folderCount91("encerrada","encerrado") : counts.get(button.dataset.deskFilter) || 0;
       badge.textContent = organizationLoaded91 ? String(count) : "–";
       button.setAttribute("aria-description",organizationLoaded91 ? count+(closed ? " conversas encerradas" : " nesta pasta") : "Carregando quantidade");
     }
@@ -1098,11 +1128,11 @@
     const matches = contact => !query || crmName91(contact).toLocaleLowerCase("pt-BR").includes(query) || contact.telefone?.includes(query);
     let rows = contacts;
     if (provider.value === "meta91") {
-      if (directoryMode91) {
+      if (selectedLabel === "ligacoes" || directoryMode91) {
         const combined = new Map(contacts.map(contact => [contact.telefone,contact]));
         for (const contact of directory91) combined.set(contact.telefone,{...combined.get(contact.telefone),...contact});
         rows = [...combined.values()].filter(contact => matches(contact) && (!selectedLabel || labelsFor91(contact).includes(selectedLabel))
-          && (folder91.value === "todos" || !["arquivar","lixeira","encerrada"].includes(labels91.get(contact.telefone)?.pasta)));
+          && (selectedLabel === "ligacoes" || folder91.value === "todos" || !["arquivar","lixeira","encerrada"].includes(labels91.get(contact.telefone)?.pasta)));
       } else if (folder91.value === "ativa") {
         rows = contacts.filter(contact => !["arquivar","lixeira","encerrada"].includes(labels91.get(contact.telefone)?.pasta));
       } else {

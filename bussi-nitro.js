@@ -298,6 +298,7 @@
       try { localStorage.setItem(callsKey,JSON.stringify([...next])); }
       catch { januaryStatus.textContent = "Não foi possível salvar Ligações neste navegador."; return; }
       calls = next;
+      window.dispatchEvent(new Event("bussi:january-calls"));
       picked.clear();
       filter.value = add ? "calls" : "all";
       paintJanuarySelection();
