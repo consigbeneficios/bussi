@@ -1617,3 +1617,8 @@ body { background: var(--bg); color: var(--ink); }
 @media (min-width: 2560px) {
   #inbox .bussi-desk-thread-name strong { font-size: var(--desk-message-size); }
 }
+
+/* Fundo grafite na lista de conversas. */
+#inbox .bussi-desk-list,
+#inbox .bussi-desk-threads { background: #1e2227; }
+#inbox .bussi-desk-threads { scrollbar-color: #737c85 #1e2227; }
