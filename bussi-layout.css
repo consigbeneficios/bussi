@@ -835,3 +835,27 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-thread-name { display:flex; align-items:center; gap:5px; min-width:0; }
 #inbox .bussi-desk-thread-name strong { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #inbox .bussi-desk-thread-name .bussi-desk-leading-status { flex:0 0 6px; margin:0; }
+
+/* Mais espaço para a lista de conversas */
+#inbox .bussi-desk-section { padding:8px; margin-block:6px; }
+#inbox .bussi-desk-toolbar { margin-bottom:7px; padding:8px 10px; }
+#inbox .bussi-desk-shortcuts { padding-top:5px; }
+#inbox .bussi-desk-list { padding:6px 7px; }
+#inbox .bussi-desk-sidebar-menu { padding-block:4px; }
+#inbox #deskProfile91 summary { min-height:28px; padding:3px 6px; }
+#inbox #deskBusinessPhoto91 { width:24px; height:24px; }
+#inbox #deskDirectory91:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+#inbox #deskDirectory91 > .bussi-desk-actionbar,
+#inbox #deskDirectory91 > details[open] { grid-column:1/-1; }
+#inbox #deskDirectory91 .bussi-desk-filter-menu { margin:0; min-width:0; }
+#inbox #deskDirectory91 summary { padding:4px 6px; font-size:11px; }
+#inbox #deskModeContacts91 { min-height:26px; padding:3px 8px; font-size:11px; }
+#inbox .bussi-desk-list-header { margin-block:4px 2px; }
+#inbox .bussi-desk-search-label { font-size:11px; margin-block:1px; }
+#inbox #bussiDeskSearch { min-height:29px; padding:4px 7px; font-size:12px; }
+#inbox .bussi-desk-threads { margin-top:4px; flex:1 1 0; scrollbar-width:thin; scrollbar-color:#65768d #191b22; }
+#inbox .bussi-desk-thread { min-height:43px; gap:5px; padding-block:4px; }
+#inbox .bussi-desk-thread.has-sent:not(.has-unread):not([aria-pressed="true"]) { opacity:.88; }
+#inbox .bussi-desk-thread.has-sent:hover,#inbox .bussi-desk-thread.has-sent:focus-visible { opacity:1; }
+@media(max-width:950px) { #inbox .bussi-desk-section { height:calc(100dvh - 152px); } }
+@media(max-width:650px) { #inbox .bussi-desk-section { height:calc(100dvh - 136px); } }
