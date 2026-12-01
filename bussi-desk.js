@@ -1495,7 +1495,7 @@
             .finally(() => {remove.disabled = false;});
         };
         menu.addEventListener("toggle",() => {
-          if (menu.open) menu.scrollIntoView({block:"nearest",inline:"nearest"});
+          if (menu.open) controls.scrollIntoView({block:"nearest",inline:"nearest"});
           if (!menu.open && menuMessage91 === item.id) {
             menuMessage91 = null;
             remove.textContent = "Apagar mensagem";

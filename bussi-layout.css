@@ -678,9 +678,19 @@ body { background: var(--bg); color: var(--ink); }
 
 #inbox .bussi-desk-thread.has-unread { border-color:#5a9f82; box-shadow:inset 3px 0 #6bd6a1; }
 #inbox .bussi-desk-thread .bussi-desk-unread { background:#80dfaf; color:#10251c; font-weight:750; border-radius:12px; min-width:18px; text-align:center; }
-#inbox .bussi-desk-message-actions[open] { position:static; margin-top:5px; }
-#inbox .bussi-desk-message-actions[open] summary { position:absolute; inset:4px 4px auto auto; }
-#inbox .bussi-desk-message-actions[open] > div { position:static; min-width:0; width:max-content; max-width:100%; margin-top:4px; }
+#inbox .bussi-desk-bubble:has(.bussi-desk-message-actions[open]) { z-index: 4; }
+#inbox .bussi-desk-message-actions[open] > div {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  min-width: 150px;
+  width: max-content;
+  max-width: min(210px, 70vw);
+}
+#inbox .bussi-desk-bubble:not(.outbound) .bussi-desk-message-actions[open] > div {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
 #inbox .bussi-desk-message-actions[open] button { white-space:normal; }
 
 #inbox .bussi-desk-thread .bussi-desk-thread-delivery { display:block; margin-top:3px; font-size:11px; color:#c3d1e7; }
