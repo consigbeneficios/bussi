@@ -1296,3 +1296,52 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-date { background: #bec9c7; color: #35434a; }
 #inbox .bussi-desk-template-actions li { background: #d6e3ed; }
 #inbox .bussi-desk-message-actions summary { opacity: .85; }
+
+/* Contornos e estados de interação dos controles do Atendimento. */
+#inbox {
+  --desk-control: #d6ddde;
+  --desk-control-line: #788b95;
+  --desk-control-ink: #23333e;
+  --desk-control-active: #b9cdd7;
+  --desk-control-focus: #245b78;
+}
+#inbox :is(.bussi-desk-toolbar,.bussi-desk-list,.bussi-desk-conversation) :is(button,summary):focus-visible {
+  outline: 2px solid var(--desk-control-focus);
+  outline-offset: 2px;
+}
+#inbox :is(.bussi-desk-toolbar,.bussi-desk-list,.bussi-desk-conversation) :is(.btn,summary) {
+  border-color: var(--desk-control-line);
+}
+#inbox :is(.bussi-desk-actionpanel,.bussi-desk-message-context,.bussi-desk-invoice-result,.bussi-desk-direct-offer,.bussi-desk-confirm-preview,.bussi-desk-segments) {
+  background: #d3dbdb;
+  border-color: var(--desk-control-line);
+  color: var(--desk-control-ink);
+}
+#inbox :is(.bussi-desk-actionpanel,.bussi-desk-message-context,.bussi-desk-invoice-result,.bussi-desk-direct-offer,.bussi-desk-confirm-preview) .btn.ghost,
+#inbox .bussi-desk-filter-menu :is([data-desk-filter],[data-desk-folder]) {
+  background: var(--desk-control);
+  border: 1px solid var(--desk-control-line);
+  color: var(--desk-control-ink);
+}
+#inbox :is(.bussi-desk-export-menu,.bussi-desk-thread-menu,.bussi-desk-message-actions) > div,
+#inbox .bussi-desk-contact-actions .bussi-desk-manage-menu {
+  background: #dce3e4;
+  border: 1px solid var(--desk-control-line);
+  box-shadow: 0 8px 20px rgb(36 52 64 / 22%);
+  color: var(--desk-control-ink);
+}
+#inbox :is(.bussi-desk-export-menu,.bussi-desk-thread-menu,.bussi-desk-message-actions,.bussi-desk-manage-menu) > div > button,
+#inbox .bussi-desk-manage-menu .btn:not([hidden]) {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--desk-control-ink);
+}
+#inbox :is(.bussi-desk-export-menu,.bussi-desk-thread-menu,.bussi-desk-message-actions,.bussi-desk-manage-menu) button:is(:hover,:focus-visible),
+#inbox .bussi-desk-filter-menu :is([data-desk-filter],[data-desk-folder]):is(:hover,[aria-pressed="true"]),
+#inbox .bussi-desk-toolbar :is(.btn,summary):is(:hover,:focus-visible) {
+  background: var(--desk-control-active);
+  border-color: var(--desk-control-focus);
+  color: var(--desk-control-ink);
+}
+#inbox :is(.bussi-desk-thread-menu,.bussi-desk-message-actions) button.is-danger { color: #8c2338; }
+#inbox :is(.bussi-desk-thread-menu,.bussi-desk-message-actions) summary { border-color: var(--desk-control-line); }
