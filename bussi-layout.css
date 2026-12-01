@@ -706,3 +706,7 @@ body { background: var(--bg); color: var(--ink); }
 
 #inbox .bussi-desk-filter-count { margin-inline-start:auto; font-size:10px; color:#aebad0; font-variant-numeric:tabular-nums; }
 #inbox .bussi-desk-filterbar button[aria-pressed="true"] .bussi-desk-filter-count { color:#deebff; }
+
+#inbox .bussi-desk-filter-menu[hidden] { display:none; }
+#inbox .bussi-desk-filter-menu { margin-top:8px; }
+#inbox .bussi-desk-filter-menu summary { cursor:pointer; padding:6px 9px; border:1px solid #465166; border-radius:8px; background:#232b39; color:#e0e7f3; font-size:12px; }

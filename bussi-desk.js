@@ -388,7 +388,11 @@
   try {selectedFilter91 = localStorage.getItem("bussi.desk91.label") || "";} catch {}
   if (!filterButtons91.some(button => button.dataset.deskFilter === selectedFilter91)) selectedFilter91 = "";
   function paintFilters91() {
-    directoryFilters91.hidden = provider.value !== "meta91";
+    const menu = $("deskFilterMenu91");
+    menu.hidden = directoryFilters91.hidden = provider.value !== "meta91";
+    const active = filterButtons91.find(button => button.dataset.deskFilter === selectedFilter91);
+    const toggle = $("deskFilterToggle91");
+    toggle.textContent = active ? "Filtrar · " + [...active.childNodes].filter(node => node.nodeType === 3).map(node => node.textContent.trim()).join(" ") : "Filtrar";
     filterButtons91.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.deskFilter === selectedFilter91)));
   }
 
@@ -692,6 +696,8 @@
   for (const button of filterButtons91) button.onclick = () => {
     const label = button.dataset.deskFilter;
     selectedFilter91 = selectedFilter91 === label ? "" : label;
+    $("deskFilterMenu91").open = false;
+    $("deskFilterToggle91").focus();
     try {localStorage.setItem("bussi.desk91.label",selectedFilter91);} catch {}
     const showArchived = ["mensagem_com_erro","encerrado","mensagem_visualizada"].includes(selectedFilter91) &&
       !folderCount91("ativa",selectedFilter91) && folderCount91("arquivar",selectedFilter91);

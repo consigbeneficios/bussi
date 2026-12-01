@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261130-contagens-discretas">
+<link rel="stylesheet" href="bussi-layout.css?v=20261201-menu-filtros">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -344,6 +344,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <option value="arquivar">Arquivadas</option>
                 <option value="lixeira">Lixeira</option>
               </select>
+              <details id="deskFilterMenu91" class="bussi-desk-filter-menu" hidden>
+              <summary id="deskFilterToggle91">Filtrar</summary>
               <div id="deskContactFilters91" class="bussi-desk-filterbar" role="group" aria-label="Filtrar por etiqueta" hidden>
                 <button type="button" data-desk-filter="pronto" aria-pressed="false" title="Liberado para enviar"><span></span>Liberado</button>
                 <button type="button" data-desk-filter="enviado" aria-pressed="false"><span></span>Enviado</button>
@@ -355,6 +357,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <button type="button" data-desk-filter="mensagem_com_erro" aria-pressed="false"><span></span>Com erro</button>
                 <button type="button" data-desk-filter="mensagem_visualizada" aria-pressed="false"><span></span>Visualizadas</button>
               </div>
+              </details>
             </div>
             <div class="bussi-desk-list-header">
               <h3 class="bussi-desk-list-heading">Contatos</h3>
@@ -1189,7 +1192,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261130-contagens-discretas"></script>
+<script src="bussi-desk.js?v=20261201-menu-filtros"></script>
 <script src="bussi-nitro.js?v=20261130-contatos-auto"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
