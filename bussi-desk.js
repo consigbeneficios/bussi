@@ -1114,17 +1114,26 @@
       name.textContent = crmName91(contact);
       const text = document.createElement("small");
       const known = directory91.find(row => row.telefone === contact.telefone);
-      const labels = provider.value === "meta91" ? labelsFor91(known || contact).filter(label => label !== "mensagem_enviada" || !labels91.get(contact.telefone)?.oferta || labels91.get(contact.telefone)?.oferta_falhou)
-        .filter(label => !["nao_lidas","mensagem_entregue","sem_visualizacao_meta","visualizada_sem_resposta","em_andamento"].includes(label))
-        .filter(label => label !== "mensagem_com_erro" || !labels91.get(contact.telefone)?.oferta_falhou)
-        .map(label => stageNames91[label]) : [];
+      const labels = provider.value === "meta91" ? new Set(labelsFor91(known || contact)) : new Set();
+      const indicators = filterButtons91.filter(button => labels.has(button.dataset.deskFilter));
       text.textContent = contact.texto ? (contact.direcao === "saida" ? "Você: " : "") + contact.texto : contact.telefone || "";
-      if (labels.length) {
-        const badges = document.createElement("small");
-        badges.className = "bussi-desk-labels";
-        badges.textContent = labels.join(" · ");
-        if (labels91.get(contact.telefone)?.mensagem_com_erro) badges.classList.add("has-failure");
-        text.append(badges);
+      if (indicators.length) {
+        const dots = document.createElement("span");
+        dots.className = "bussi-desk-status-dots";
+        dots.setAttribute("aria-hidden","true");
+        const descriptions = [];
+        for (const button of indicators) {
+          const label = [...button.childNodes].filter(node => node.nodeType === 3)
+            .map(node => node.textContent.trim()).join(" ");
+          const marker = document.createElement("span");
+          marker.dataset.deskFilter = button.dataset.deskFilter;
+          marker.title = label;
+          marker.append(document.createElement("span"));
+          dots.append(marker);
+          descriptions.push(label);
+        }
+        item.setAttribute("aria-description",descriptions.join(", "));
+        text.append(dots);
       }
       const when = document.createElement("time");
       when.dateTime = contact.ocorrido_em;

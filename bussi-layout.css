@@ -535,9 +535,9 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-filterbar button { display:flex; gap:6px; align-items:center; min-height:32px; padding:5px 7px; border:1px solid #554353; border-radius:8px; color:inherit; background:#201b22; font:inherit; font-size:11px; text-align:left; cursor:pointer; }
 .bussi-desk-filterbar button[aria-pressed="true"] { background:#3d2936; border-color:#c18ca6; }
 .bussi-desk-filterbar span { width:8px; height:8px; border-radius:50%; flex:0 0 8px; background:#65d9a0; }
-.bussi-desk-filterbar [data-desk-filter="enviado"] span { background:#ffd069; }
-.bussi-desk-filterbar [data-desk-filter="encerrado"] span { background:#ff777f; }
-.bussi-desk-filterbar [data-desk-filter="fechado"] span { background:#82baff; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="enviado"] span { background:#ffd069; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="encerrado"] span { background:#ff777f; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="fechado"] span { background:#82baff; }
 .bussi-desk-invoice-result { flex-basis:100%; display:flex; flex-wrap:wrap; gap:6px; }
 .bussi-desk-invoice-result input { flex:1; min-width:130px; }
 .bussi-desk-invoice-result p { flex-basis:100%; }
@@ -696,13 +696,13 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-image-open { margin-top:6px; padding:5px 8px; font-size:11px; }
 #inbox .bussi-desk-image-note { text-align:left; color:#b9c3d4; }
 
-.bussi-desk-filterbar [data-desk-filter="respondeu"] span { background:#c5a3ff; }
-.bussi-desk-filterbar [data-desk-filter="mensagem_enviada"] span { background:#67d7ea; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="respondeu"] span { background:#c5a3ff; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="mensagem_enviada"] span { background:#67d7ea; }
 
-.bussi-desk-filterbar [data-desk-filter="recebida_em_aberto"] span { background:#80dfaf; }
-.bussi-desk-filterbar [data-desk-filter="mensagem_com_erro"] span { background:#ff8794; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="recebida_em_aberto"] span { background:#80dfaf; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="mensagem_com_erro"] span { background:#ff8794; }
 
-.bussi-desk-filterbar [data-desk-filter="mensagem_visualizada"] span { background:#8ebaff; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="mensagem_visualizada"] span { background:#8ebaff; }
 
 #inbox .bussi-desk-filter-count { margin-inline-start:auto; font-size:10px; color:#aebad0; font-variant-numeric:tabular-nums; }
 #inbox .bussi-desk-filterbar button[aria-pressed="true"] .bussi-desk-filter-count { color:#deebff; }
@@ -755,7 +755,7 @@ body { background: var(--bg); color: var(--ink); }
   #inbox .bussi-desk-export-menu > div { inset-inline-start:0; inset-inline-end:auto; }
 }
 
-.bussi-desk-filterbar [data-desk-filter="nao_lidas"] span { background:#86e8b4; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="nao_lidas"] span { background:#86e8b4; }
 
 #inbox .bussi-desk-segments { grid-template-columns:repeat(2,minmax(0,1fr)); }
 
@@ -764,8 +764,28 @@ body { background: var(--bg); color: var(--ink); }
 #inbox #deskFoldersMenu91 summary { font-size:11px; color:#c4cfe1; }
 
 #inbox [data-desk-folder][hidden] { display:none; }
-.bussi-desk-filterbar [data-desk-filter="em_andamento"] span { background:#c5a3ff; }
-.bussi-desk-filterbar [data-desk-filter="mensagem_entregue"] span { background:#67d7ea; }
-.bussi-desk-filterbar [data-desk-filter="visualizada_sem_resposta"] span { background:#9db9ff; }
-.bussi-desk-filterbar [data-desk-filter="sem_visualizacao_meta"] span { background:#b6bdca; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="em_andamento"] span { background:#c5a3ff; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="mensagem_entregue"] span { background:#67d7ea; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="visualizada_sem_resposta"] span { background:#9db9ff; }
+:is(.bussi-desk-filterbar,.bussi-desk-status-dots) [data-desk-filter="sem_visualizacao_meta"] span { background:#b6bdca; }
 #inbox #deskContract91[aria-pressed="true"] { border-color:#74a7e0; background:#304762; }
+
+#inbox .bussi-desk-status-dots { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:4px; }
+#inbox .bussi-desk-status-dots > span { display:inline-flex; }
+#inbox .bussi-desk-status-dots > span > span { width:6px; height:6px; border-radius:50%; }
+.bussi-desk-status-dots [data-desk-filter="pronto"] span { background:#65d9a0; }
+#inbox .bussi-desk-thread-card > .bussi-desk-thread { padding-inline-end:27px; }
+#inbox .bussi-desk-list { padding:9px 10px; }
+#inbox .bussi-desk-thread {
+  min-height:48px; padding-block:5px; gap:6px; margin-block:1px;
+  grid-template-columns:28px minmax(0,1fr) auto; font-size:12px;
+}
+#inbox .bussi-desk-thread .bussi-desk-avatar { width:28px; height:28px; font-size:10px; }
+#inbox .bussi-desk-thread small { font-size:10.5px; margin-top:2px; }
+#inbox .bussi-desk-thread .bussi-desk-thread-delivery { font-size:10px; }
+#inbox .bussi-desk-sidebar-menu { padding-block:6px; }
+#inbox .bussi-desk-list-header { margin-block:7px 4px; }
+#inbox .bussi-desk-list-heading { font-size:16px; }
+#inbox .bussi-desk-toolbar { padding-block:10px; gap:8px 12px; }
+#inbox .bussi-desk-actions { padding-block:6px; }
+#inbox .bussi-desk-composer { padding-block:8px; }
