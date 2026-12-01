@@ -1023,3 +1023,54 @@ body { background: var(--bg); color: var(--ink); }
 @media (max-width: 720px) {
   #inbox .bussi-desk-header-actions .bussi-desk-channel-menu { margin-inline-start: auto; }
 }
+
+/* Cabeçalho compacto e leitura confortável no Atendimento. */
+#inbox {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --desk-surface: #171f2b;
+  --desk-border: #364457;
+  --desk-muted: #becbdd;
+}
+#inbox .bussi-desk-section { padding: 5px; margin-block: 4px; }
+#inbox .bussi-desk-toolbar {
+  padding: 5px 9px;
+  margin-bottom: 5px;
+  gap: 4px 10px;
+  background: var(--desk-surface);
+  border-color: var(--desk-border);
+  border-radius: 10px;
+}
+#inbox .bussi-desk-identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+}
+#inbox .bussi-desk-identity h2 { font-size: 16px; white-space: nowrap; }
+#inbox .bussi-desk-whatsapp-mark { flex: 0 0 20px; color: #66e4a5; }
+#inbox .bussi-desk-channel-status { gap: 5px; font-size: 11px; }
+#inbox .bussi-desk-online { padding: 2px 6px; }
+#inbox .bussi-desk-header-actions { gap: 4px; }
+#inbox .bussi-desk-header-actions .btn,
+#inbox .bussi-desk-shortcuts .btn { min-height: 25px; padding: 3px 7px; font-size: 11px; font-weight: 600; }
+#inbox .bussi-desk-shortcuts { padding-top: 3px; gap: 4px; border-color: var(--desk-border); }
+#inbox .bussi-desk-list { background: #141b25; border-color: var(--desk-border); }
+#inbox .bussi-desk-thread-name strong { color: #f0f5fc; font-size: 13px; font-weight: 650; }
+#inbox .bussi-desk-thread small { color: var(--desk-muted); font-size: 11px; }
+#inbox .bussi-desk-thread[aria-pressed="true"] { background: #233750; border-color: #6587af; }
+#inbox .bussi-desk-thread.has-sent:not(.has-unread):not([aria-pressed="true"]) { opacity: .94; }
+#inbox .bussi-desk-thread.has-sent:is(:hover,:focus-visible) { opacity: 1; }
+#inbox .bussi-desk-bubble p { font-size: 14px; line-height: 1.4; }
+#inbox .bussi-desk-bubble small { font-size: 11px; }
+#inbox .bussi-desk-compose-row textarea { font-family: inherit; font-size: 14px; }
+#inbox .bussi-desk-compose-row textarea::placeholder { color: var(--desk-muted); opacity: 1; }
+#inbox #deskBusinessPhoto91 { object-fit: cover; border-radius: 50%; }
+@media (min-width: 1100px) {
+  #inbox .bussi-desk { grid-template-columns: clamp(300px, 23vw, 360px) minmax(0,1fr); }
+}
+@media (max-width: 720px) {
+  #inbox .bussi-desk-identity { min-height: 25px; }
+  #inbox .bussi-desk-header-actions { justify-content: flex-end; }
+  #inbox .bussi-desk-header-actions .bussi-desk-channel-menu { margin-inline-start: 0; }
+}
