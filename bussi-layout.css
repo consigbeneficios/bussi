@@ -947,3 +947,31 @@ body { background: var(--bg); color: var(--ink); }
 @media (max-width: 650px) {
   #inbox .bussi-desk-conversation { background-position: 65% center; }
 }
+
+/* Ações da conversa e leitura do histórico. */
+#inbox .bussi-desk-contact-actions { justify-content: flex-end; }
+#inbox .bussi-desk-contact-actions .bussi-desk-manage-menu {
+  inset: calc(100% + 5px) 0 auto auto;
+  min-width: 180px;
+  max-width: min(260px, 80vw);
+  border-color: var(--chat-line);
+  background: #192331;
+}
+#inbox .bussi-desk-manage-menu .btn:not([hidden]) {
+  width: 100%;
+  border-color: transparent;
+  background: transparent;
+  white-space: normal;
+  text-align: start;
+}
+#inbox .bussi-desk-manage-menu .btn[hidden] { display: none; }
+#inbox .bussi-desk-bubble { max-width: min(82%, 560px); }
+#inbox .bussi-desk-bubble small { color: #e0ebfa; font-variant-numeric: tabular-nums; }
+#inbox .bussi-desk-compose-row textarea:focus {
+  border-color: #8caedc;
+  outline: 1px solid #8caedc;
+}
+@media (max-width: 650px) {
+  #inbox .bussi-desk-contact-actions { justify-content: flex-start; }
+  #inbox .bussi-desk-contact-actions .bussi-desk-manage-menu { inset: calc(100% + 5px) auto auto 0; }
+}

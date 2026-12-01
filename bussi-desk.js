@@ -1434,7 +1434,7 @@
 
   const readMarkers91 = new Map();
   async function markVisibleMessages91(phone,rows) {
-    if (provider.value !== "meta91" || contact91() !== phone || document.hidden || !pane.classList.contains("active")) return;
+    if (provider.value !== "meta91" || contact91() !== phone || document.hidden || !pane.classList.contains("active") || !history.getClientRects().length) return;
     const newest = rows.reduce((max,row) => row.direcao === "entrada" ? Math.max(max,Number(row.id)) : max,0);
     const previous = readMarkers91.get(phone) || 0;
     if (!Number.isSafeInteger(newest) || newest <= previous) return;
@@ -1610,10 +1610,14 @@
   $("deskProfile91").hidden = provider.value !== "meta91";
   setComposer();
   window.BussiDesk = {setDirectory(value){directory91=value;renderContacts();restoreConversation91();renderClientInfo91();},setConnection(value){api=value}, start91(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} choose(contact); startSelected91.click();},open(contact){if (isNovus()) {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
-  window.setInterval(() => {
+  function refreshDesk91() {
     if (!document.hidden && pane.classList.contains("active")) {
       void loadContacts();
       void loadHistory();
     } else if (soundEnabled91 && provider.value === "meta91") void refreshOrganization91();
-  },10000);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshDesk91();
+  });
+  window.setInterval(refreshDesk91,10000);
 })();

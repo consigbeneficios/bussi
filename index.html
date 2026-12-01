@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261201-chat-translucido">
+<link rel="stylesheet" href="bussi-layout.css?v=20261201-chat-organizado">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -405,21 +405,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <div class="bussi-desk-contact-summary"><p id="deskClientInvoice91"></p><p id="deskClientOffer91"></p><p id="deskClientData91"></p></div>
                 <div class="bussi-desk-contact-actions" role="group" aria-label="Ações do contato">
                 <button id="deskStartSelected91" class="btn primary" type="button" hidden>Iniciar atendimento</button>
+                <button id="deskManualInvoice91" class="btn primary" type="button" hidden>Gerar fatura manual</button>
+                <button id="deskPrepareOffer91" class="btn primary" type="button" aria-controls="deskDirectOffer91" aria-expanded="false" hidden>Preparar oferta</button>
+                <button id="deskConfirmDirect91" class="btn ghost" type="button" aria-controls="deskConfirmPreview91" aria-expanded="false" hidden>Conferir dados</button>
+                <details class="bussi-desk-manage"><summary>Mais ações <span aria-hidden="true">⌄</span></summary><div class="bussi-desk-manage-menu">
                 <button id="deskContract91" class="btn ghost" type="button" aria-pressed="false" hidden>Marcar contrato fechado</button>
                 <button id="deskCloseSelected91" class="btn ghost" type="button" hidden>Encerrar atendimento</button>
-                <details class="bussi-desk-manage"><summary>Mais ações</summary><div class="bussi-desk-manage-menu">
+                <button id="deskExportConversation91" class="btn ghost" type="button" hidden>Exportar conversa</button>
+                <button id="deskActivityToggle91" class="btn ghost" type="button" aria-controls="deskActivity91" aria-expanded="false" hidden>Atividade</button>
+                <button id="deskUseSignature91" class="btn ghost" type="button" hidden>Inserir assinatura</button>
                 <input id="deskClientPhotoFile91" type="file" accept="image/jpeg,image/png,image/webp" hidden>
                 <button id="deskClientPhoto91" class="btn ghost" type="button" hidden>Alterar foto do contato</button>
                 <button id="deskArchive91" class="btn ghost" type="button" hidden>Arquivar conversa</button>
                 <button id="deskTrash91" class="btn ghost" type="button" hidden>Mover para a lixeira</button>
                 <button id="deskRestore91" class="btn ghost" type="button" hidden>Restaurar conversa</button>
                 </div></details>
-                <button id="deskManualInvoice91" class="btn primary" type="button" hidden>Gerar fatura manual</button>
-                <button id="deskPrepareOffer91" class="btn primary" type="button" aria-controls="deskDirectOffer91" aria-expanded="false" hidden>Preparar oferta</button>
-                <button id="deskExportConversation91" class="btn ghost" type="button" hidden>Exportar conversa</button>
-                <button id="deskConfirmDirect91" class="btn ghost" type="button" aria-controls="deskConfirmPreview91" aria-expanded="false" hidden>Conferir dados</button>
-                <button id="deskActivityToggle91" class="btn ghost" type="button" aria-controls="deskActivity91" aria-expanded="false" hidden>Atividade</button>
-                <button id="deskUseSignature91" class="btn ghost" type="button" hidden>Inserir assinatura</button>
                 </div>
                 <div id="deskDirectOffer91" class="bussi-desk-direct-offer" hidden>
                   <p id="deskDirectOfferSummary91"></p>
@@ -1213,7 +1213,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261201-status-apos-nome"></script>
+<script src="bussi-desk.js?v=20261201-chat-organizado"></script>
 <script src="bussi-nitro.js?v=20261130-contatos-auto"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
