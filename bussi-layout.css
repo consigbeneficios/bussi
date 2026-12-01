@@ -1143,3 +1143,45 @@ body { background: var(--bg); color: var(--ink); }
 @media (min-width: 1100px) {
   #inbox .bussi-desk { grid-template-columns: clamp(300px, 26vw, 385px) minmax(0, 1fr); }
 }
+
+/* Superfícies discretas e escala de leitura do Atendimento. */
+#inbox {
+  --desk-surface: #18211e;
+  --desk-border: #36453f;
+  --desk-muted: #bfcdc5;
+  --desk-message-size: 14px;
+}
+#inbox .bussi-desk-toolbar { box-shadow: none; }
+#inbox .bussi-desk-conversation {
+  --chat-surface: #18211e;
+  --chat-line: #36453f;
+  background: #111917;
+}
+#inbox .bussi-desk-conversation :is(.bussi-desk-contact, .bussi-desk-actions, .bussi-desk-composer) {
+  backdrop-filter: none;
+}
+#inbox .bussi-desk-history {
+  background: radial-gradient(circle, rgb(144 175 158 / 12%) 1px, transparent 1.5px) 0 0 / 26px 26px;
+}
+#inbox .bussi-desk-bubble {
+  background: #26332e;
+  border-color: #3f5048;
+  box-shadow: none;
+}
+#inbox .bussi-desk-bubble.outbound { background: #174738; border-color: #356b56; }
+#inbox .bussi-desk-bubble p { font-size: var(--desk-message-size); }
+#inbox .bussi-desk-date { background: #1d2b25; color: #dbe6df; font-weight: 500; }
+#inbox .bussi-desk-thread[aria-pressed="true"] { box-shadow: none; border-color: #547764; }
+#inbox .bussi-desk-thread-menu summary { color: #b5c5bb; }
+#inbox .bussi-desk-thread-menu:is([open], :focus-within) summary,
+#inbox .bussi-desk-thread-menu summary:hover { background: #2c4136; border-color: #506b5c; }
+#inbox .bussi-desk-composer .bussi-desk-compose-row textarea { font-size: var(--desk-message-size); }
+@media (min-width: 2000px) {
+  #inbox { --desk-message-size: clamp(15px, .69vw, 20px); }
+  #inbox .bussi-desk { grid-template-columns: clamp(360px, 20vw, 560px) minmax(0, 1fr); }
+  #inbox .bussi-desk-bubble { max-width: min(78%, 31em); font-size: var(--desk-message-size); }
+  #inbox .bussi-desk-thread-name strong { font-size: var(--desk-message-size); }
+  #inbox .bussi-desk-thread small, #inbox .bussi-desk-bubble small { font-size: .8em; }
+  #inbox .bussi-desk-thread { min-height: 58px; }
+  #inbox .bussi-desk-history { padding-inline: clamp(32px, 2.6vw, 120px); }
+}
