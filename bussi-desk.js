@@ -389,7 +389,7 @@
   const signature91 = $("deskSignature91");
   const addSignature91 = $("deskUseSignature91");
   const profileStatus91 = $("deskProfileStatus91");
-  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",respondeu:"Respondeu",mensagem_enviada:"Mensagem enviada",recebida_em_aberto:"Aguardando resposta",nao_lidas:"Não lidas",mensagem_com_erro:"Com erro",mensagem_visualizada:"Visualizada",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
+  const stageNames91 = {pronto:"Contratos prontos para disparar",em_andamento:"Em andamento",mensagem_entregue:"Entregue",visualizada_sem_resposta:"Visualizada sem resposta",sem_visualizacao_meta:"Sem leitura na Meta",enviado:"Enviado",respondeu:"Respondeu",mensagem_enviada:"Mensagem enviada",recebida_em_aberto:"Aguardando resposta",nao_lidas:"Não lidas",mensagem_com_erro:"Com erro",mensagem_visualizada:"Visualizada",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
   const money91 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   let directory91 = [], labels91 = new Map(), profile91 = {}, directoryMode91 = false, organizationBusy91 = false, organizationLoaded91 = false;
   try {selectedFilter91 = localStorage.getItem("bussi.desk91.label") || "";} catch {}
@@ -537,13 +537,17 @@
     else if (state.oferta === "aceito") labels.push("enviado");
     if (state.aprovado) labels.push("aprovado");
     if (state.respondeu) labels.push("respondeu");
+    if (!state.encerrado && (state.respondeu || state.recebida_em_aberto)) labels.push("em_andamento");
+    if (state.mensagem_entregue) labels.push("mensagem_entregue");
+    if (state.visualizada_sem_resposta) labels.push("visualizada_sem_resposta");
+    if (state.sem_visualizacao_meta) labels.push("sem_visualizacao_meta");
     if (Number(state.nao_lidas) > 0) labels.push("nao_lidas");
     if (state.mensagem_enviada) labels.push("mensagem_enviada");
     if (state.recebida_em_aberto) labels.push("recebida_em_aberto");
     if (state.mensagem_com_erro) labels.push("mensagem_com_erro");
     if (state.mensagem_visualizada) labels.push("mensagem_visualizada");
     if (state.encerrado) labels.push("encerrado");
-    if (state.fechado || state.pago) labels.push("fechado");
+    if (state.fechado) labels.push("fechado");
     if (state.pago) labels.push("pago");
     return labels;
   }
@@ -646,7 +650,8 @@
     startSelected91.hidden = !directoryMode91;
     closeSelected91.hidden = !organizationLoaded91;
     contract91.hidden = !organizationLoaded91;
-    contract91.textContent = state.fechado ? "Reabrir contrato" : "Fechar contrato";
+    contract91.textContent = state.fechado ? "Contrato fechado" : "Marcar contrato fechado";
+    contract91.setAttribute("aria-pressed",String(Boolean(state.fechado)));
     invoice91.hidden = !offer && !state.numero;
     invoice91.textContent = state.numero ? "Obter link da fatura" : "Gerar fatura manual";
     if (invoicePhone91 !== phone) {
@@ -872,7 +877,7 @@
       setDirectoryMode91(false);
       return;
     }
-    const showArchived = ["mensagem_com_erro","mensagem_visualizada","nao_lidas"].includes(selectedFilter91) &&
+    const showArchived = ["mensagem_com_erro","mensagem_visualizada","visualizada_sem_resposta","sem_visualizacao_meta"].includes(selectedFilter91) &&
       !folderCount91("ativa",selectedFilter91) && folderCount91("arquivar",selectedFilter91);
     if (folder91.value === "ativa" && showArchived) {
       folder91.value = "arquivar";
@@ -1059,9 +1064,10 @@
         badge.setAttribute("aria-hidden","true");
         button.append(badge);
       }
-      const count = counts.get(button.dataset.deskFilter) || 0;
+      const closed = button.dataset.deskFilter === "encerrado";
+      const count = closed ? folderCount91("encerrada","encerrado") : counts.get(button.dataset.deskFilter) || 0;
       badge.textContent = organizationLoaded91 ? String(count) : "–";
-      button.setAttribute("aria-description",organizationLoaded91 ? count+" nesta pasta" : "Carregando quantidade");
+      button.setAttribute("aria-description",organizationLoaded91 ? count+(closed ? " conversas encerradas" : " nesta pasta") : "Carregando quantidade");
     }
   }
 
@@ -1088,7 +1094,7 @@
             (!selectedLabel || labelsFor91(directory91.find(item => item.telefone === contact.telefone) || contact).includes(selectedLabel)))
           .sort((left,right) => (right.ocorrido_em || "").localeCompare(left.ocorrido_em || ""));
       }
-      const archivedMatches = ["mensagem_com_erro","mensagem_visualizada","nao_lidas"].includes(selectedLabel) && folder91.value !== "arquivar"
+      const archivedMatches = ["mensagem_com_erro","mensagem_visualizada","visualizada_sem_resposta","sem_visualizacao_meta"].includes(selectedLabel) && folder91.value !== "arquivar"
         ? folderCount91("arquivar",selectedLabel) : 0;
       $("bussiDeskListStatus").textContent = rows.length ? "" : archivedMatches
         ? "Veja "+archivedMatches+" em Arquivadas."
@@ -1109,7 +1115,7 @@
       const text = document.createElement("small");
       const known = directory91.find(row => row.telefone === contact.telefone);
       const labels = provider.value === "meta91" ? labelsFor91(known || contact).filter(label => label !== "mensagem_enviada" || !labels91.get(contact.telefone)?.oferta || labels91.get(contact.telefone)?.oferta_falhou)
-        .filter(label => label !== "nao_lidas")
+        .filter(label => !["nao_lidas","mensagem_entregue","sem_visualizacao_meta","visualizada_sem_resposta","em_andamento"].includes(label))
         .filter(label => label !== "mensagem_com_erro" || !labels91.get(contact.telefone)?.oferta_falhou)
         .map(label => stageNames91[label]) : [];
       text.textContent = contact.texto ? (contact.direcao === "saida" ? "Você: " : "") + contact.texto : contact.telefone || "";

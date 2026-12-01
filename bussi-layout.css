@@ -762,3 +762,10 @@ body { background: var(--bg); color: var(--ink); }
 #inbox #deskDirectory91 > .bussi-desk-actionbar { justify-content:center; }
 #inbox #deskModeContacts91 { min-width:92px; justify-content:center; text-align:center; }
 #inbox #deskFoldersMenu91 summary { font-size:11px; color:#c4cfe1; }
+
+#inbox [data-desk-folder][hidden] { display:none; }
+.bussi-desk-filterbar [data-desk-filter="em_andamento"] span { background:#c5a3ff; }
+.bussi-desk-filterbar [data-desk-filter="mensagem_entregue"] span { background:#67d7ea; }
+.bussi-desk-filterbar [data-desk-filter="visualizada_sem_resposta"] span { background:#9db9ff; }
+.bussi-desk-filterbar [data-desk-filter="sem_visualizacao_meta"] span { background:#b6bdca; }
+#inbox #deskContract91[aria-pressed="true"] { border-color:#74a7e0; background:#304762; }
