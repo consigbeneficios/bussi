@@ -859,3 +859,29 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-thread.has-sent:hover,#inbox .bussi-desk-thread.has-sent:focus-visible { opacity:1; }
 @media(max-width:950px) { #inbox .bussi-desk-section { height:calc(100dvh - 152px); } }
 @media(max-width:650px) { #inbox .bussi-desk-section { height:calc(100dvh - 136px); } }
+
+/* Atendimento: mais espaço para as mensagens. */
+#inbox .bussi-desk-contact { min-height:46px; padding:6px 10px; gap:5px 8px; }
+#inbox .bussi-desk-contact h3 { font-size:14px; line-height:1.25; }
+#inbox #deskContactAvatar91 { width:30px; height:30px; flex:0 0 30px; }
+#inbox #bussiDeskPhone { margin-top:1px; font-size:11px; }
+#inbox .bussi-desk-contact-summary { gap:1px; }
+#inbox .bussi-desk-contact-summary p { margin:0; font-size:11px; line-height:1.35; }
+#inbox .bussi-desk-contact-actions,
+#inbox .bussi-desk-actions .bussi-desk-actionbar { gap:4px; }
+#inbox .bussi-desk-contact-actions .btn,
+#inbox .bussi-desk-contact-actions summary,
+#inbox .bussi-desk-actions .btn { min-height:28px; padding:4px 8px; font-size:11px; border-radius:7px; }
+#inbox .bussi-desk-history { padding:8px clamp(8px,2vw,24px); }
+#inbox #bussiDeskMessages { gap:5px; }
+#inbox .bussi-desk-date { margin:5px 0 1px; padding:2px 8px; border-radius:12px; }
+#inbox .bussi-desk-bubble { padding:5px 8px; box-shadow:0 1px 4px rgb(0 0 0 / 18%); }
+#inbox .bussi-desk-bubble:has(.bussi-desk-message-actions) { padding-inline-end:26px; }
+#inbox .bussi-desk-bubble p { font-size:13px; line-height:1.35; }
+#inbox .bussi-desk-bubble small { margin-top:2px; line-height:1.25; }
+#inbox .bussi-desk-actions { padding:4px 8px; }
+#inbox .bussi-desk-composer { padding:5px 8px max(5px,env(safe-area-inset-bottom)); }
+#inbox .bussi-desk-compose-row { gap:5px; }
+#inbox .bussi-desk-compose-row textarea { min-height:34px; padding:7px 9px; font-size:13px; border-radius:8px; }
+#inbox #bussiDeskSend { min-height:34px; padding:5px 12px; font-size:12px; border-radius:8px; }
+#inbox #bussiDeskToolsStatus91:empty, #inbox #bussiDeskStatus:empty { display:none; }
