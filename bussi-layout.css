@@ -1075,11 +1075,9 @@ body { background: var(--bg); color: var(--ink); }
   #inbox .bussi-desk-header-actions .bussi-desk-channel-menu { margin-inline-start: 0; }
 }
 
-/* Mantém os dois lados da conversa próximos em monitores largos. */
+/* Organiza os balões nas laterais do histórico. */
 #inbox #bussiDeskMessages {
   width: 100%;
-  max-width: 740px;
-  margin-inline: auto;
   gap: 6px;
 }
 #inbox .bussi-desk-bubble {
