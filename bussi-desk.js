@@ -1309,8 +1309,14 @@
       const bubble = document.createElement("div");
       bubble.className = "bussi-desk-bubble" + (item.direcao === "saida" ? " outbound" : "");
       const content = document.createElement("p");
-      const preview = provider.value === "meta91" ? templateSummary91(item) : null;
-      content.textContent = item.apagada ? "Mensagem apagada" : preview?.title ?? item.texto;
+      const display = provider.value === "meta91" && !item.apagada && !item.editada_em ? item.modelo_exibicao : null;
+      const preview = display || (provider.value === "meta91" ? templateSummary91(item) : null);
+      content.textContent = item.apagada ? "Mensagem apagada" : preview?.body ?? preview?.title ?? item.texto;
+      if (display?.header) {
+        const heading = document.createElement("strong");
+        heading.textContent = display.header;
+        bubble.append(heading);
+      }
       bubble.classList.toggle("is-deleted",Boolean(item.apagada));
       const footer = document.createElement("small");
       const state = item.direcao === "saida" ? states[item.estado] : "";
@@ -1330,10 +1336,18 @@
       if (item.editada_em && !item.apagada) footer.textContent += " · Editada no BUSSI";
       bubble.dataset.messageId = String(item.id);
       bubble.append(content);
-      if (preview) {
+      if (display?.footer) {
+        const footerText = document.createElement("p");
+        footerText.textContent = display.footer;
+        bubble.append(footerText);
+      }
+      if (preview && (!display || display.reconstruido)) {
         const caption = document.createElement("span");
         caption.className = "bussi-desk-template-caption";
-        caption.textContent = "Resumo do modelo enviado";
+        caption.textContent = display ? "Modelo anterior reconstruído" : "Resumo do modelo enviado";
+        bubble.append(caption);
+      }
+      if (preview?.buttons?.length) {
         const actions = document.createElement("ul");
         actions.className = "bussi-desk-template-actions";
         actions.setAttribute("aria-label","Botões exibidos ao cliente");
@@ -1342,7 +1356,7 @@
           action.textContent = label;
           actions.append(action);
         }
-        bubble.append(caption,actions);
+        bubble.append(actions);
       }
       addMessageImage91(bubble,item);
       if (item.direcao === "saida" && ["sent","delivered","read"].includes(item.estado)) {
@@ -1497,7 +1511,7 @@
       const byId = new Map(chat.map(m => [m.id,m]));
       for (const item of result.mensagens) byId.set(item.id,item);
       const next = [...byId.values()];
-      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.codigo_erro !== chat[i]?.codigo_erro || item.pode_reencaminhar !== chat[i]?.pode_reencaminhar || item.imagem_disponivel !== chat[i]?.imagem_disponivel || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto);
+      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.codigo_erro !== chat[i]?.codigo_erro || item.pode_reencaminhar !== chat[i]?.pode_reencaminhar || item.imagem_disponivel !== chat[i]?.imagem_disponivel || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto || JSON.stringify(item.modelo_exibicao) !== JSON.stringify(chat[i]?.modelo_exibicao));
       chat = next;
       if (before || !hadMessages) older.hidden = !result.mais || Boolean(before && !changed);
       if (changed || !hadMessages) renderMessages(!before && (atBottom || !hadMessages));
