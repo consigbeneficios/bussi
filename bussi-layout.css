@@ -1345,3 +1345,21 @@ body { background: var(--bg); color: var(--ink); }
 }
 #inbox :is(.bussi-desk-thread-menu,.bussi-desk-message-actions) button.is-danger { color: #8c2338; }
 #inbox :is(.bussi-desk-thread-menu,.bussi-desk-message-actions) summary { border-color: var(--desk-control-line); }
+
+/* Atalhos discretos e identificação do perfil. */
+#inbox :is(.bussi-desk-thread-menu,.bussi-desk-message-actions) summary {
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #52616d;
+  font-size: 14px;
+  font-weight: 650;
+  opacity: .85;
+}
+#inbox :is(.bussi-desk-thread-menu,.bussi-desk-message-actions) summary:is(:hover,:focus-visible),
+#inbox :is(.bussi-desk-thread-menu,.bussi-desk-message-actions)[open] summary { color: #223948; background: transparent; opacity: 1; }
+#inbox #deskProfile91 summary { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+#inbox #deskBusinessPhoto91 { width: 34px; height: 34px; flex: 0 0 34px; }
+#inbox .bussi-desk-profile-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; }
+#inbox .bussi-desk-profile-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #32845b; }
+#inbox #bussiDeskSearch { min-height: 29px; padding: 4px 9px; font-size: 12px; }

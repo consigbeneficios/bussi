@@ -2,6 +2,24 @@
 (() => {
   const $ = id => document.getElementById(id);
   const pane = $("inbox");
+  const menuCloseTimers91 = new WeakMap();
+
+  // A breve espera permite atravessar o espaço entre o botão e o painel.
+  function trackMenuPointer91(event) {
+    if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+    const menu = event.target.closest("details[open]");
+    if (!menu || menu.contains(event.relatedTarget)) return;
+    clearTimeout(menuCloseTimers91.get(menu));
+    if (event.type === "pointerout") {
+      menuCloseTimers91.set(menu,setTimeout(() => {
+        if (!menu.matches(":hover")) menu.open = false;
+      },180));
+    }
+  }
+
+  pane.addEventListener("pointerout",trackMenuPointer91);
+  pane.addEventListener("pointerover",trackMenuPointer91);
+
   if (!pane) return;
   const nav = document.querySelector('button[data-view="inbox"]');
   const desk = pane.querySelector(".bussi-desk");
@@ -1175,7 +1193,7 @@
       menu.dataset.phone = contact.telefone;
       menu.open = openThread === contact.telefone;
       const toggle = document.createElement("summary");
-      toggle.textContent = "⋯";
+      toggle.textContent = "⌄";
       toggle.setAttribute("aria-label","Ações da conversa com "+crmName91(contact));
       toggle.title = "Ações da conversa";
       const panel = document.createElement("div");
@@ -1372,7 +1390,7 @@
         const menu = document.createElement("details");
         menu.className = "bussi-desk-message-actions";
         const toggle = document.createElement("summary");
-        toggle.textContent = "⋯";
+        toggle.textContent = "⌄";
         toggle.setAttribute("aria-label","Opções da mensagem");
         const controls = document.createElement("div");
         const addAction = (label, run) => {
