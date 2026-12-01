@@ -722,3 +722,35 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-export-menu summary::-webkit-details-marker { display:none; }
 #inbox .bussi-desk-export-menu > div { position:absolute; z-index:8; top:calc(100% + 4px); inset-inline-start:0; display:grid; gap:3px; min-width:137px; padding:5px; border:1px solid #4c576b; border-radius:8px; background:#242b38; }
 #inbox .bussi-desk-export-menu button { text-align:start; font-size:11px; padding:5px 8px; }
+
+/* Hierarquia visual do Atendimento */
+#inbox .bussi-desk-toolbar {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 18px;
+  align-items:center; padding:15px 17px; background:#202632; border-color:#3c4555;
+}
+#inbox .bussi-desk-identity { gap:5px; }
+#inbox .bussi-desk-identity h2 { font-weight:700; letter-spacing:-.025em; }
+#inbox .bussi-desk-channel-status { gap:8px; color:#bfcbdc; }
+#inbox .bussi-desk-header-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:7px; min-width:0; }
+#inbox .bussi-desk-header-actions .btn {
+  display:inline-flex; min-height:32px; align-items:center; gap:8px; padding:5px 9px;
+  border:1px solid #4a566b; border-radius:8px; background:#293243; color:#eef3fd;
+  font-size:12px; font-weight:600; white-space:nowrap;
+}
+#inbox .bussi-desk-header-actions .btn:hover { background:#354258; }
+#inbox #deskBulkExport91[hidden], #inbox #deskNotifySound91[hidden], #inbox #deskBulkExportStatus91:empty { display:none; }
+#inbox #deskBulkExportStatus91 { flex-basis:100%; text-align:end; font-size:11px; color:#c6d3e6; }
+#inbox .bussi-desk-shortcuts { grid-column:1/-1; padding-top:9px; border-top:1px solid #414b5d; gap:6px; }
+#inbox .bussi-desk-shortcuts button[hidden] { display:none; }
+#inbox .bussi-desk-shortcuts .btn { min-height:28px; padding:4px 8px; font-size:11px; border-color:#4a566b; background:#252e3c; }
+#inbox .bussi-desk-export-menu > div { inset-inline-start:auto; inset-inline-end:0; min-width:168px; gap:2px; padding:5px; box-shadow:0 10px 26px #0d142299; }
+#inbox .bussi-desk-export-menu > div .btn { width:100%; background:transparent; border-color:transparent; border-radius:6px; min-height:29px; }
+#inbox .bussi-desk-export-menu > div .btn:is(:hover,:focus-visible) { background:#39465b; }
+#inbox .bussi-desk-sidebar-menu { border-color:#3c4555; }
+#inbox .bussi-desk-list-header { gap:6px; }
+@media (max-width:540px) {
+  #inbox .bussi-desk-toolbar { grid-template-columns:minmax(0,1fr); padding:10px 11px; gap:8px; }
+  #inbox .bussi-desk-header-actions { justify-content:flex-start; }
+  #inbox #deskBulkExportStatus91 { text-align:start; }
+  #inbox .bussi-desk-export-menu > div { inset-inline-start:0; inset-inline-end:auto; }
+}
