@@ -301,6 +301,8 @@
   function paintConnection91(state) {
     const direct = provider.value === "meta91";
     soundButton91.hidden = !direct;
+    bulkExport91.hidden = !direct;
+    bulkStatus91.hidden = !direct;
     if (!direct) incomingNotice91.hidden = true;
     $("deskChannelNumber91").textContent = direct ? "(91) 92012-9392" : "Novus CRM";
     onlineBadge91.hidden = !direct;
@@ -656,6 +658,7 @@
   const soundButton91 = $("deskNotifySound91");
   const incomingNotice91 = $("deskIncomingNotice91");
   const exportConversation91 = $("deskExportConversation91");
+  const bulkExport91 = $("deskBulkExport91"), bulkStatus91 = $("deskBulkExportStatus91");
   let audio91, soundEnabled91 = false, lastIncomingId91 = null, incomingTimeout91;
 
   function playIncomingSound91() {
@@ -704,6 +707,42 @@
     return '"' + text.replaceAll('"','""') + '"';
   }
 
+  const conversationHeaders91 = ["Cliente","Telefone","Contrato","E-mail","Data e hora (Brasília)","Remetente","Tipo","Mensagem","Citação","Situação"];
+
+  async function readExportMessages91(action,phone) {
+    const all = new Map();
+    let before = null;
+    do {
+      if (provider.value !== "meta91") throw Error("Exportação interrompida ao trocar de canal.");
+      const page = await api({action,...(phone ? {telefone:phone} : {}),antes:before});
+      for (const message of page.mensagens) all.set(message.id,message);
+      if (!page.mais) break;
+      const cursor = Math.min(...page.mensagens.map(message => Number(message.id)));
+      if (!Number.isSafeInteger(cursor) || (before !== null && cursor >= before)) throw Error("Não foi possível ler todo o histórico.");
+      before = cursor;
+    } while (true);
+    return [...all.values()];
+  }
+
+  function messageCsvFields91(m) {
+    return [dateAndTime91(m.ocorrido_em),m.direcao === "entrada" ? "Cliente" : "BUSSI",m.tipo,
+      m.apagada ? "Mensagem apagada" : m.texto,m.apagada ? "" : m.citacao,states[m.estado] || ""];
+  }
+  function chronological91(a,b) {
+    return a.ocorrido_em.localeCompare(b.ocorrido_em) || a.id-b.id;
+  }
+  function downloadConversationCsv91(rows,name) {
+    const csv = "\ufeff"+rows.map(row => row.map(conversationCsvCell91).join(";")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),3000);
+  }
+
   exportConversation91.onclick = async () => {
     const phone = contact91();
     if (!phone || exportConversation91.disabled) return;
@@ -711,35 +750,35 @@
     const data = [crmName91(selected),phone,contact?.contrato,contact?.email];
     exportConversation91.disabled = true;
     try {
-      const all = new Map();
-      let before = null;
-      while (true) {
-        const page = await api({action:"atendimento_historico",telefone:phone,antes:before});
-        for (const message of page.mensagens) all.set(message.id,message);
-        if (!page.mais) break;
-        const cursor = Math.min(...page.mensagens.map(message => Number(message.id)));
-        if (!Number.isSafeInteger(cursor) || (before !== null && cursor >= before)) throw Error("Não foi possível ler todo o histórico.");
-        before = cursor;
-        if (contact91() !== phone) throw Error("Exportação interrompida ao trocar de conversa.");
-      }
-      const rows = [["Cliente","Telefone","Contrato","E-mail","Data e hora (Brasília)","Remetente","Tipo","Mensagem","Citação","Situação"]];
-      for (const m of [...all.values()].sort((a,b) => a.ocorrido_em.localeCompare(b.ocorrido_em) || a.id-b.id)) {
-        rows.push([...data,dateAndTime91(m.ocorrido_em),m.direcao === "entrada" ? "Cliente" : "BUSSI",m.tipo,
-          m.apagada ? "Mensagem apagada" : m.texto,m.apagada ? "" : m.citacao,states[m.estado] || ""]);
-      }
-      if (!all.size) rows.push(data);
-      const csv = "\ufeff"+rows.map(row => row.map(conversationCsvCell91).join(";")).join("\r\n");
-      const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "conversa-bussi-"+phone.replace(/\D/g,"")+".csv";
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url),3000);
+      const all = (await readExportMessages91("atendimento_historico",phone)).sort(chronological91);
+      downloadConversationCsv91([conversationHeaders91,...(all.length ? all.map(m => [...data,...messageCsvFields91(m)]) : [data])],"conversa-bussi-"+phone.replace(/\D/g,"")+".csv");
       if (contact91() === phone) note.textContent = "Conversa exportada.";
-    } catch (error) {note.textContent = error.message;}
+    } catch (error) {if (contact91() === phone) note.textContent = error.message;}
     finally {exportConversation91.disabled = false;}
+  };
+
+  bulkExport91.onclick = async () => {
+    if (provider.value !== "meta91" || bulkExport91.disabled || !api) return;
+    bulkExport91.disabled = true;
+    bulkStatus91.textContent = "Preparando planilha…";
+    try {
+      const all = await readExportMessages91("atendimento_exportar_conversas");
+      if (!all.length) {bulkStatus91.textContent = "Nenhuma conversa para exportar.";return;}
+      const customers = new Map(directory91.map(contact => [contact.telefone,contact]));
+      const names = new Map();
+      for (const row of all) if (row.contato && !names.has(row.telefone)) names.set(row.telefone,row.contato);
+      const folders = {ativa:"Ativas",arquivar:"Arquivadas",lixeira:"Lixeira"};
+      const rows = [[...conversationHeaders91,"Pasta"]];
+      all.sort((a,b) => a.telefone.localeCompare(b.telefone) || chronological91(a,b));
+      for (const m of all) {
+        const contact = customers.get(m.telefone);
+        rows.push([contact?.nome || names.get(m.telefone) || m.telefone,m.telefone,contact?.contrato,contact?.email,
+          ...messageCsvFields91(m),folders[m.pasta] || ""]);
+      }
+      downloadConversationCsv91(rows,"conversas-bussi-91.csv");
+      bulkStatus91.textContent = "Planilha exportada.";
+    } catch (error) {bulkStatus91.textContent = error.message;}
+    finally {bulkExport91.disabled = false;}
   };
 
   async function refreshOrganization91() {
