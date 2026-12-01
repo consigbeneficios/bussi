@@ -1317,6 +1317,36 @@
           try {await navigator.clipboard.writeText(item.texto);note.textContent = "Texto copiado.";menu.open = false;}
           catch {note.textContent = "Não foi possível copiar automaticamente.";}
         });
+        if (item.pode_reencaminhar) {
+          let confirmed = false;
+          const retry = addAction("Reencaminhar",async () => {
+            const phone = contact91();
+            if (!phone) return;
+            if (!confirmed) {
+              confirmed = true;
+              retry.textContent = "Confirmar reenvio";
+              note.textContent = item.codigo_erro === 131049
+                ? "A Meta limitou este envio de marketing. Evite tentar novamente logo após a falha."
+                : "A mensagem será reenviada para este contato.";
+              return;
+            }
+            retry.disabled = true;
+            try {
+              const result = await api({action:"atendimento_reencaminhar",telefone:phone,id:item.id,confirmado:true});
+              menu.open = false;
+              if (contact91() === phone) {
+                note.textContent = ({aceito:"Reenvio aceito pela Meta. Aguarde a entrega.",recusado:"A Meta recusou a nova tentativa.",
+                  incerto:"Envio a confirmar. Consulte o histórico.",ja_registrado:"Já existe um reenvio para esta tentativa."})[result.status] || "";
+                await loadHistory();
+                void loadContacts();
+              }
+            } catch (error) {if (contact91() === phone) note.textContent = error.message;}
+            finally {retry.disabled = false;}
+          });
+          menu.addEventListener("toggle",() => {
+            if (!menu.open) {confirmed=false;retry.textContent="Reencaminhar";}
+          });
+        }
         if (item.editavel) addAction("Editar no BUSSI",() => {
           const phone = contact91();
           if (!phone) return;
@@ -1401,7 +1431,7 @@
       const byId = new Map(chat.map(m => [m.id,m]));
       for (const item of result.mensagens) byId.set(item.id,item);
       const next = [...byId.values()];
-      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.codigo_erro !== chat[i]?.codigo_erro || item.imagem_disponivel !== chat[i]?.imagem_disponivel || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto);
+      const changed = next.length !== chat.length || next.some((item,i) => item.estado !== chat[i]?.estado || item.estado_em !== chat[i]?.estado_em || item.codigo_erro !== chat[i]?.codigo_erro || item.pode_reencaminhar !== chat[i]?.pode_reencaminhar || item.imagem_disponivel !== chat[i]?.imagem_disponivel || item.apagada !== chat[i]?.apagada || item.editada_em !== chat[i]?.editada_em || item.citacao !== chat[i]?.citacao || item.texto !== chat[i]?.texto);
       chat = next;
       if (before || !hadMessages) older.hidden = !result.mais || Boolean(before && !changed);
       if (changed || !hadMessages) renderMessages(!before && (atBottom || !hadMessages));
