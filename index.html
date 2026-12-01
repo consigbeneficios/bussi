@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261201-chat-laterais">
+<link rel="stylesheet" href="bussi-layout.css?v=20261201-layout-crm">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -352,6 +352,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 <p id="deskProfileStatus91" role="status"></p>
               </form>
             </details>
+            <label class="bussi-desk-search-label" for="bussiDeskSearch">Buscar conversa</label>
+            <input id="bussiDeskSearch" type="search" placeholder="Nome ou telefone">
             <div class="bussi-desk-sidebar-menu" id="deskDirectory91" hidden>
               <div class="bussi-desk-actionbar" role="group" aria-label="Modo da lista do 91">
                 <button class="btn ghost" id="deskModeChats91" type="button" aria-pressed="false" hidden>Conversas</button>
@@ -387,8 +389,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
               </div>
               </details>
             </div>
-            <label class="bussi-desk-search-label" for="bussiDeskSearch">Buscar conversa</label>
-            <input id="bussiDeskSearch" type="search" placeholder="Nome ou telefone">
             <div id="bussiDeskThreads" class="bussi-desk-threads" aria-label="Conversas"></div>
             <p id="bussiDeskListStatus" role="status"></p>
             <button class="btn ghost" type="button" id="bussiDeskMore" hidden>Mais conversas</button>

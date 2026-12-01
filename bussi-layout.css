@@ -1100,3 +1100,46 @@ body { background: var(--bg); color: var(--ink); }
   margin-inline-start: 4px;
   letter-spacing: -.18em;
 }
+
+/* Atendimento em duas colunas com a identidade do BUSSI. */
+#inbox .bussi-desk { border-color: #394541; border-radius: 10px; }
+#inbox .bussi-desk-list {
+  gap: 4px;
+  padding: 8px;
+  background: #171e1c;
+}
+#inbox .bussi-desk-search-label { margin: 3px 2px 0; color: #beccc5; }
+#inbox #bussiDeskSearch {
+  min-height: 35px;
+  padding: 6px 11px;
+  border: 1px solid #46554f;
+  border-radius: 9px;
+  background: #232c28;
+  color: #f1f7f4;
+  font-size: 13px;
+}
+#inbox #bussiDeskSearch::placeholder { color: #b5c4bc; opacity: 1; }
+#inbox .bussi-desk-thread {
+  min-height: 49px;
+  border-radius: 8px;
+}
+#inbox .bussi-desk-thread:hover { background: #232e29; }
+#inbox .bussi-desk-thread[aria-pressed="true"] {
+  background: #263830;
+  border-color: #507866;
+  box-shadow: inset 3px 0 #67c39d;
+}
+#inbox .bussi-desk-thread-name strong { font-size: 14px; }
+#inbox .bussi-desk-conversation {
+  background-image: linear-gradient(180deg, rgb(15 23 20 / 77%), rgb(13 21 18 / 88%)), url("bussi-atendimento-fundo.webp");
+}
+#inbox .bussi-desk-contact { min-height: 49px; padding-inline: 12px; }
+#inbox .bussi-desk-history { padding-inline: clamp(10px, 2.4vw, 32px); }
+#inbox .bussi-desk-bubble { max-width: min(84%, 390px); }
+#inbox .bussi-desk-bubble p { font-size: 14px; }
+#inbox .bussi-desk-composer { padding-inline: 10px; }
+#inbox .bussi-desk-compose-row textarea { border-radius: 12px; background: #232e29; }
+#inbox #bussiDeskSend { border-radius: 9px; }
+@media (min-width: 1100px) {
+  #inbox .bussi-desk { grid-template-columns: clamp(300px, 26vw, 385px) minmax(0, 1fr); }
+}
