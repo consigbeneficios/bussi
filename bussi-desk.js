@@ -1124,11 +1124,10 @@
         const label = filter ? [...filter.childNodes].filter(node => node.nodeType === 3)
           .map(node => node.textContent.trim()).join(" ") : "Sem status";
         const dot = document.createElement("span");
-        dot.className = "bussi-desk-status-dots bussi-desk-leading-status";
+        dot.className = "bussi-desk-leading-status";
         dot.dataset.deskFilter = status || "sem_status";
         dot.title = label;
         dot.setAttribute("aria-hidden","true");
-        dot.append(document.createElement("span"));
         name.prepend(dot);
         item.setAttribute("aria-description",label);
       }

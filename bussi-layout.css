@@ -810,3 +810,24 @@ body { background: var(--bg); color: var(--ink); }
 .bussi-desk-status-dots[data-desk-filter="visualizada_sem_resposta"] span { background:#9db9ff; }
 .bussi-desk-status-dots[data-desk-filter="sem_visualizacao_meta"] span { background:#b6bdca; }
 .bussi-desk-status-dots[data-desk-filter="pronto"] span { background:#65d9a0; }
+
+#inbox .bussi-desk-thread .bussi-desk-status-dots { display:none; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status {
+  display:inline-block; width:6px; height:6px; vertical-align:middle;
+  margin:0 5px 1px 0; border-radius:50%; background:#8993a6;
+}
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="sem_status"] { background:#8993a6; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="enviado"] { background:#ffd069; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="encerrado"] { background:#ff777f; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="fechado"] { background:#82baff; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="respondeu"] { background:#c5a3ff; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="mensagem_enviada"] { background:#67d7ea; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="recebida_em_aberto"] { background:#80dfaf; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="mensagem_com_erro"] { background:#ff8794; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="mensagem_visualizada"] { background:#8ebaff; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="nao_lidas"] { background:#86e8b4; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="em_andamento"] { background:#c5a3ff; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="mensagem_entregue"] { background:#67d7ea; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="visualizada_sem_resposta"] { background:#9db9ff; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="sem_visualizacao_meta"] { background:#b6bdca; }
+#inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="pronto"] { background:#65d9a0; }
