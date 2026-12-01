@@ -1308,6 +1308,20 @@
     return match[2] === expected ? {title:match[1],buttons:match[2].split(" | ")} : null;
   }
 
+  function appendMessageText91(element,text) {
+    const value = typeof text === "string" ? text : "";
+    const bold = /(?<![\p{L}\p{N}*])\*([^\s*](?:[^*\r\n]*[^\s*])?)\*(?![\p{L}\p{N}*])/gu;
+    let cursor = 0;
+    for (const match of value.matchAll(bold)) {
+      element.append(value.slice(cursor,match.index));
+      const emphasis = document.createElement("strong");
+      emphasis.textContent = match[1];
+      element.append(emphasis);
+      cursor = match.index + match[0].length;
+    }
+    element.append(value.slice(cursor));
+  }
+
   function renderMessages(scrollToEnd) {
     messages.replaceChildren();
     $("bussiDeskEmpty").hidden = chat.length > 0;
@@ -1329,10 +1343,11 @@
       const content = document.createElement("p");
       const display = provider.value === "meta91" && !item.apagada && !item.editada_em ? item.modelo_exibicao : null;
       const preview = display || (provider.value === "meta91" ? templateSummary91(item) : null);
-      content.textContent = item.apagada ? "Mensagem apagada" : preview?.body ?? preview?.title ?? item.texto;
+      appendMessageText91(content,item.apagada ? "Mensagem apagada" : preview?.body ?? preview?.title ?? item.texto);
       if (display?.header) {
         const heading = document.createElement("strong");
-        heading.textContent = display.header;
+        heading.className = "bussi-desk-template-heading";
+        appendMessageText91(heading,display.header);
         bubble.append(heading);
       }
       bubble.classList.toggle("is-deleted",Boolean(item.apagada));
@@ -1356,7 +1371,7 @@
       bubble.append(content);
       if (display?.footer) {
         const footerText = document.createElement("p");
-        footerText.textContent = display.footer;
+        appendMessageText91(footerText,display.footer);
         bubble.append(footerText);
       }
       if (preview && (!display || display.reconstruido)) {

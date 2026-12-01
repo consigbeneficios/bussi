@@ -1363,3 +1363,16 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-profile-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; }
 #inbox .bussi-desk-profile-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #32845b; }
 #inbox #bussiDeskSearch { min-height: 29px; padding: 4px 9px; font-size: 12px; }
+
+/* Formatação do texto e ações dos modelos exibidos no histórico. */
+#inbox .bussi-desk-template-heading { display: block; margin-bottom: 5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#inbox .bussi-desk-bubble strong { font-weight: 700; }
+#inbox .bussi-desk-template-actions { gap: 0; margin-top: 8px; border-block: 1px solid #9eafbe; }
+#inbox .bussi-desk-template-actions li {
+  padding: 7px 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #244b68;
+}
+#inbox .bussi-desk-template-actions li + li { border-top: 1px solid #9eafbe; }
