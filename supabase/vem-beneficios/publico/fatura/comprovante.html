@@ -121,8 +121,8 @@ document.getElementById('app').innerHTML=`<main class="shell">
   </div>
 
   <div class="section"><h2>Informações do destinatário</h2>
-    <div class="row"><span>Nome</span><b>${esc(d.receiverName||'VEM BENEFÍCIOS S.A.')}</b></div>
-    <div class="row"><span>CPF/CNPJ</span><b>${esc(d.receiverDoc||'44.100.799/0001-63')}</b></div>
+    <div class="row"><span>Nome</span><b>${esc(d.receiverName||'Não informado pela Nitro')}</b></div>
+    <div class="row"><span>CPF/CNPJ</span><b>${esc(d.receiverDoc||'Não informado pela Nitro')}</b></div>
     ${d.receiverPsp?'<div class="row"><span>Instituição recebedora</span><b>'+esc(d.receiverPsp)+'</b></div>':''}
   </div>
 
