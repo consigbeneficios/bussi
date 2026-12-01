@@ -1110,8 +1110,11 @@
       avatar.className = "bussi-desk-avatar";
       showContactPhoto91(avatar,contact);
       const details = document.createElement("span");
+      const nameLine = document.createElement("span");
+      nameLine.className = "bussi-desk-thread-name";
       const name = document.createElement("strong");
       name.textContent = crmName91(contact);
+      nameLine.append(name);
       const text = document.createElement("small");
       const known = directory91.find(row => row.telefone === contact.telefone);
       text.textContent = contact.texto ? (contact.direcao === "saida" ? "Você: " : "") + contact.texto : contact.telefone || "";
@@ -1128,13 +1131,13 @@
         dot.dataset.deskFilter = status || "sem_status";
         dot.title = label;
         dot.setAttribute("aria-hidden","true");
-        name.prepend(dot);
+        nameLine.append(dot);
         item.setAttribute("aria-description",label);
       }
       const when = document.createElement("time");
       when.dateTime = contact.ocorrido_em;
       when.textContent = contact.ocorrido_em ? shortTime.format(new Date(contact.ocorrido_em)) : "";
-      details.append(name,text);
+      details.append(nameLine,text);
       if (provider.value === "meta91" && contact.ultima_saida_em && states[contact.ultima_saida_estado]) {
         const delivery = document.createElement("small");
         const viewed = contact.ultima_saida_estado === "read";

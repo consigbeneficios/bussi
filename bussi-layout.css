@@ -831,3 +831,7 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="visualizada_sem_resposta"] { background:#9db9ff; }
 #inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="sem_visualizacao_meta"] { background:#b6bdca; }
 #inbox .bussi-desk-thread .bussi-desk-leading-status[data-desk-filter="pronto"] { background:#65d9a0; }
+
+#inbox .bussi-desk-thread-name { display:flex; align-items:center; gap:5px; min-width:0; }
+#inbox .bussi-desk-thread-name strong { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#inbox .bussi-desk-thread-name .bussi-desk-leading-status { flex:0 0 6px; margin:0; }
