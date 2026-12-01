@@ -1444,7 +1444,7 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-whatsapp-mark { color: #7dc9a1; }
 
 /* Proporção do histórico em monitores largos. */
-#inbox .bussi-desk-whatsapp-mark { color: #fff; width: 20px; height: 20px; }
+#inbox .bussi-desk-whatsapp-mark { width: 23px; height: 23px; flex-basis: 23px; }
 #inbox .bussi-desk-history {
   padding-inline: clamp(9px, 2.6vw, 36px);
   background: radial-gradient(circle, rgb(183 194 201 / 10%) 1px, transparent 1.4px) 0 0 / 26px 26px;
