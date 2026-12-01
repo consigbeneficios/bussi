@@ -922,8 +922,8 @@ body { background: var(--bg); color: var(--ink); }
 }
 #inbox .bussi-desk-contact-actions .btn.primary,
 #inbox #bussiDeskSend {
-  border-color: rgb(118 186 158 / 48%);
-  background: rgb(49 119 93 / 42%);
+  border-color: rgb(160 165 178 / 48%);
+  background: rgb(111 118 134 / 42%);
   color: #f1f6ff;
 }
 #inbox .bussi-desk-conversation :is(.bussi-desk-contact-actions, .bussi-desk-actionbar) :is(.btn:not(:disabled), summary):is(:hover, [aria-expanded="true"], [aria-pressed="true"]),
@@ -1102,30 +1102,30 @@ body { background: var(--bg); color: var(--ink); }
 }
 
 /* Atendimento em duas colunas com a identidade do BUSSI. */
-#inbox .bussi-desk { border-color: #394541; border-radius: 10px; }
+#inbox .bussi-desk { border-color: #3c3e43; border-radius: 10px; }
 #inbox .bussi-desk-list {
   gap: 4px;
   padding: 8px;
-  background: #171e1c;
+  background: #1c1d20;
 }
-#inbox .bussi-desk-search-label { margin: 3px 2px 0; color: #beccc5; }
+#inbox .bussi-desk-search-label { margin: 3px 2px 0; color: #c8c9ce; }
 #inbox #bussiDeskSearch {
   min-height: 35px;
   padding: 6px 11px;
-  border: 1px solid #46554f;
+  border: 1px solid #4b4e55;
   border-radius: 9px;
-  background: #232c28;
+  background: #26282d;
   color: #f1f7f4;
   font-size: 13px;
 }
-#inbox #bussiDeskSearch::placeholder { color: #b5c4bc; opacity: 1; }
+#inbox #bussiDeskSearch::placeholder { color: #bec0c7; opacity: 1; }
 #inbox .bussi-desk-thread {
   min-height: 49px;
   border-radius: 8px;
 }
-#inbox .bussi-desk-thread:hover { background: #232e29; }
+#inbox .bussi-desk-thread:hover { background: #2a2c32; }
 #inbox .bussi-desk-thread[aria-pressed="true"] {
-  background: #263830;
+  background: #33353d;
   border-color: #507866;
   box-shadow: inset 3px 0 #67c39d;
 }
@@ -1138,7 +1138,7 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-bubble { max-width: min(84%, 390px); }
 #inbox .bussi-desk-bubble p { font-size: 14px; }
 #inbox .bussi-desk-composer { padding-inline: 10px; }
-#inbox .bussi-desk-compose-row textarea { border-radius: 12px; background: #232e29; }
+#inbox .bussi-desk-compose-row textarea { border-radius: 12px; background: #2a2c32; }
 #inbox #bussiDeskSend { border-radius: 9px; }
 @media (min-width: 1100px) {
   #inbox .bussi-desk { grid-template-columns: clamp(300px, 26vw, 385px) minmax(0, 1fr); }
@@ -1146,35 +1146,35 @@ body { background: var(--bg); color: var(--ink); }
 
 /* Superfícies discretas e escala de leitura do Atendimento. */
 #inbox {
-  --desk-surface: #18211e;
-  --desk-border: #36453f;
-  --desk-muted: #bfcdc5;
+  --desk-surface: #202124;
+  --desk-border: #3c3e43;
+  --desk-muted: #c8c9ce;
   --desk-message-size: 14px;
 }
 #inbox .bussi-desk-toolbar { box-shadow: none; }
 #inbox .bussi-desk-conversation {
-  --chat-surface: #18211e;
-  --chat-line: #36453f;
-  background: #111917;
+  --chat-surface: #202124;
+  --chat-line: #3c3e43;
+  background: #161719;
 }
 #inbox .bussi-desk-conversation :is(.bussi-desk-contact, .bussi-desk-actions, .bussi-desk-composer) {
   backdrop-filter: none;
 }
 #inbox .bussi-desk-history {
-  background: radial-gradient(circle, rgb(144 175 158 / 12%) 1px, transparent 1.5px) 0 0 / 26px 26px;
+  background: radial-gradient(circle, rgb(165 168 176 / 12%) 1px, transparent 1.5px) 0 0 / 26px 26px;
 }
 #inbox .bussi-desk-bubble {
-  background: #26332e;
-  border-color: #3f5048;
+  background: #26282d;
+  border-color: #3d4046;
   box-shadow: none;
 }
-#inbox .bussi-desk-bubble.outbound { background: #174738; border-color: #356b56; }
+#inbox .bussi-desk-bubble.outbound { background: #343740; border-color: #515662; }
 #inbox .bussi-desk-bubble p { font-size: var(--desk-message-size); }
-#inbox .bussi-desk-date { background: #1d2b25; color: #dbe6df; font-weight: 500; }
-#inbox .bussi-desk-thread[aria-pressed="true"] { box-shadow: none; border-color: #547764; }
-#inbox .bussi-desk-thread-menu summary { color: #b5c5bb; }
+#inbox .bussi-desk-date { background: #24262b; color: #e2e3e7; font-weight: 500; }
+#inbox .bussi-desk-thread[aria-pressed="true"] { box-shadow: none; border-color: #666b77; }
+#inbox .bussi-desk-thread-menu summary { color: #c0c2c9; }
 #inbox .bussi-desk-thread-menu:is([open], :focus-within) summary,
-#inbox .bussi-desk-thread-menu summary:hover { background: #2c4136; border-color: #506b5c; }
+#inbox .bussi-desk-thread-menu summary:hover { background: #30333a; border-color: #555a65; }
 #inbox .bussi-desk-composer .bussi-desk-compose-row textarea { font-size: var(--desk-message-size); }
 @media (min-width: 2000px) {
   #inbox { --desk-message-size: clamp(15px, .69vw, 20px); }
