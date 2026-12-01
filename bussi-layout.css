@@ -999,3 +999,27 @@ body { background: var(--bg); color: var(--ink); }
   #inbox .bussi-desk-header-actions { grid-column: 1; }
   #inbox .bussi-desk-header-actions { justify-content: center; }
 }
+
+/* Seletor de canal no cabeçalho do Atendimento. */
+#inbox .bussi-desk-header-actions .bussi-desk-channel-menu {
+  order: 1;
+  margin-inline-start: 0;
+}
+#inbox .bussi-desk-header-actions .bussi-desk-channel-menu summary {
+  padding: 4px 7px;
+  border-color: #526077;
+  border-radius: 6px;
+  background: transparent;
+  white-space: nowrap;
+}
+#inbox .bussi-desk-header-actions .bussi-desk-channel-menu summary:is(:hover, :focus-visible),
+#inbox .bussi-desk-header-actions .bussi-desk-channel-menu[open] summary {
+  background: #303c4e;
+}
+#inbox .bussi-desk-header-actions .bussi-desk-channel-menu select {
+  width: 210px;
+  max-width: 80vw;
+}
+@media (max-width: 720px) {
+  #inbox .bussi-desk-header-actions .bussi-desk-channel-menu { margin-inline-start: auto; }
+}
