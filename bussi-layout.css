@@ -975,3 +975,27 @@ body { background: var(--bg); color: var(--ink); }
   #inbox .bussi-desk-contact-actions { justify-content: flex-start; }
   #inbox .bussi-desk-contact-actions .bussi-desk-manage-menu { inset: calc(100% + 5px) auto auto 0; }
 }
+
+/* Identidade do canal e confirmações do WhatsApp. */
+#inbox .bussi-desk-toolbar { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+#inbox .bussi-desk-identity { grid-column: 2; justify-items: center; text-align: center; }
+#inbox .bussi-desk-whatsapp-mark { display: block; color: #5cdb9b; }
+#inbox .bussi-desk-channel-status { justify-content: center; flex-wrap: wrap; }
+#inbox .bussi-desk-header-actions { grid-column: 3; }
+#inbox .bussi-desk-receipt {
+  display: inline-block;
+  margin-inline-start: 5px;
+  color: #c6cdd8;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.22em;
+  padding-inline-end: .22em;
+}
+#inbox .bussi-desk-receipt[data-state="read"] { color: #72c9ff; }
+@media (max-width: 720px) {
+  #inbox .bussi-desk-toolbar { grid-template-columns: minmax(0,1fr); }
+  #inbox .bussi-desk-identity,
+  #inbox .bussi-desk-header-actions { grid-column: 1; }
+  #inbox .bussi-desk-header-actions { justify-content: center; }
+}

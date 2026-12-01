@@ -307,7 +307,7 @@
     $("deskChannelNumber91").textContent = direct ? "(91) 92012-9392" : "Novus CRM";
     onlineBadge91.hidden = !direct;
     onlineBadge91.dataset.state = state;
-    onlineLabel91.textContent = state === "online" ? "BUSSI online" : state === "offline" ? "Sem conexão" : "Conectando ao BUSSI";
+    onlineLabel91.textContent = state === "online" ? "Online" : state === "offline" ? "Sem conexão" : "Sincronizando";
     onlineBadge91.title = lastDeskSync91 ? "Última sincronização: "+shortTime.format(new Date(lastDeskSync91))+" (Brasília)" : "";
   }
   function paintFolders91() {
@@ -1322,6 +1322,14 @@
       bubble.dataset.messageId = String(item.id);
       bubble.append(content);
       addMessageImage91(bubble,item);
+      if (item.direcao === "saida" && ["sent","delivered","read"].includes(item.estado)) {
+        const ticks = document.createElement("span");
+        ticks.className = "bussi-desk-receipt";
+        ticks.dataset.state = item.estado;
+        ticks.setAttribute("aria-hidden","true");
+        ticks.textContent = item.estado === "sent" ? "✓" : "✓✓";
+        footer.append(ticks);
+      }
       bubble.append(footer);
       if (provider.value === "meta91" && !item.apagada) {
         const menu = document.createElement("details");
