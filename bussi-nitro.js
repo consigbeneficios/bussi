@@ -239,9 +239,74 @@
   const januaryRecipient = $("januaryRecipient");
   const januaryStatus = $("januaryStatus");
   const januarySend = $("sendJanuaryOffer");
+  let updateJanuaryRecipients = () => {};
   if (januaryRecipient && januaryStatus && januarySend) {
     const januaryApi = (action, payload = {}) => api("/functions/v1/bussi-whatsapp-91", {action, ...payload});
-    const januaryConsent = $("januaryConsent");
+    const filter = $("januaryFilter"), selection = $("januarySelection");
+    const moveToCalls = $("januaryMoveToCalls"), removeFromCalls = $("januaryRemoveFromCalls");
+    const picked = new Set();
+    const callsKey = "bussi.janeiro2027.ligacoes";
+    let calls = new Set(), available = [], sendingBatch = false;
+    try {
+      const saved = JSON.parse(localStorage.getItem(callsKey) || "[]");
+      if (Array.isArray(saved)) calls = new Set(saved.filter(phone => typeof phone === "string" && /^55\d{10,11}$/.test(phone)));
+    } catch {}
+
+    function paintJanuarySelection() {
+      const selected = available.filter(client => picked.has(client.telefone));
+      januaryRecipient.replaceChildren(new Option("Selecione um contrato",""));
+      for (const client of available) {
+        if (picked.has(client.telefone)) continue;
+        const inCalls = calls.has(client.telefone);
+        if ((filter.value === "calls" && !inCalls) || (filter.value === "other" && inCalls)) continue;
+        januaryRecipient.add(new Option(client.nome+" — Contrato "+client.contrato,client.telefone));
+      }
+      selection.replaceChildren();
+      for (const client of selected) {
+        const row = document.createElement("li");
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn ghost";
+        remove.textContent = "Remover";
+        remove.setAttribute("aria-label","Remover contrato "+client.contrato+" da seleção");
+        remove.disabled = sendingBatch;
+        remove.onclick = () => { picked.delete(client.telefone); paintJanuarySelection(); };
+        row.append(client.nome+" — Contrato "+client.contrato+(calls.has(client.telefone) ? " · Ligações" : "")+" ",remove);
+        selection.append(row);
+      }
+      $("januarySelectionCount").textContent = selected.length+" de 5 selecionados";
+      januaryRecipient.disabled = sendingBatch || selected.length >= 5 || januaryRecipient.options.length === 1;
+      filter.disabled = sendingBatch;
+      januarySend.disabled = sendingBatch || !selected.length;
+      moveToCalls.disabled = sendingBatch || !selected.some(client => !calls.has(client.telefone));
+      removeFromCalls.disabled = sendingBatch || !selected.some(client => calls.has(client.telefone));
+    }
+
+    updateJanuaryRecipients = recipients => {
+      available = recipients;
+      const phones = new Set(available.map(client => client.telefone));
+      for (const phone of picked) if (!phones.has(phone)) picked.delete(phone);
+      paintJanuarySelection();
+    };
+
+    function updateCallQueue(add) {
+      const next = new Set(calls);
+      for (const phone of picked) {
+        if (add) next.add(phone);
+        else next.delete(phone);
+      }
+      try { localStorage.setItem(callsKey,JSON.stringify([...next])); }
+      catch { januaryStatus.textContent = "Não foi possível salvar Ligações neste navegador."; return; }
+      calls = next;
+      picked.clear();
+      filter.value = add ? "calls" : "all";
+      paintJanuarySelection();
+      januaryStatus.textContent = add ? "Contratos movidos para Ligações." : "Contratos retirados de Ligações.";
+    }
+
+    moveToCalls.onclick = () => updateCallQueue(true);
+    removeFromCalls.onclick = () => updateCallQueue(false);
+    filter.onchange = paintJanuarySelection;
     const januaryModels = $("checkJanuaryModels");
     const januaryRefresh = $("refreshJanuaryFlow");
     const januaryRows = $("januaryRows");
@@ -274,12 +339,12 @@
       januaryStatus.textContent = "Aguarde…";
       try { januaryStatus.textContent = await action(); }
       catch (error) { januaryStatus.textContent = error.message; }
-      finally { button.disabled = button === januarySend && !januaryRecipient.value; }
+      finally { button.disabled = false; }
     }
 
     januaryRecipient.onchange = () => {
-      januarySend.disabled = !januaryRecipient.value;
-      januaryConsent.checked = false;
+      if (januaryRecipient.value && picked.size < 5) picked.add(januaryRecipient.value);
+      paintJanuarySelection();
     };
     januaryModels.onclick = () => void januaryAction(januaryModels, async () => {
       const {imagem_pendente} = await januaryApi("janeiro_modelos");
@@ -289,19 +354,33 @@
       const total = await refreshJanuaryFlow();
       return total ? total + " oferta(s) no acompanhamento." : "Nenhuma oferta de janeiro registrada.";
     });
-    januarySend.onclick = () => {
-      const client = campaignRecipients().find(({telefone}) => telefone === januaryRecipient.value);
-      if (!client) { januaryStatus.textContent = "Selecione um cliente com cadastro completo."; return; }
-      if (!januaryConsent.checked) {
-        januaryStatus.textContent = "Confirme a autorização do cliente antes de enviar.";
+    januarySend.onclick = async () => {
+      if (sendingBatch || !picked.size || picked.size > 5) return;
+      const batch = campaignRecipients().filter(client => picked.has(client.telefone));
+      if (batch.length !== picked.size) {
+        updateJanuaryRecipients(campaignRecipients());
+        januaryStatus.textContent = "A seleção mudou. Confira os contratos antes de enviar.";
         return;
       }
-      januaryConsent.checked = false;
-      void januaryAction(januarySend, async () => {
-        const {status} = await januaryApi("janeiro_enviar", {...client, consentimento:true});
-        return status === "ja_registrado" ? "Já existe uma oferta para esse telefone. Consulte o acompanhamento."
-          : (statusLabels[status] || "Confira o acompanhamento.") + (status === "aceito" ? ". Aguarde a confirmação de entrega." : ".");
-      });
+      sendingBatch = true;
+      paintJanuarySelection();
+      const results = [];
+      try {
+        for (const client of batch) {
+          januaryStatus.textContent = "Processando "+(results.length+1)+" de "+batch.length+"…";
+          try {
+            const {status} = await januaryApi("janeiro_enviar", {...client, consentimento:true});
+            results.push(client.contrato+": "+(status === "ja_registrado" ? "Oferta já registrada" : statusLabels[status] || "Confira o acompanhamento"));
+            if (["aceito","ja_registrado","incerto","recusado"].includes(status)) picked.delete(client.telefone);
+          } catch (error) { results.push(client.contrato+": "+error.message); }
+        }
+        try { await refreshJanuaryFlow(); }
+        catch { results.push("Acompanhamento indisponível. Consulte Atualizar acompanhamento."); }
+      } finally {
+        sendingBatch = false;
+        paintJanuarySelection();
+        januaryStatus.textContent = results.join(" · ");
+      }
     };
     const januaryPanel = $("bussiDeskJanuary");
     const januaryToggle = $("showJanuaryDesk");
@@ -342,13 +421,7 @@
         email:current?.email || String(client.email || "")});
     }
     window.BussiDesk?.setDirectory([...directory.values()]);
-    if (januaryRecipient) {
-      const previous = januaryRecipient.value;
-      januaryRecipient.replaceChildren(new Option("Selecione um cliente", ""));
-      for (const {nome, telefone} of recipients) januaryRecipient.add(new Option(nome + " — " + telefone, telefone));
-      if (recipients.some(({telefone}) => telefone === previous)) januaryRecipient.value = previous;
-      januarySend.disabled = !januaryRecipient.value;
-    }
+    updateJanuaryRecipients(recipients);
     announceCampaignRecipient();
     document.dispatchEvent(new CustomEvent("bussi:campaign-examples", {detail:window.BussiClientStages?.getTests() || []}));
   }
