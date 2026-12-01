@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261201-menu-filtros">
+<link rel="stylesheet" href="bussi-layout.css?v=20261201-notificacao-exportacao">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -279,6 +279,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <h2>Atendimento WhatsApp</h2>
             <div class="bussi-desk-channel-status">
               <span id="deskChannelNumber91">(91) 92012-9392</span>
+              <button id="deskNotifySound91" type="button" class="btn ghost" aria-pressed="false">Ativar som</button>
+              <span id="deskIncomingNotice91" class="bussi-desk-incoming-notice" role="status" hidden>Nova mensagem recebida</span>
               <span id="deskOnline91" class="bussi-desk-online" data-state="pending" role="status"><span></span><span id="deskOnlineLabel91">Conectando ao BUSSI</span></span>
             </div>
           </div>
@@ -396,6 +398,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
                 </div></details>
                 <button id="deskManualInvoice91" class="btn primary" type="button" hidden>Gerar fatura manual</button>
                 <button id="deskPrepareOffer91" class="btn primary" type="button" aria-controls="deskDirectOffer91" aria-expanded="false" hidden>Preparar oferta</button>
+                <button id="deskExportConversation91" class="btn ghost" type="button" hidden>Exportar conversa</button>
                 <button id="deskConfirmDirect91" class="btn ghost" type="button" aria-controls="deskConfirmPreview91" aria-expanded="false" hidden>Conferir dados</button>
                 <button id="deskActivityToggle91" class="btn ghost" type="button" aria-controls="deskActivity91" aria-expanded="false" hidden>Atividade</button>
                 <button id="deskUseSignature91" class="btn ghost" type="button" hidden>Inserir assinatura</button>
@@ -1192,7 +1195,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261201-menu-filtros"></script>
+<script src="bussi-desk.js?v=20261201-notificacao-exportacao"></script>
 <script src="bussi-nitro.js?v=20261130-contatos-auto"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>

@@ -300,6 +300,8 @@
   let lastDeskSync91 = 0;
   function paintConnection91(state) {
     const direct = provider.value === "meta91";
+    soundButton91.hidden = !direct;
+    if (!direct) incomingNotice91.hidden = true;
     $("deskChannelNumber91").textContent = direct ? "(91) 92012-9392" : "Novus CRM";
     onlineBadge91.hidden = !direct;
     onlineBadge91.dataset.state = state;
@@ -607,6 +609,7 @@
   function renderClientInfo91() {
     const phone = contact91();
     clientInfo91.hidden = !phone;
+    exportConversation91.hidden = !phone;
     if (phone !== confirmPhone91) {confirmPhone91 = phone;hideConfirmation91();}
     if (preparedOffer91 && preparedOffer91.telefone !== phone) closeDirectOffer91();
     if (!phone) return;
@@ -650,11 +653,101 @@
     addSignature91.hidden = !profile91.assinatura || !canReply;
   }
 
+  const soundButton91 = $("deskNotifySound91");
+  const incomingNotice91 = $("deskIncomingNotice91");
+  const exportConversation91 = $("deskExportConversation91");
+  let audio91, soundEnabled91 = false, lastIncomingId91 = null, incomingTimeout91;
+
+  function playIncomingSound91() {
+    if (audio91?.state !== "running") return;
+    const oscillator = audio91.createOscillator(), gain = audio91.createGain(), now = audio91.currentTime;
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(680,now);
+    oscillator.frequency.setValueAtTime(910,now+0.12);
+    gain.gain.setValueAtTime(0.075,now);
+    gain.gain.exponentialRampToValueAtTime(0.001,now+0.28);
+    oscillator.connect(gain).connect(audio91.destination);
+    oscillator.start(now);
+    oscillator.stop(now+0.3);
+  }
+  soundButton91.onclick = async () => {
+    if (soundEnabled91) {
+      soundEnabled91 = false;
+    } else {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) {note.textContent = "Som indisponível neste navegador.";return;}
+      try {
+        audio91 ??= new AudioContext();
+        await audio91.resume();
+        soundEnabled91 = audio91.state === "running";
+        if (soundEnabled91) playIncomingSound91();
+      } catch {note.textContent = "O navegador não liberou o som.";}
+    }
+    soundButton91.textContent = soundEnabled91 ? "Som ligado" : "Ativar som";
+    soundButton91.setAttribute("aria-pressed",String(soundEnabled91));
+  };
+  function updateIncomingNotice91(value) {
+    const id = Number(value);
+    if (!Number.isSafeInteger(id) || id < 0) return;
+    if (lastIncomingId91 !== null && id > lastIncomingId91 && provider.value === "meta91") {
+      incomingNotice91.hidden = false;
+      clearTimeout(incomingTimeout91);
+      incomingTimeout91 = setTimeout(() => {incomingNotice91.hidden = true;},8000);
+      if (soundEnabled91) playIncomingSound91();
+    }
+    lastIncomingId91 = Math.max(lastIncomingId91 ?? 0,id);
+  }
+
+  function conversationCsvCell91(value) {
+    let text = String(value ?? "");
+    if (/^[\s\u0000-\u001f]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"','""') + '"';
+  }
+
+  exportConversation91.onclick = async () => {
+    const phone = contact91();
+    if (!phone || exportConversation91.disabled) return;
+    const contact = directory91.find(row => row.telefone === phone);
+    const data = [crmName91(selected),phone,contact?.contrato,contact?.email];
+    exportConversation91.disabled = true;
+    try {
+      const all = new Map();
+      let before = null;
+      while (true) {
+        const page = await api({action:"atendimento_historico",telefone:phone,antes:before});
+        for (const message of page.mensagens) all.set(message.id,message);
+        if (!page.mais) break;
+        const cursor = Math.min(...page.mensagens.map(message => Number(message.id)));
+        if (!Number.isSafeInteger(cursor) || (before !== null && cursor >= before)) throw Error("Não foi possível ler todo o histórico.");
+        before = cursor;
+        if (contact91() !== phone) throw Error("Exportação interrompida ao trocar de conversa.");
+      }
+      const rows = [["Cliente","Telefone","Contrato","E-mail","Data e hora (Brasília)","Remetente","Tipo","Mensagem","Citação","Situação"]];
+      for (const m of [...all.values()].sort((a,b) => a.ocorrido_em.localeCompare(b.ocorrido_em) || a.id-b.id)) {
+        rows.push([...data,dateAndTime91(m.ocorrido_em),m.direcao === "entrada" ? "Cliente" : "BUSSI",m.tipo,
+          m.apagada ? "Mensagem apagada" : m.texto,m.apagada ? "" : m.citacao,states[m.estado] || ""]);
+      }
+      if (!all.size) rows.push(data);
+      const csv = "\ufeff"+rows.map(row => row.map(conversationCsvCell91).join(";")).join("\r\n");
+      const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "conversa-bussi-"+phone.replace(/\D/g,"")+".csv";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url),3000);
+      if (contact91() === phone) note.textContent = "Conversa exportada.";
+    } catch (error) {note.textContent = error.message;}
+    finally {exportConversation91.disabled = false;}
+  };
+
   async function refreshOrganization91() {
     if (!api || provider.value !== "meta91" || organizationBusy91) return;
     organizationBusy91 = true;
     try {
       const result = await api({action:"atendimento_organizacao"});
+      updateIncomingNotice91(result.ultima_entrada_id);
       lastDeskSync91 = Date.now();
       paintConnection91("online");
       labels91 = new Map(result.contatos.map(state => [state.telefone,state]));
@@ -1389,6 +1482,6 @@
     if (!document.hidden && pane.classList.contains("active")) {
       void loadContacts();
       void loadHistory();
-    }
+    } else if (soundEnabled91 && provider.value === "meta91") void refreshOrganization91();
   },10000);
 })();
