@@ -888,8 +888,8 @@ body { background: var(--bg); color: var(--ink); }
 
 /* Superfícies translúcidas do atendimento. */
 #inbox .bussi-desk-conversation {
-  --chat-surface: rgb(18 24 34 / 86%);
-  --chat-line: rgb(167 191 223 / 23%);
+  --chat-surface: rgb(23 33 30 / 91%);
+  --chat-line: rgb(151 190 171 / 25%);
   background: linear-gradient(180deg, rgb(13 18 27 / 56%), rgb(10 15 23 / 74%)), url("bussi-atendimento-fundo.webp") center / cover;
 }
 #inbox .bussi-desk-history {
@@ -922,8 +922,8 @@ body { background: var(--bg); color: var(--ink); }
 }
 #inbox .bussi-desk-contact-actions .btn.primary,
 #inbox #bussiDeskSend {
-  border-color: rgb(120 164 234 / 48%);
-  background: rgb(72 114 178 / 34%);
+  border-color: rgb(118 186 158 / 48%);
+  background: rgb(49 119 93 / 42%);
   color: #f1f6ff;
 }
 #inbox .bussi-desk-conversation :is(.bussi-desk-contact-actions, .bussi-desk-actionbar) :is(.btn:not(:disabled), summary):is(:hover, [aria-expanded="true"], [aria-pressed="true"]),
@@ -941,8 +941,8 @@ body { background: var(--bg); color: var(--ink); }
   background: rgb(11 17 26 / 48%);
   border-color: var(--chat-line);
 }
-#inbox .bussi-desk-bubble { background: rgb(28 38 53 / 92%); border-color: rgb(161 184 219 / 32%); }
-#inbox .bussi-desk-bubble.outbound { background: rgb(43 64 95 / 94%); border-color: rgb(152 185 236 / 43%); }
+#inbox .bussi-desk-bubble { background: rgb(35 45 41 / 97%); border-color: rgb(153 180 166 / 30%); }
+#inbox .bussi-desk-bubble.outbound { background: rgb(15 74 57 / 97%); border-color: rgb(126 205 176 / 38%); }
 #inbox .bussi-desk-date { background: rgb(18 25 37 / 88%); color: #e4edfa; }
 @media (max-width: 650px) {
   #inbox .bussi-desk-conversation { background-position: 65% center; }
@@ -1027,9 +1027,9 @@ body { background: var(--bg); color: var(--ink); }
 /* Cabeçalho compacto e leitura confortável no Atendimento. */
 #inbox {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --desk-surface: #171f2b;
-  --desk-border: #364457;
-  --desk-muted: #becbdd;
+  --desk-surface: #1b2421;
+  --desk-border: #3a4b43;
+  --desk-muted: #c0cec6;
 }
 #inbox .bussi-desk-section { padding: 5px; margin-block: 4px; }
 #inbox .bussi-desk-toolbar {
@@ -1055,10 +1055,10 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-header-actions .btn,
 #inbox .bussi-desk-shortcuts .btn { min-height: 25px; padding: 3px 7px; font-size: 11px; font-weight: 600; }
 #inbox .bussi-desk-shortcuts { padding-top: 3px; gap: 4px; border-color: var(--desk-border); }
-#inbox .bussi-desk-list { background: #141b25; border-color: var(--desk-border); }
+#inbox .bussi-desk-list { background: #161f1b; border-color: var(--desk-border); }
 #inbox .bussi-desk-thread-name strong { color: #f0f5fc; font-size: 13px; font-weight: 650; }
 #inbox .bussi-desk-thread small { color: var(--desk-muted); font-size: 11px; }
-#inbox .bussi-desk-thread[aria-pressed="true"] { background: #233750; border-color: #6587af; }
+#inbox .bussi-desk-thread[aria-pressed="true"] { background: #253d32; border-color: #608e7a; }
 #inbox .bussi-desk-thread.has-sent:not(.has-unread):not([aria-pressed="true"]) { opacity: .94; }
 #inbox .bussi-desk-thread.has-sent:is(:hover,:focus-visible) { opacity: 1; }
 #inbox .bussi-desk-bubble p { font-size: 14px; line-height: 1.4; }
