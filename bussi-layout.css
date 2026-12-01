@@ -1601,9 +1601,7 @@ body { background: var(--bg); color: var(--ink); }
 /* Tipografia e contraste no Atendimento. */
 #inbox { --desk-muted: #c5cbd2; --desk-message-size: clamp(14px, .76vw, 19px); }
 #inbox .bussi-desk-history {
-  background-color: #17191d;
-  background-image: radial-gradient(circle, #3a424c 1px, transparent 1px);
-  background-size: 28px 28px;
+  background: #1e2227;
 }
 #inbox .bussi-desk-thread-name strong { font-size: max(14px, .78vw); font-weight: 650; }
 #inbox .bussi-desk-thread small,
