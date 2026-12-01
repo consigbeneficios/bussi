@@ -1282,6 +1282,14 @@
     bubble.append(button);
   }
 
+  function templateSummary91(item) {
+    if (item.apagada || item.direcao !== "saida" || typeof item.texto !== "string") return null;
+    const match = /^(Oferta de janeiro|Confirmação da parcela de janeiro) · (EU QUERO|GERAR FATURA \| FALAR COM ATENDENTE)$/.exec(item.texto.trim());
+    if (!match) return null;
+    const expected = match[1] === "Oferta de janeiro" ? "EU QUERO" : "GERAR FATURA | FALAR COM ATENDENTE";
+    return match[2] === expected ? {title:match[1],buttons:match[2].split(" | ")} : null;
+  }
+
   function renderMessages(scrollToEnd) {
     messages.replaceChildren();
     $("bussiDeskEmpty").hidden = chat.length > 0;
@@ -1301,7 +1309,8 @@
       const bubble = document.createElement("div");
       bubble.className = "bussi-desk-bubble" + (item.direcao === "saida" ? " outbound" : "");
       const content = document.createElement("p");
-      content.textContent = item.apagada ? "Mensagem apagada" : item.texto;
+      const preview = provider.value === "meta91" ? templateSummary91(item) : null;
+      content.textContent = item.apagada ? "Mensagem apagada" : preview?.title ?? item.texto;
       bubble.classList.toggle("is-deleted",Boolean(item.apagada));
       const footer = document.createElement("small");
       const state = item.direcao === "saida" ? states[item.estado] : "";
@@ -1321,6 +1330,20 @@
       if (item.editada_em && !item.apagada) footer.textContent += " · Editada no BUSSI";
       bubble.dataset.messageId = String(item.id);
       bubble.append(content);
+      if (preview) {
+        const caption = document.createElement("span");
+        caption.className = "bussi-desk-template-caption";
+        caption.textContent = "Resumo do modelo enviado";
+        const actions = document.createElement("ul");
+        actions.className = "bussi-desk-template-actions";
+        actions.setAttribute("aria-label","Botões exibidos ao cliente");
+        for (const label of preview.buttons) {
+          const action = document.createElement("li");
+          action.textContent = label;
+          actions.append(action);
+        }
+        bubble.append(caption,actions);
+      }
       addMessageImage91(bubble,item);
       if (item.direcao === "saida" && ["sent","delivered","read"].includes(item.estado)) {
         const ticks = document.createElement("span");
