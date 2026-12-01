@@ -1185,3 +1185,74 @@ body { background: var(--bg); color: var(--ink); }
   #inbox .bussi-desk-thread { min-height: 58px; }
   #inbox .bussi-desk-history { padding-inline: clamp(32px, 2.6vw, 120px); }
 }
+
+/* Tema claro suave, restrito ao Atendimento. */
+#inbox {
+  color-scheme: light;
+  --desk-surface: #eeefed;
+  --desk-border: #ccd1d2;
+  --desk-muted: #4b555e;
+  color: #222930;
+}
+#inbox .bussi-desk-section,
+#inbox .bussi-desk-list { background: #eeefed; border-color: var(--desk-border); }
+#inbox .bussi-desk-conversation {
+  --chat-surface: #eeefed;
+  --chat-line: #ccd1d2;
+  background: #e1e4e2;
+}
+#inbox .bussi-desk-history { background: transparent; scrollbar-color: #8c969c transparent; }
+#inbox .bussi-desk-threads { scrollbar-color: #8c969c transparent; }
+#inbox .bussi-desk-identity h2,
+#inbox .bussi-desk-contact h3,
+#inbox .bussi-desk-thread-name strong { color: #222930; }
+#inbox .bussi-desk-contact p,
+#inbox .bussi-desk-channel-status,
+#inbox .bussi-desk-search-label,
+#inbox .bussi-desk-thread time,
+#inbox #deskBulkExportStatus91,
+#inbox #bussiDeskStatus,
+#inbox #bussiDeskToolsStatus91,
+#inbox .bussi-desk-thread .bussi-desk-thread-delivery { color: var(--desk-muted); }
+#inbox .bussi-desk-thread:is(:hover,[aria-pressed="true"]) { background: #dbe1e5; border-color: #a3b1bc; }
+#inbox .bussi-desk-thread.has-unread { background: #dde9e2; border-color: #879f90; box-shadow: none; }
+#inbox .bussi-desk-thread.has-sent:not(.has-unread):not([aria-pressed="true"]) { opacity: 1; }
+#inbox .bussi-desk-thread .bussi-desk-thread-delivery[data-visualizada="true"] { color: #1d5d91; }
+#inbox .bussi-desk-bubble { background: #f2f3f1; border-color: #c8cfcc; color: #222930; }
+#inbox .bussi-desk-bubble.outbound { background: #dce6ee; border-color: #afbfcd; }
+#inbox .bussi-desk-bubble small { color: var(--desk-muted); }
+#inbox .bussi-desk-receipt { color: #56616a; }
+#inbox .bussi-desk-receipt[data-state="read"] { color: #146ca6; }
+#inbox .bussi-desk-date { background: #d3d9d7; color: #3d4850; }
+#inbox :is(.bussi-desk-thread .has-failure,.bussi-desk-bubble small.has-failure) { color: #9e283d; }
+#inbox #bussiDeskSearch,
+#inbox .bussi-desk-compose-row textarea { background: #f3f4f2; border-color: #b5bec1; color: #222930; }
+#inbox #bussiDeskSearch::placeholder { color: var(--desk-muted); }
+#inbox .bussi-desk-toolbar .btn,
+#inbox .bussi-desk-list .btn,
+#inbox #deskProfile91 summary,
+#inbox .bussi-desk-filter-menu summary,
+#inbox .bussi-desk-channel-menu summary,
+#inbox .bussi-desk-contact-actions :is(.btn,summary),
+#inbox .bussi-desk-actions .bussi-desk-actionbar .btn,
+#inbox #bussiDeskSend {
+  background: #e3e7e7;
+  border: 1px solid #b9c2c6;
+  color: #26343f;
+}
+#inbox .bussi-desk-contact-actions .btn.primary,
+#inbox #bussiDeskSend:not(:disabled) { background: #33495a; border-color: #33495a; color: #f5f7f8; }
+#inbox .bussi-desk-conversation :is(.bussi-desk-contact-actions,.bussi-desk-actionbar) :is(.btn:not(:disabled),summary):is(:hover,[aria-expanded="true"],[aria-pressed="true"]),
+#inbox .bussi-desk-manage[open] summary,
+#inbox #bussiDeskSend:not(:disabled):hover { background: #3c5468; border-color: #3c5468; color: #fff; }
+#inbox .bussi-desk-contact-actions .bussi-desk-manage-menu { background: #eff1ef; }
+#inbox .bussi-desk-thread-menu summary,
+#inbox .bussi-desk-message-actions summary { color: #45535d; }
+#inbox .bussi-desk-thread-menu:is([open],:focus-within) summary,
+#inbox .bussi-desk-thread-menu summary:hover,
+#inbox .bussi-desk-bubble:hover .bussi-desk-message-actions summary,
+#inbox .bussi-desk-message-actions:is([open],:focus-within) summary { background: #d4dde2; border-color: #aab9c3; }
+#inbox .bussi-desk-online[data-state="online"],
+#inbox #bussiDeskWindow.is-open { background: #dce9e1; color: #2e503e; border-color: #91aa9a; }
+#inbox .bussi-desk-whatsapp-mark { color: #327655; }
+#inbox .bussi-desk-conversation :is(button,summary):focus-visible { outline-color: #376a9a; }
