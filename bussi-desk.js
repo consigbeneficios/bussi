@@ -757,29 +757,54 @@
     finally {exportConversation91.disabled = false;}
   };
 
-  bulkExport91.onclick = async () => {
-    if (provider.value !== "meta91" || bulkExport91.disabled || !api) return;
-    bulkExport91.disabled = true;
+  const bulkExportButtons91 = [...bulkExport91.querySelectorAll("[data-export-type91]")];
+  const exportNames91 = {todas:"todas",mensagem_enviada:"enviadas",respondeu:"responderam",encerrado:"finalizadas",mensagem_com_erro:"com-erros"};
+  const exportFolders91 = {ativa:"Ativas",arquivar:"Arquivadas",lixeira:"Lixeira"};
+  let bulkExporting91 = false;
+
+  async function exportConversationsByType91(type) {
+    if (provider.value !== "meta91" || bulkExporting91 || !api || !Object.hasOwn(exportNames91,type)) return;
+    bulkExporting91 = true;
+    bulkExport91.open = false;
+    bulkExportButtons91.forEach(button => {button.disabled=true;});
     bulkStatus91.textContent = "Preparando planilha…";
     try {
-      const all = await readExportMessages91("atendimento_exportar_conversas");
-      if (!all.length) {bulkStatus91.textContent = "Nenhuma conversa para exportar.";return;}
+      const organization = type === "todas" ? null : await api({action:"atendimento_organizacao"});
+      const matches = organization ? new Map(organization.contatos.filter(contact => contact[type] === true)
+        .map(contact => [contact.telefone,contact])) : null;
+      if (matches && !matches.size) {
+        bulkStatus91.textContent = "Nenhuma conversa neste tipo.";
+        return;
+      }
+      const history = await readExportMessages91("atendimento_exportar_conversas");
+      const all = matches ? history.filter(message => matches.has(message.telefone)) : history;
+      if (!all.length && !matches?.size) {bulkStatus91.textContent = "Nenhuma conversa para exportar.";return;}
       const customers = new Map(directory91.map(contact => [contact.telefone,contact]));
-      const names = new Map();
+      const names = new Map(), included = new Set();
       for (const row of all) if (row.contato && !names.has(row.telefone)) names.set(row.telefone,row.contato);
-      const folders = {ativa:"Ativas",arquivar:"Arquivadas",lixeira:"Lixeira"};
+      const customerFields = phone => {
+        const contact = customers.get(phone);
+        return [contact?.nome || names.get(phone) || matches?.get(phone)?.nome_whatsapp || phone,phone,contact?.contrato,contact?.email];
+      };
       const rows = [[...conversationHeaders91,"Pasta"]];
       all.sort((a,b) => a.telefone.localeCompare(b.telefone) || chronological91(a,b));
       for (const m of all) {
-        const contact = customers.get(m.telefone);
-        rows.push([contact?.nome || names.get(m.telefone) || m.telefone,m.telefone,contact?.contrato,contact?.email,
-          ...messageCsvFields91(m),folders[m.pasta] || ""]);
+        included.add(m.telefone);
+        rows.push([...customerFields(m.telefone),...messageCsvFields91(m),exportFolders91[m.pasta] || ""]);
       }
-      downloadConversationCsv91(rows,"conversas-bussi-91.csv");
+      if (matches) for (const [phone,contact] of matches) {
+        if (!included.has(phone)) rows.push([...customerFields(phone),"","","","","","",exportFolders91[contact.pasta] || ""]);
+      }
+      downloadConversationCsv91(rows,"conversas-bussi-91-"+exportNames91[type]+".csv");
       bulkStatus91.textContent = "Planilha exportada.";
     } catch (error) {bulkStatus91.textContent = error.message;}
-    finally {bulkExport91.disabled = false;}
-  };
+    finally {
+      bulkExporting91 = false;
+      bulkExportButtons91.forEach(button => {button.disabled=false;});
+    }
+  }
+
+  for (const button of bulkExportButtons91) button.onclick = () => void exportConversationsByType91(button.dataset.exportType91);
 
   async function refreshOrganization91() {
     if (!api || provider.value !== "meta91" || organizationBusy91) return;

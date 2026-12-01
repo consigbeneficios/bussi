@@ -715,3 +715,10 @@ body { background: var(--bg); color: var(--ink); }
 #inbox #deskNotifySound91[hidden], #inbox .bussi-desk-incoming-notice[hidden] { display:none; }
 #inbox .bussi-desk-incoming-notice { color:#b3f5d1; font-weight:650; }
 #inbox .bussi-desk-thread.has-unread { background:#20392f; border-color:#79d8a5; }
+
+#inbox .bussi-desk-export-menu[hidden] { display:none; }
+#inbox .bussi-desk-export-menu { position:relative; }
+#inbox .bussi-desk-export-menu summary { list-style:none; cursor:pointer; font-size:11px; padding:4px 8px; }
+#inbox .bussi-desk-export-menu summary::-webkit-details-marker { display:none; }
+#inbox .bussi-desk-export-menu > div { position:absolute; z-index:8; top:calc(100% + 4px); inset-inline-start:0; display:grid; gap:3px; min-width:137px; padding:5px; border:1px solid #4c576b; border-radius:8px; background:#242b38; }
+#inbox .bussi-desk-export-menu button { text-align:start; font-size:11px; padding:5px 8px; }

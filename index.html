@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261201-notificacao-exportacao">
+<link rel="stylesheet" href="bussi-layout.css?v=20261201-exportar-tipo">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -279,7 +279,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <h2>Atendimento WhatsApp</h2>
             <div class="bussi-desk-channel-status">
               <span id="deskChannelNumber91">(91) 92012-9392</span>
-              <button id="deskBulkExport91" type="button" class="btn ghost" hidden>Exportar todas as conversas</button>
+              <details id="deskBulkExport91" class="bussi-desk-export-menu" hidden>
+                <summary class="btn ghost">Exportar conversas</summary>
+                <div role="group" aria-label="Tipo de exportação">
+                  <button type="button" class="btn ghost" data-export-type91="todas">Todas</button>
+                  <button type="button" class="btn ghost" data-export-type91="mensagem_enviada">Enviadas</button>
+                  <button type="button" class="btn ghost" data-export-type91="respondeu">Responderam</button>
+                  <button type="button" class="btn ghost" data-export-type91="encerrado">Finalizadas</button>
+                  <button type="button" class="btn ghost" data-export-type91="mensagem_com_erro">Com erros</button>
+                </div>
+              </details>
               <span id="deskBulkExportStatus91" role="status"></span>
               <button id="deskNotifySound91" type="button" class="btn ghost" aria-pressed="false">Ativar som</button>
               <span id="deskIncomingNotice91" class="bussi-desk-incoming-notice" role="status" hidden>Nova mensagem recebida</span>
@@ -1197,7 +1206,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261201-exportar-todas"></script>
+<script src="bussi-desk.js?v=20261201-exportar-tipo"></script>
 <script src="bussi-nitro.js?v=20261130-contatos-auto"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
