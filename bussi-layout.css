@@ -1263,3 +1263,36 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-template-caption { display: block; margin-top: 3px; color: #46586a; font-size: 11px; }
 #inbox .bussi-desk-template-actions { display: grid; gap: 3px; margin: 6px 0 4px; padding: 0; list-style: none; }
 #inbox .bussi-desk-template-actions li { padding: 5px 7px; border: 1px solid #a5bacf; border-radius: 5px; background: #edf3f8; color: #24435e; text-align: center; font-size: 11px; font-weight: 650; }
+
+/* Contraste e luminosidade do Atendimento. */
+#inbox {
+  --desk-surface: #d9dddb;
+  --desk-border: #a8b1b5;
+  --desk-muted: #394650;
+}
+#inbox .bussi-desk-section,
+#inbox .bussi-desk-list { background: var(--desk-surface); }
+#inbox .bussi-desk { border-color: #a8b1b5; }
+#inbox .bussi-desk-conversation {
+  --chat-surface: #d9dddb;
+  --chat-line: #a8b1b5;
+  background: #c8cfcd;
+}
+#inbox #deskFoldersMenu91 summary,
+#inbox #deskFilterMenu91 summary {
+  background: #c9d0d3;
+  border-color: #9daab1;
+  color: #24343e;
+  font-weight: 650;
+}
+#inbox #deskFoldersMenu91[open] summary,
+#inbox #deskFilterMenu91[open] summary { background: #b9c6cd; }
+#inbox .bussi-desk-thread:is(:hover,[aria-pressed="true"]) { background: #c5d1d9; border-color: #879cab; }
+#inbox .bussi-desk-thread.has-unread { background: #cbdcd2; border-color: #829e8d; }
+#inbox #bussiDeskSearch,
+#inbox .bussi-desk-compose-row textarea { background: #e0e4e1; border-color: #9daab1; }
+#inbox .bussi-desk-bubble:not(.outbound) { background: #e5ddd1; border-color: #ad9e8d; }
+#inbox .bussi-desk-bubble.outbound { background: #c7d9e9; border-color: #8da8bf; }
+#inbox .bussi-desk-date { background: #bec9c7; color: #35434a; }
+#inbox .bussi-desk-template-actions li { background: #d6e3ed; }
+#inbox .bussi-desk-message-actions summary { opacity: .85; }
