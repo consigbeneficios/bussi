@@ -1074,3 +1074,31 @@ body { background: var(--bg); color: var(--ink); }
   #inbox .bussi-desk-header-actions { justify-content: flex-end; }
   #inbox .bussi-desk-header-actions .bussi-desk-channel-menu { margin-inline-start: 0; }
 }
+
+/* Mantém os dois lados da conversa próximos em monitores largos. */
+#inbox #bussiDeskMessages {
+  width: 100%;
+  max-width: 740px;
+  margin-inline: auto;
+  gap: 6px;
+}
+#inbox .bussi-desk-bubble {
+  max-width: min(85%, 360px);
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+#inbox .bussi-desk-bubble:has(.bussi-desk-message-actions) { padding-inline-end: 26px; }
+#inbox .bussi-desk-bubble p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+#inbox .bussi-desk-bubble small {
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 1.3;
+}
+#inbox .bussi-desk-receipt {
+  font-size: 11px;
+  margin-inline-start: 4px;
+  letter-spacing: -.18em;
+}
