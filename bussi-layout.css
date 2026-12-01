@@ -789,3 +789,24 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-toolbar { padding-block:10px; gap:8px 12px; }
 #inbox .bussi-desk-actions { padding-block:6px; }
 #inbox .bussi-desk-composer { padding-block:8px; }
+
+#inbox .bussi-desk-status-dots.bussi-desk-leading-status {
+  display:inline-flex; width:6px; height:6px; vertical-align:middle; margin:0 5px 1px 0;
+}
+#inbox .bussi-desk-leading-status span { width:6px; height:6px; border-radius:50%; }
+.bussi-desk-status-dots[data-desk-filter="sem_status"] span { background:#8993a6; }
+
+.bussi-desk-status-dots[data-desk-filter="enviado"] span { background:#ffd069; }
+.bussi-desk-status-dots[data-desk-filter="encerrado"] span { background:#ff777f; }
+.bussi-desk-status-dots[data-desk-filter="fechado"] span { background:#82baff; }
+.bussi-desk-status-dots[data-desk-filter="respondeu"] span { background:#c5a3ff; }
+.bussi-desk-status-dots[data-desk-filter="mensagem_enviada"] span { background:#67d7ea; }
+.bussi-desk-status-dots[data-desk-filter="recebida_em_aberto"] span { background:#80dfaf; }
+.bussi-desk-status-dots[data-desk-filter="mensagem_com_erro"] span { background:#ff8794; }
+.bussi-desk-status-dots[data-desk-filter="mensagem_visualizada"] span { background:#8ebaff; }
+.bussi-desk-status-dots[data-desk-filter="nao_lidas"] span { background:#86e8b4; }
+.bussi-desk-status-dots[data-desk-filter="em_andamento"] span { background:#c5a3ff; }
+.bussi-desk-status-dots[data-desk-filter="mensagem_entregue"] span { background:#67d7ea; }
+.bussi-desk-status-dots[data-desk-filter="visualizada_sem_resposta"] span { background:#9db9ff; }
+.bussi-desk-status-dots[data-desk-filter="sem_visualizacao_meta"] span { background:#b6bdca; }
+.bussi-desk-status-dots[data-desk-filter="pronto"] span { background:#65d9a0; }

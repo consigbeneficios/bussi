@@ -1114,26 +1114,23 @@
       name.textContent = crmName91(contact);
       const text = document.createElement("small");
       const known = directory91.find(row => row.telefone === contact.telefone);
-      const labels = provider.value === "meta91" ? new Set(labelsFor91(known || contact)) : new Set();
-      const indicators = filterButtons91.filter(button => labels.has(button.dataset.deskFilter));
       text.textContent = contact.texto ? (contact.direcao === "saida" ? "Você: " : "") + contact.texto : contact.telefone || "";
-      if (indicators.length) {
-        const dots = document.createElement("span");
-        dots.className = "bussi-desk-status-dots";
-        dots.setAttribute("aria-hidden","true");
-        const descriptions = [];
-        for (const button of indicators) {
-          const label = [...button.childNodes].filter(node => node.nodeType === 3)
-            .map(node => node.textContent.trim()).join(" ");
-          const marker = document.createElement("span");
-          marker.dataset.deskFilter = button.dataset.deskFilter;
-          marker.title = label;
-          marker.append(document.createElement("span"));
-          dots.append(marker);
-          descriptions.push(label);
-        }
-        item.setAttribute("aria-description",descriptions.join(", "));
-        text.append(dots);
+      if (provider.value === "meta91") {
+        const labels = new Set(labelsFor91(known || contact));
+        const priority = ["fechado","encerrado","em_andamento","mensagem_com_erro","visualizada_sem_resposta",
+          "mensagem_visualizada","sem_visualizacao_meta","mensagem_entregue","enviado","pronto"];
+        const status = priority.find(key => labels.has(key));
+        const filter = filterButtons91.find(button => button.dataset.deskFilter === status);
+        const label = filter ? [...filter.childNodes].filter(node => node.nodeType === 3)
+          .map(node => node.textContent.trim()).join(" ") : "Sem status";
+        const dot = document.createElement("span");
+        dot.className = "bussi-desk-status-dots bussi-desk-leading-status";
+        dot.dataset.deskFilter = status || "sem_status";
+        dot.title = label;
+        dot.setAttribute("aria-hidden","true");
+        dot.append(document.createElement("span"));
+        name.prepend(dot);
+        item.setAttribute("aria-description",label);
       }
       const when = document.createElement("time");
       when.dateTime = contact.ocorrido_em;
