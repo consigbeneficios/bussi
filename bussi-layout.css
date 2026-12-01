@@ -754,3 +754,5 @@ body { background: var(--bg); color: var(--ink); }
   #inbox #deskBulkExportStatus91 { text-align:start; }
   #inbox .bussi-desk-export-menu > div { inset-inline-start:0; inset-inline-end:auto; }
 }
+
+.bussi-desk-filterbar [data-desk-filter="nao_lidas"] span { background:#86e8b4; }

@@ -386,7 +386,7 @@
   const signature91 = $("deskSignature91");
   const addSignature91 = $("deskUseSignature91");
   const profileStatus91 = $("deskProfileStatus91");
-  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",respondeu:"Respondeu",mensagem_enviada:"Mensagem enviada",recebida_em_aberto:"Aguardando resposta",mensagem_com_erro:"Com erro",mensagem_visualizada:"Visualizada",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
+  const stageNames91 = {pronto:"Pronto para enviar",enviado:"Enviado",respondeu:"Respondeu",mensagem_enviada:"Mensagem enviada",recebida_em_aberto:"Aguardando resposta",nao_lidas:"Não lidas",mensagem_com_erro:"Com erro",mensagem_visualizada:"Visualizada",falha:"Falha na oferta",aprovado:"Aprovado",encerrado:"Encerrado",fechado:"Contrato fechado",pago:"Pago"};
   const money91 = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   let directory91 = [], labels91 = new Map(), profile91 = {}, directoryMode91 = false, organizationBusy91 = false, organizationLoaded91 = false;
   try {selectedFilter91 = localStorage.getItem("bussi.desk91.label") || "";} catch {}
@@ -437,7 +437,7 @@
   businessSync91.onclick = () => void syncBusiness91(true);
 
   function restoreConversation91() {
-    if (provider.value !== "meta91" || selected || !returningPhone91 || !pane.classList.contains("active") || ["arquivar","lixeira"].includes(labels91.get(returningPhone91)?.pasta)) return;
+    if (provider.value !== "meta91" || selectedFilter91 === "nao_lidas" || selected || !returningPhone91 || !pane.classList.contains("active") || ["arquivar","lixeira"].includes(labels91.get(returningPhone91)?.pasta)) return;
     const contact = contacts.find(item => item.telefone === returningPhone91) ||
       directory91.find(item => item.telefone === returningPhone91);
     if (contact) choose(contact);
@@ -534,6 +534,7 @@
     else if (state.oferta === "aceito") labels.push("enviado");
     if (state.aprovado) labels.push("aprovado");
     if (state.respondeu) labels.push("respondeu");
+    if (Number(state.nao_lidas) > 0) labels.push("nao_lidas");
     if (state.mensagem_enviada) labels.push("mensagem_enviada");
     if (state.recebida_em_aberto) labels.push("recebida_em_aberto");
     if (state.mensagem_com_erro) labels.push("mensagem_com_erro");
@@ -856,7 +857,7 @@
     $("deskFilterMenu91").open = false;
     $("deskFilterToggle91").focus();
     try {localStorage.setItem("bussi.desk91.label",selectedFilter91);} catch {}
-    const showArchived = ["mensagem_com_erro","encerrado","mensagem_visualizada"].includes(selectedFilter91) &&
+    const showArchived = ["mensagem_com_erro","encerrado","mensagem_visualizada","nao_lidas"].includes(selectedFilter91) &&
       !folderCount91("ativa",selectedFilter91) && folderCount91("arquivar",selectedFilter91);
     if (folder91.value === "ativa" && showArchived) {
       folder91.value = "arquivar";
@@ -1066,7 +1067,7 @@
             (!selectedLabel || labelsFor91(directory91.find(item => item.telefone === contact.telefone) || contact).includes(selectedLabel)))
           .sort((left,right) => (right.ocorrido_em || "").localeCompare(left.ocorrido_em || ""));
       }
-      const archivedMatches = ["mensagem_com_erro","encerrado","mensagem_visualizada"].includes(selectedLabel) && folder91.value !== "arquivar"
+      const archivedMatches = ["mensagem_com_erro","encerrado","mensagem_visualizada","nao_lidas"].includes(selectedLabel) && folder91.value !== "arquivar"
         ? folderCount91("arquivar",selectedLabel) : 0;
       $("bussiDeskListStatus").textContent = rows.length ? "" : archivedMatches
         ? "Veja "+archivedMatches+" em Arquivadas."
@@ -1087,6 +1088,7 @@
       const text = document.createElement("small");
       const known = directory91.find(row => row.telefone === contact.telefone);
       const labels = provider.value === "meta91" ? labelsFor91(known || contact).filter(label => label !== "mensagem_enviada" || !labels91.get(contact.telefone)?.oferta || labels91.get(contact.telefone)?.oferta_falhou)
+        .filter(label => label !== "nao_lidas")
         .filter(label => label !== "mensagem_com_erro" || !labels91.get(contact.telefone)?.oferta_falhou)
         .map(label => stageNames91[label]) : [];
       text.textContent = contact.texto ? (contact.direcao === "saida" ? "Você: " : "") + contact.texto : contact.telefone || "";
@@ -1116,12 +1118,13 @@
         }
         details.append(delivery);
       }
-      if (contact.nao_lidas > 0) {
+      const unread = contact.nao_lidas ?? labels91.get(contact.telefone)?.nao_lidas ?? 0;
+      if (unread > 0) {
         item.classList.add("has-unread");
         const badge = document.createElement("span");
         badge.className = "bussi-desk-unread";
-        badge.textContent = String(contact.nao_lidas);
-        badge.setAttribute("aria-label",contact.nao_lidas+" mensagens não lidas");
+        badge.textContent = String(unread);
+        badge.setAttribute("aria-label",unread+" mensagens não lidas");
         when.append(badge);
       }
       item.append(avatar,details,when);
