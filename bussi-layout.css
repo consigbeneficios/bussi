@@ -1546,3 +1546,21 @@ body { background: var(--bg); color: var(--ink); }
   #inbox .bussi-desk-client-info:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
   #inbox .bussi-desk-contact-actions { justify-content: flex-start; }
 }
+
+/* Legibilidade do histórico e seta sem realce ao passar o mouse. */
+#inbox .bussi-desk-bubble .bussi-desk-message-actions summary {
+  background: transparent;
+  border: 0;
+  color: #aebcc7;
+  opacity: 1;
+}
+#inbox .bussi-desk-bubble p {
+  font-family: inherit;
+  line-height: 1.48;
+}
+#inbox .bussi-desk-bubble small {
+  font-size: max(11px, .72em);
+  line-height: 1.35;
+}
+#inbox .bussi-desk-template-heading { line-height: 1.4; }
+#inbox .bussi-desk-template-actions li { font-size: max(12px, .78em); }
