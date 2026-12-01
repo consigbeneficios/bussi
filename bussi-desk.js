@@ -29,7 +29,6 @@
   const input = $("bussiDeskText");
   const send = $("bussiDeskSend");
   const search = $("bussiDeskSearch");
-  const more = $("bussiDeskMore");
   const older = $("bussiDeskOlder");
   const note = $("bussiDeskStatus");
   const timestamp = new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Sao_Paulo"});
@@ -38,6 +37,7 @@
     failed:"Falha na entrega",recusado:"Recusado",incerto:"Indeterminado"};
   let api, selected, canReply = false, sending = false, listSeq = 0, historySeq = 0, debounce;
   let contacts = [], chat = [], offset = 0;
+  let hasMoreContacts = false, loadedContactQuery = "", loadingContactQuery = null;
   const drafts = new Map();
   const provider = $("bussiDeskProvider");
   const channelButtons91 = [...pane.querySelectorAll("[data-desk-channel]")];
@@ -896,7 +896,7 @@
     paintFolders91();
     directoryModeButton91.setAttribute("aria-pressed",String(folder91.value === "todos"));
     chatsModeButton91.setAttribute("aria-pressed",String(!enabled));
-    more.hidden = true;
+    hasMoreContacts = false;
     if (enabled) {renderContacts();renderClientInfo91();}
     void loadContacts();
   }
@@ -1121,6 +1121,7 @@
 
   function renderContacts() {
     paintFilterCounts91();
+    const previousScroll = threadBox.scrollTop;
     const openThread = threadBox.querySelector(".bussi-desk-thread-menu[open]")?.dataset.phone;
     threadBox.replaceChildren();
     const query = search.value.trim().toLocaleLowerCase("pt-BR");
@@ -1246,29 +1247,46 @@
       card.append(item,menu);
       threadBox.append(card);
     }
+    threadBox.scrollTop = previousScroll;
   }
 
   async function loadContacts(append = false) {
     if (provider.value === "meta91") void refreshOrganization91();
     if (provider.value === "meta91" && !["ativa","todos"].includes(folder91.value)) {renderContacts();restoreConversation91();return;}
     if (!api) return;
+    const term = search.value.trim();
+    const queryKey = JSON.stringify([provider.value,folder91.value,term]);
+    if (loadingContactQuery?.key === queryKey || (append && (!hasMoreContacts || loadedContactQuery !== queryKey))) return;
+    const request = {key:queryKey};
+    loadingContactQuery = request;
     const seq = ++listSeq;
+    const sameQuery = loadedContactQuery === queryKey;
     const page = append ? offset + 50 : 0;
     try {
-      const term = search.value.trim();
       const found = provider.value === "meta91" && term && directory91.filter(contact => contact.nome.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")));
       const result = await api({action:route("atendimento_lista","novus_lista"),busca:found?.length === 1 ? found[0].telefone : term,offset:page});
-      if (seq !== listSeq) return;
-      offset = page;
-      const merged = new Map((append ? contacts : []).map(row => [contactKey(row),row]));
-      for (const row of result.conversas) merged.set(contactKey(row),row);
+      if (seq !== listSeq || queryKey !== JSON.stringify([provider.value,folder91.value,search.value.trim()])) return;
+      const keepPages = (append || (sameQuery && offset > 0)) && (append || result.mais);
+      const ordered = append ? [...contacts,...result.conversas] :
+        [...result.conversas,...(keepPages ? contacts : [])];
+      const merged = new Map();
+      for (const row of ordered) {
+        if (append || !merged.has(contactKey(row))) merged.set(contactKey(row),row);
+      }
       contacts = [...merged.values()];
+      if (append || !keepPages) {
+        offset = page;
+        hasMoreContacts = Boolean(result.mais);
+      }
+      loadedContactQuery = queryKey;
+      if (!sameQuery) threadBox.scrollTop = 0;
       restoreConversation91();
-      more.hidden = !result.mais;
       renderContacts();
       if (provider.value !== "meta91") $("bussiDeskListStatus").textContent = contacts.length ? "" : "Nenhuma conversa encontrada.";
     } catch (error) {
       if (seq === listSeq) $("bussiDeskListStatus").textContent = error.message;
+    } finally {
+      if (loadingContactQuery === request) loadingContactQuery = null;
     }
   }
 
@@ -1622,7 +1640,11 @@
     ++listSeq;
     debounce = setTimeout(() => void loadContacts(),250);
   });
-  more.onclick = () => void loadContacts(true);
+  threadBox.addEventListener("scroll",() => {
+    if (hasMoreContacts && threadBox.scrollHeight - threadBox.scrollTop - threadBox.clientHeight < 120) {
+      void loadContacts(true);
+    }
+  },{passive:true});
   older.onclick = () => {
     if (!chat.length) return;
     const cursor = isNovus()
@@ -1646,12 +1668,14 @@
     clearEdit91();
     clearReply91();
     contacts = [];
+    loadedContactQuery = "";
+    offset = 0;
     chat = [];
     canReply = false;
     input.value = "";
     note.textContent = "";
     older.hidden = true;
-    more.hidden = true;
+    hasMoreContacts = false;
     $("bussiDeskContact").textContent = "Selecione uma conversa";
     $("deskContactAvatar91").textContent = "•";
     if (provider.value === "meta91") void syncBusiness91();

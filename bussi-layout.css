@@ -1590,3 +1590,10 @@ body { background: var(--bg); color: var(--ink); }
 }
 #inbox .bussi-desk-channel-options button:is(:hover,[aria-pressed="true"]) { background: #394550; border-color: #596773; }
 #inbox #bussiDeskProvider[hidden] { display: none; }
+
+/* Área de conversas com um fundo preto contínuo. */
+#inbox .bussi-desk-list,
+#inbox .bussi-desk-threads { background: #000; }
+#inbox .bussi-desk-list .bussi-desk-sidebar-menu { border-color: #26292d; }
+#inbox .bussi-desk-thread:not(.has-unread):not(:hover):not([aria-pressed="true"]) { background: transparent; }
+#inbox .bussi-desk-thread[aria-pressed="true"]:not(.has-unread) { background: #25282c; }
