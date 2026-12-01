@@ -1486,3 +1486,15 @@ body { background: var(--bg); color: var(--ink); }
 #inbox #deskFilterMenu91 summary { border-color: #424a53; }
 #inbox .bussi-desk-composer { padding: 7px 12px max(7px,env(safe-area-inset-bottom)); }
 #inbox .bussi-desk-compose-row textarea { background: #2a3036; border-color: #434e59; }
+
+/* Textura vetorial própria do histórico BUSSI. */
+#inbox .bussi-desk-history {
+  background-color: #191c20;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%20fill%3D%22none%22%20stroke%3D%22%238796a5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%2031h33l18%2018h25m116%20108h-30l-19-19h-19M21%20128h21l13-13h15m68-73h24l18%2018h12M89%200v18l13%2013m-9%20161v-19l-10-10%22%2F%3E%3Ccircle%20cx%3D%2279%22%20cy%3D%2249%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%22115%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22121%22%20cy%3D%22138%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%2242%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M112%2066a13%2013%200%201%200%207%2024l7%203-2-8a13%2013%200%200%200-12-19Zm-6%2013h12m-54%2076%204-4%204%204-4%204Zm97-54%204-4%204%204-4%204ZM18%2075h8m-4-4v8m124%2039h6m-3-3v6%22%2F%3E%3C%2Fsvg%3E"), radial-gradient(ellipse at 45% 10%, #262d34, transparent 76%);
+  background-size: 192px 192px, auto;
+}
+#inbox .bussi-desk-bubble { border-radius: 10px; }
+@media (min-width: 2560px) {
+  #inbox .bussi-desk-history { background-size: clamp(192px, 8vw, 288px) auto, auto; }
+  #inbox #bussiDeskMessages { max-width: clamp(1180px, 64vw, 1900px); }
+}

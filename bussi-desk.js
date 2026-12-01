@@ -4,7 +4,7 @@
   const pane = $("inbox");
   const menuCloseTimers91 = new WeakMap();
 
-  // A breve espera permite atravessar o espaço entre o botão e o painel.
+  // O menu fecha três segundos após a saída do mouse.
   function trackMenuPointer91(event) {
     if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
     const menu = event.target.closest("details[open]");
@@ -13,7 +13,7 @@
     if (event.type === "pointerout") {
       menuCloseTimers91.set(menu,setTimeout(() => {
         if (!menu.matches(":hover")) menu.open = false;
-      },180));
+      },3000));
     }
   }
 
