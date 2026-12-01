@@ -885,3 +885,65 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-compose-row textarea { min-height:34px; padding:7px 9px; font-size:13px; border-radius:8px; }
 #inbox #bussiDeskSend { min-height:34px; padding:5px 12px; font-size:12px; border-radius:8px; }
 #inbox #bussiDeskToolsStatus91:empty, #inbox #bussiDeskStatus:empty { display:none; }
+
+/* Superfícies translúcidas do atendimento. */
+#inbox .bussi-desk-conversation {
+  --chat-surface: rgb(18 24 34 / 86%);
+  --chat-line: rgb(167 191 223 / 23%);
+  background: linear-gradient(180deg, rgb(13 18 27 / 56%), rgb(10 15 23 / 74%)), url("bussi-atendimento-fundo.webp") center / cover;
+}
+#inbox .bussi-desk-history {
+  background: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: #68778e transparent;
+}
+#inbox .bussi-desk-contact,
+#inbox .bussi-desk-actions,
+#inbox .bussi-desk-composer {
+  background: var(--chat-surface);
+  border-color: var(--chat-line);
+  backdrop-filter: blur(12px);
+}
+#inbox .bussi-desk-contact { position: relative; z-index: 2; }
+#inbox .bussi-desk-client-info { column-gap: 12px; }
+#inbox .bussi-desk-contact-actions .btn,
+#inbox .bussi-desk-contact-actions summary,
+#inbox .bussi-desk-actions .bussi-desk-actionbar .btn,
+#inbox #bussiDeskSend {
+  min-height: 26px;
+  padding: 3px 8px;
+  border: 1px solid var(--chat-line);
+  border-radius: 6px;
+  background: rgb(132 158 199 / 8%);
+  color: #e6eefb;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+#inbox .bussi-desk-contact-actions .btn.primary,
+#inbox #bussiDeskSend {
+  border-color: rgb(120 164 234 / 48%);
+  background: rgb(72 114 178 / 34%);
+  color: #f1f6ff;
+}
+#inbox .bussi-desk-conversation :is(.bussi-desk-contact-actions, .bussi-desk-actionbar) :is(.btn:not(:disabled), summary):is(:hover, [aria-expanded="true"], [aria-pressed="true"]),
+#inbox .bussi-desk-manage[open] summary,
+#inbox #bussiDeskSend:not(:disabled):hover {
+  background: rgb(112 154 221 / 30%);
+  border-color: #8caedc;
+}
+#inbox .bussi-desk-conversation :is(button, summary):focus-visible {
+  outline: 2px solid #a9caff;
+  outline-offset: 2px;
+}
+#inbox #bussiDeskSend { align-self: stretch; padding-inline: 12px; }
+#inbox .bussi-desk-compose-row textarea {
+  background: rgb(11 17 26 / 48%);
+  border-color: var(--chat-line);
+}
+#inbox .bussi-desk-bubble { background: rgb(28 38 53 / 92%); border-color: rgb(161 184 219 / 32%); }
+#inbox .bussi-desk-bubble.outbound { background: rgb(43 64 95 / 94%); border-color: rgb(152 185 236 / 43%); }
+#inbox .bussi-desk-date { background: rgb(18 25 37 / 88%); color: #e4edfa; }
+@media (max-width: 650px) {
+  #inbox .bussi-desk-conversation { background-position: 65% center; }
+}
