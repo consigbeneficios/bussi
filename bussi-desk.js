@@ -437,7 +437,7 @@
   businessSync91.onclick = () => void syncBusiness91(true);
 
   function restoreConversation91() {
-    if (provider.value !== "meta91" || selectedFilter91 === "nao_lidas" || selected || !returningPhone91 || !pane.classList.contains("active") || ["arquivar","lixeira"].includes(labels91.get(returningPhone91)?.pasta)) return;
+    if (provider.value !== "meta91" || selectedFilter91 === "nao_lidas" || selected || !returningPhone91 || !pane.classList.contains("active") || ["arquivar","lixeira","encerrada"].includes(labels91.get(returningPhone91)?.pasta)) return;
     const contact = contacts.find(item => item.telefone === returningPhone91) ||
       directory91.find(item => item.telefone === returningPhone91);
     if (contact) choose(contact);
@@ -618,8 +618,8 @@
     if (!phone) return;
     const state = labels91.get(phone) || {};
     paintActivity91(phone,state);
-    archive91.hidden = !organizationLoaded91 || state.pasta === "arquivar" || state.pasta === "lixeira";
-    trash91.hidden = !organizationLoaded91 || state.pasta === "lixeira";
+    archive91.hidden = !organizationLoaded91 || state.pasta === "arquivar" || state.pasta === "lixeira" || state.encerrado;
+    trash91.hidden = !organizationLoaded91 || state.pasta === "lixeira" || state.encerrado;
     restore91.hidden = !organizationLoaded91 || !["arquivar","lixeira"].includes(state.pasta);
     const currentName = crmName91(selected);
     $("bussiDeskContact").textContent = currentName;
@@ -760,7 +760,7 @@
 
   const bulkExportButtons91 = [...bulkExport91.querySelectorAll("[data-export-type91]")];
   const exportNames91 = {todas:"todas",mensagem_enviada:"enviadas",respondeu:"responderam",encerrado:"finalizadas",mensagem_com_erro:"com-erros"};
-  const exportFolders91 = {ativa:"Ativas",arquivar:"Arquivadas",lixeira:"Lixeira"};
+  const exportFolders91 = {ativa:"Ativas",arquivar:"Arquivadas",encerrada:"Encerradas",lixeira:"Lixeira"};
   let bulkExporting91 = false;
 
   async function exportConversationsByType91(type) {
@@ -791,7 +791,7 @@
       all.sort((a,b) => a.telefone.localeCompare(b.telefone) || chronological91(a,b));
       for (const m of all) {
         included.add(m.telefone);
-        rows.push([...customerFields(m.telefone),...messageCsvFields91(m),exportFolders91[m.pasta] || ""]);
+        rows.push([...customerFields(m.telefone),...messageCsvFields91(m),exportFolders91[labels91.get(m.telefone)?.pasta || m.pasta] || ""]);
       }
       if (matches) for (const [phone,contact] of matches) {
         if (!included.has(phone)) rows.push([...customerFields(phone),"","","","","","",exportFolders91[contact.pasta] || ""]);
@@ -857,7 +857,12 @@
     $("deskFilterMenu91").open = false;
     $("deskFilterToggle91").focus();
     try {localStorage.setItem("bussi.desk91.label",selectedFilter91);} catch {}
-    const showArchived = ["mensagem_com_erro","encerrado","mensagem_visualizada","nao_lidas"].includes(selectedFilter91) &&
+    if (selectedFilter91 === "encerrado" && folder91.value !== "encerrada") {
+      folder91.value = "encerrada";
+      setDirectoryMode91(false);
+      return;
+    }
+    const showArchived = ["mensagem_com_erro","mensagem_visualizada","nao_lidas"].includes(selectedFilter91) &&
       !folderCount91("ativa",selectedFilter91) && folderCount91("arquivar",selectedFilter91);
     if (folder91.value === "ativa" && showArchived) {
       folder91.value = "arquivar";
@@ -915,6 +920,10 @@
     closeSelected91.disabled = true;
     try {
       await api({action:state?.encerrado ? "atendimento_reabrir" : "atendimento_encerrar",telefone:phone});
+      const folder = state?.encerrado ? "ativa" : "encerrada";
+      labels91.set(phone,{...state,telefone:phone,encerrado:!state?.encerrado,pasta:folder});
+      folderItems91.find(button => button.dataset.deskFolder === folder)?.click();
+      renderClientInfo91();
       await refreshOrganization91();
     } catch (error) {note.textContent = error.message;}
     finally {closeSelected91.disabled = false;}
@@ -1004,13 +1013,15 @@
         if (["arquivar","lixeira"].includes(current.pasta)) await api({action:"atendimento_restaurar",telefone:phone});
         if (current.encerrado) await api({action:"atendimento_reabrir",telefone:phone});
         labels91.set(phone,{...current,pasta:"ativa",encerrado:false});
+        if (current.encerrado) folderItems91.find(button => button.dataset.deskFolder === "ativa")?.click();
         choose(contact);
         if (!input.disabled) input.focus();
       } else {
         const request = {encerrar:"atendimento_encerrar",arquivar:"atendimento_arquivar",apagar:"atendimento_lixeira"}[action];
         await api({action:request,telefone:phone});
         labels91.set(phone,{...current,...(action === "encerrar"
-          ? {encerrado:true} : {pasta:action === "apagar" ? "lixeira" : "arquivar"})});
+          ? {encerrado:true,pasta:"encerrada"} : {pasta:action === "apagar" ? "lixeira" : "arquivar"})});
+        if (action === "encerrar") folderItems91.find(button => button.dataset.deskFolder === "encerrada")?.click();
       }
       renderContacts();
       renderClientInfo91();
@@ -1057,9 +1068,9 @@
         const combined = new Map(contacts.map(contact => [contact.telefone,contact]));
         for (const contact of directory91) combined.set(contact.telefone,{...combined.get(contact.telefone),...contact});
         rows = [...combined.values()].filter(contact => matches(contact) && (!selectedLabel || labelsFor91(contact).includes(selectedLabel))
-          && !["arquivar","lixeira"].includes(labels91.get(contact.telefone)?.pasta));
+          && !["arquivar","lixeira","encerrada"].includes(labels91.get(contact.telefone)?.pasta));
       } else if (folder91.value === "ativa") {
-        rows = contacts.filter(contact => !["arquivar","lixeira"].includes(labels91.get(contact.telefone)?.pasta));
+        rows = contacts.filter(contact => !["arquivar","lixeira","encerrada"].includes(labels91.get(contact.telefone)?.pasta));
       } else {
         rows = [...labels91.values()].filter(item => item.pasta === folder91.value)
           .map(item => ({telefone:item.telefone,nome:item.nome_whatsapp || item.telefone,texto:item.ultima_mensagem || "",
@@ -1067,7 +1078,7 @@
             (!selectedLabel || labelsFor91(directory91.find(item => item.telefone === contact.telefone) || contact).includes(selectedLabel)))
           .sort((left,right) => (right.ocorrido_em || "").localeCompare(left.ocorrido_em || ""));
       }
-      const archivedMatches = ["mensagem_com_erro","encerrado","mensagem_visualizada","nao_lidas"].includes(selectedLabel) && folder91.value !== "arquivar"
+      const archivedMatches = ["mensagem_com_erro","mensagem_visualizada","nao_lidas"].includes(selectedLabel) && folder91.value !== "arquivar"
         ? folderCount91("arquivar",selectedLabel) : 0;
       $("bussiDeskListStatus").textContent = rows.length ? "" : archivedMatches
         ? "Veja "+archivedMatches+" em Arquivadas."
@@ -1147,9 +1158,9 @@
       const status = labels91.get(contact.telefone) || {};
       for (const [id,label,available] of [
         ["continuar","Continuar atendimento",true],
-        ["encerrar","Encerrar",!status.encerrado && status.pasta !== "lixeira"],
-        ["arquivar","Arquivar",status.pasta !== "arquivar" && status.pasta !== "lixeira"],
-        ["apagar","Apagar",status.pasta !== "lixeira"],
+        ["encerrar","Encerrar",!status.encerrado],
+        ["arquivar","Arquivar",!status.encerrado && status.pasta !== "arquivar" && status.pasta !== "lixeira"],
+        ["apagar","Apagar",!status.encerrado && status.pasta !== "lixeira"],
       ]) {
         if (!available) continue;
         const action = document.createElement("button");

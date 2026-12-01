@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261201-nao-lidas">
+<link rel="stylesheet" href="bussi-layout.css?v=20261201-encerradas">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -352,11 +352,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <div id="deskFoldersButtons91" class="bussi-desk-segments" role="group" aria-label="Pastas de conversas">
                 <button type="button" data-desk-folder="ativa" aria-pressed="true">Ativas</button>
                 <button type="button" data-desk-folder="arquivar" aria-pressed="false">Arquivadas</button>
+                <button type="button" data-desk-folder="encerrada" aria-pressed="false">Encerradas</button>
                 <button type="button" data-desk-folder="lixeira" aria-pressed="false">Lixeira</button>
               </div>
               <select id="deskChatFolder91" aria-label="Pasta de conversas" hidden>
                 <option value="ativa">Conversas ativas</option>
                 <option value="arquivar">Arquivadas</option>
+                <option value="encerrada">Encerradas</option>
                 <option value="lixeira">Lixeira</option>
               </select>
               <details id="deskFilterMenu91" class="bussi-desk-filter-menu" hidden>
@@ -1209,7 +1211,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261201-reencaminhar"></script>
+<script src="bussi-desk.js?v=20261201-encerradas"></script>
 <script src="bussi-nitro.js?v=20261130-contatos-auto"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
