@@ -1454,3 +1454,35 @@ body { background: var(--bg); color: var(--ink); }
 @media (min-width: 2000px) {
   #inbox .bussi-desk-bubble { max-width: min(78%, 29em); }
 }
+
+/* Contraste do Atendimento escuro. */
+#inbox {
+  --desk-surface: #191b1e;
+  --desk-border: #30343a;
+  --desk-muted: #bcc4cc;
+  --desk-control-line: #48515a;
+  --desk-control: #272b30;
+}
+#inbox .bussi-desk-section { background: #17191c; border: 0; }
+#inbox .bussi-desk-toolbar { border: 0; background: #21252a; }
+#inbox .bussi-desk-list { background: #1e2227; }
+#inbox .bussi-desk-conversation { --chat-surface: #202429; --chat-line: #333940; background: #181b1f; }
+#inbox .bussi-desk-history {
+  background: radial-gradient(ellipse at 45% 5%, #282e34 0%, transparent 75%),
+    radial-gradient(circle, rgb(179 195 209 / 12%) 1px, transparent 1.5px) 0 0 / 22px 22px;
+}
+#inbox .bussi-desk-thread { border-color: transparent; }
+#inbox .bussi-desk-thread:is(:hover,[aria-pressed="true"]) { background: #303840; border-color: transparent; }
+#inbox .bussi-desk-thread.has-unread { background: #293a35; border-color: #526c61; }
+#inbox .bussi-desk-bubble:not(.outbound) { background: #30363d; border-color: transparent; }
+#inbox .bussi-desk-bubble.outbound { background: #294b46; border-color: transparent; }
+#inbox .bussi-desk-bubble p { line-height: 1.48; }
+#inbox .bussi-desk-bubble small { color: #c1cdd2; }
+#inbox .bussi-desk-bubble small.has-failure { color: #ffb5bf; }
+#inbox .bussi-desk-template-actions,
+#inbox .bussi-desk-template-actions li + li { border-color: #55706a; }
+#inbox #deskProfile91 summary,
+#inbox #deskFoldersMenu91 summary,
+#inbox #deskFilterMenu91 summary { border-color: #424a53; }
+#inbox .bussi-desk-composer { padding: 7px 12px max(7px,env(safe-area-inset-bottom)); }
+#inbox .bussi-desk-compose-row textarea { background: #2a3036; border-color: #434e59; }
