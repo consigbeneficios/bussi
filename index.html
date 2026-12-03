@@ -310,12 +310,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <div class="toolbar bussi-desk-shortcuts" aria-label="Atalhos do Bussi">
             <button class="btn ghost" type="button" data-desk-view="crm">Clientes</button>
             <button class="btn ghost" type="button" data-desk-view="campaigns" hidden>Campanhas</button>
+            <button class="btn ghost" type="button" id="importClients11Open" aria-controls="importClients11Panel" aria-expanded="false" hidden>Importar clientes do 11</button>
             <button class="btn ghost" type="button" id="showJanuaryDesk" aria-controls="bussiDeskJanuary" aria-expanded="false">Oferta de janeiro</button>
             <button class="btn ghost" type="button" data-desk-view="charges">Faturas e Pix</button>
             <button class="btn ghost" type="button" id="bussiDeskRefresh">Atualizar</button>
             <a class="btn primary" id="bussiDeskOpenNovus" href="https://app.novuscrm.com.br/chat" target="_blank" rel="noopener noreferrer">Abrir atendimento no Novus</a>
           </div>
         </div>
+          <section id="importClients11Panel" class="bussi-desk-january" aria-labelledby="importClients11Title" hidden>
+            <h3 id="importClients11Title">Importar clientes do 11</h3>
+            <p>Use a planilha do CRM com nome, contrato, telefone, CPF/CNPJ, e-mail e valor original. Até 200 clientes por arquivo.</p>
+            <div class="toolbar">
+              <input type="file" id="importClients11File" aria-label="Planilha de clientes do 11" accept=".xlsx,.xls,.csv">
+              <button type="button" class="btn primary" id="importClients11Save" disabled>Salvar clientes no canal 11</button>
+            </div>
+            <p id="importClients11Status" role="status" aria-live="polite"></p>
+          </section>
           <section id="bussiDeskJanuary" class="bussi-desk-january" aria-labelledby="bussiJanuaryTitle" hidden>
             <div class="sectionhead">
               <div><h3 id="bussiJanuaryTitle">Oferta de janeiro</h3><p>(91) 92012-9392 · 50% de desconto</p></div>
@@ -1222,7 +1232,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
 <script src="bussi-desk.js?v=20261203-consig-11"></script>
-<script src="bussi-nitro.js?v=20261203-consig-11"></script>
+<script src="bussi-nitro.js?v=20261203-importar-11"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
 </html>

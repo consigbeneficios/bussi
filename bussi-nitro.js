@@ -40,8 +40,97 @@
     return data;
   }
 
+
+  function parseClients11(rows) {
+    if (!rows.length || rows.length > 200) throw Error("A planilha precisa conter de 1 a 200 clientes.");
+    const phones = new Set(), contracts = new Set();
+    return rows.map((row,index) => {
+      const nome = String(row["Nome completo"] || row.Nome || row.nome || "").trim();
+      const contrato = String(row.Contrato || row.contrato || "").trim();
+      const raw = digits(row.Telefone || row.telefone);
+      const telefone = /^\d{10,11}$/.test(raw) ? "55"+raw : raw;
+      const documento = digits(row["CPF/CNPJ"] || row.CPF || row.CNPJ || row.document);
+      const email = String(row["E-mail"] || row.Email || row.email || "").trim().toLowerCase();
+      const original_centavos = cents(row["Valor original"] ?? row.original);
+      const invalid = reason => {throw Error("Linha "+(index+2)+": "+reason);};
+      if (nome.length < 5 || nome.length > 120 || !nome.includes(" ") || /[\r\n\t]/.test(nome)) invalid("confira o nome completo.");
+      if (contrato.length < 3 || contrato.length > 80 || /[\r\n\t]/.test(contrato)) invalid("confira o contrato.");
+      if (!/^55\d{10,11}$/.test(telefone)) invalid("telefone inválido.");
+      if (!cpfOk(documento) && !cnpjOk(documento)) invalid("CPF/CNPJ inválido.");
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) invalid("e-mail inválido.");
+      if (original_centavos === null || original_centavos < 200 || original_centavos > 999999999) invalid("valor original inválido.");
+      if (phones.has(telefone) || contracts.has(contrato.toUpperCase())) invalid("telefone ou contrato repetido na planilha.");
+      phones.add(telefone);
+      contracts.add(contrato.toUpperCase());
+      return {nome,contrato,telefone,documento,email,original_centavos};
+    });
+  }
+
+  function setupImport11(provider) {
+    const open = $("importClients11Open"), panel = $("importClients11Panel"), file = $("importClients11File");
+    const save = $("importClients11Save"), message = $("importClients11Status");
+    let pending = [], busy = false, selection = 0;
+    function update() {
+      open.hidden = provider.value !== "meta11";
+      if (open.hidden) {
+        panel.hidden = true;
+        open.setAttribute("aria-expanded","false");
+      }
+      file.disabled = busy;
+      save.disabled = busy || !pending.length || open.hidden;
+    }
+    provider.addEventListener("change",update);
+    update();
+    open.onclick = () => {
+      panel.hidden = !panel.hidden;
+      open.setAttribute("aria-expanded",String(!panel.hidden));
+      if (!panel.hidden) file.focus();
+    };
+    file.onchange = async () => {
+      const chosen = file.files?.[0], reading = ++selection;
+      pending = [];
+      message.textContent = "";
+      update();
+      if (!chosen) return;
+      try {
+        if (typeof XLSX === "undefined") throw Error("Biblioteca Excel indisponível.");
+        if (chosen.size > 8*1024*1024) throw Error("Planilha maior que 8 MB.");
+        const book = XLSX.read(await chosen.arrayBuffer(),{type:"array"});
+        const sheet = book.Sheets[book.SheetNames[0]];
+        if (!sheet) throw Error("Planilha sem aba de clientes.");
+        const rows = parseClients11(XLSX.utils.sheet_to_json(sheet,{defval:"",raw:false}));
+        if (reading !== selection) return;
+        pending = rows;
+        message.textContent = rows.length+" cliente(s) validados. Clique em Salvar para gravar no canal 11.";
+      } catch (error) {
+        if (reading === selection) message.textContent = error.message;
+      } finally {
+        if (reading === selection) update();
+      }
+    };
+    save.onclick = async () => {
+      if (provider.value !== "meta11" || busy || !pending.length) return;
+      busy = true;
+      update();
+      message.textContent = "Salvando no canal 11…";
+      try {
+        const total = await api("/rest/v1/rpc/bussi_atendimento_11_clientes_importar",{p_clientes:pending});
+        if (!Number.isInteger(total) || total !== pending.length) throw Error("Não foi possível confirmar todos os registros.");
+        pending = [];
+        file.value = "";
+        message.textContent = total+" cliente(s) salvos no canal 11.";
+      } catch (error) {
+        message.textContent = error.code === "23505" ? "Um telefone já está vinculado a outro contrato no canal 11. Confira os dados da planilha." : error.message;
+      } finally {
+        busy = false;
+        update();
+      }
+    };
+  }
+
   const deskProvider = $("bussiDeskProvider");
   if (deskProvider) {
+    setupImport11(deskProvider);
     window.BussiDesk?.setConnection(body => {
       const endpoint = ({meta91:"bussi-whatsapp-91",meta11:"bussi-whatsapp-consig-11",novus:"bussi-whatsapp"})[deskProvider.value];
       if (!endpoint) throw Error("Canal de atendimento inválido.");
