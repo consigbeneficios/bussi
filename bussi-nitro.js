@@ -43,7 +43,8 @@
   const deskProvider = $("bussiDeskProvider");
   if (deskProvider) {
     window.BussiDesk?.setConnection(body => {
-      const endpoint = deskProvider.value === "meta91" ? "bussi-whatsapp-91" : "bussi-whatsapp";
+      const endpoint = ({meta91:"bussi-whatsapp-91",meta11:"bussi-whatsapp-consig-11",novus:"bussi-whatsapp"})[deskProvider.value];
+      if (!endpoint) throw Error("Canal de atendimento inválido.");
       return api("/functions/v1/" + endpoint, body);
     });
     deskProvider.value = "meta91";

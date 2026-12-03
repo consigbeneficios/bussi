@@ -336,7 +336,7 @@
     bulkExport91.hidden = !direct;
     bulkStatus91.hidden = !direct;
     if (!direct) incomingNotice91.hidden = true;
-    $("deskChannelNumber91").textContent = direct ? "(91) 92012-9392" : "Novus CRM";
+    $("deskChannelNumber91").textContent = direct ? "(91) 92012-9392" : provider.value === "meta11" ? "(11) 5343-0399" : "Novus CRM";
     onlineBadge91.hidden = !direct;
     onlineBadge91.dataset.state = state;
     onlineLabel91.textContent = state === "online" ? "Online" : state === "offline" ? "Sem conexão" : "Sincronizando";
@@ -1292,14 +1292,15 @@
 
   function setComposer() {
     const novus = isNovus();
+    const pending11 = provider.value === "meta11";
     syncTools91();
     renderClientInfo91();
-    $("bussiDeskComposer").hidden = novus;
+    $("bussiDeskComposer").hidden = novus || pending11;
     $("bussiDeskOpenNovus").hidden = !novus;
-    input.disabled = novus || !selected || !canReply;
+    input.disabled = novus || pending11 || !selected || !canReply;
     send.disabled = sending || input.disabled || !input.value.trim();
     $("bussiDeskWindow").classList.toggle("is-open", !novus && canReply);
-    $("bussiDeskWindow").textContent = selected ? (novus ? "Somente consulta" : canReply ? "Atendimento aberto" : "Aguardando nova mensagem") : "";
+    $("bussiDeskWindow").textContent = selected ? (pending11 || novus ? "Somente consulta" : canReply ? "Atendimento aberto" : "Aguardando nova mensagem") : "";
     if (!novus && selected && !canReply && !note.textContent) note.textContent = "A resposta livre fica disponível por 24 horas após a última mensagem do cliente.";
   }
 

@@ -94,7 +94,54 @@ function statusRows(payload: unknown) {
   });
 }
 
+const portalOrigin = "https://consigbeneficios.github.io";
+
+async function operatorRequest(request: Request): Promise<Response> {
+  const headers = {
+    "Access-Control-Allow-Origin": portalOrigin,
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Cache-Control": "no-store",
+  };
+  const json = (status: number, body: object) => Response.json(body, {status, headers});
+  if (request.method === "OPTIONS") return new Response(null, {status: 204, headers});
+  const token = request.headers.get("Authorization")?.match(/^Bearer (\S+)$/i)?.[1];
+  if (!token) return json(401, {erro:"Entre no BUSSI para consultar o atendimento."});
+  const post = (path: string, key: string, data: object, apikey = key) =>
+    fetch(env("SUPABASE_URL") + "/rest/v1/rpc/" + path, {
+      method:"POST", headers:{Authorization:"Bearer " + key, apikey, "Content-Type":"application/json"},
+      body:JSON.stringify(data), redirect:"error",signal:AbortSignal.timeout(8000),
+    });
+  try {
+    const auth = await post("bussi_operador_ativo",token,{},env("SUPABASE_ANON_KEY"));
+    if (!auth.ok || await auth.json() !== true) return json(403,{erro:"Acesso administrativo necessário."});
+    const data = object(await request.json().catch(() => null));
+    const service = env("SUPABASE_SERVICE_ROLE_KEY");
+    if (data.action === "atendimento_lista") {
+      const offset = data.offset ?? 0;
+      if (typeof offset !== "number" || !Number.isSafeInteger(offset) || offset < 0 || offset > 1000000) return json(400,{erro:"Página inválida."});
+      const result = await post("bussi_atendimento_11_conversas_v5",service,{p_busca:cleanText(data.busca,120),p_offset:offset});
+      if (!result.ok) return json(503,{erro:"Não foi possível consultar o canal 11."});
+      const rows = await result.json();
+      return json(200,{conversas:rows.slice(0,50),mais:rows.length>50});
+    }
+    if (data.action === "atendimento_historico") {
+      const phone = cleanText(data.telefone,30), before = data.antes ?? null;
+      if (!/^[1-9][0-9]{7,14}$/.test(phone) || (before !== null && (typeof before !== "number" || !Number.isSafeInteger(before) || before < 1))) return json(422,{erro:"Dados da conversa inválidos."});
+      const result = await post("bussi_atendimento_11_historico_v7",service,{p_tel:phone,p_antes:before});
+      if (!result.ok) return json(503,{erro:"Não foi possível consultar o histórico do 11."});
+      const rows = await result.json();
+      return json(200,{mensagens:rows.slice(0,60),mais:rows.length>60,pode_responder:false});
+    }
+    return json(409,{erro:"O canal 11 está em preparação e só permite consulta."});
+  } catch {
+    return json(503,{erro:"Atendimento do 11 indisponível."});
+  }
+}
+
 export async function handle(request: Request): Promise<Response> {
+  if (request.headers.get("Origin") === portalOrigin && (request.method === "OPTIONS" ||
+      (request.method === "POST" && !request.headers.has("X-Hub-Signature-256")))) return operatorRequest(request);
   if (request.method !== "GET" && request.method !== "POST") {
     return new Response(null, {status: 405, headers: {Allow: "GET, POST"}});
   }
