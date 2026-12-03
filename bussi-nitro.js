@@ -609,6 +609,12 @@
     await api("/rest/v1/rpc/bussi_dashboard_faturas",{});
     await window.BussiClientStages?.refreshFixtures();
     if(typeof enterApp==="function")enterApp();
+    if (deskProvider && new URLSearchParams(location.search).get("canal") === "11") {
+      deskProvider.value = "meta11";
+      deskProvider.dispatchEvent(new Event("change"));
+      document.querySelector('button[data-view="inbox"]')?.click();
+    }
+
     $("nitroLoginForm").hidden=true;$("nitroVerifyForm").hidden=true;
     $("nitroWorkspace").hidden=false;$("nitroLogout").hidden=false;
     $("generateCharge").disabled=false;
