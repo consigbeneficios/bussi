@@ -1,0 +1,1 @@
+grant update (meta_id, estado) on public.bussi_atendimento_11_mensagens to service_role;

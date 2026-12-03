@@ -332,11 +332,17 @@
   let lastDeskSync91 = 0;
   function paintConnection91(state) {
     const direct = provider.value === "meta91";
+    const january = $("showJanuaryDesk");
+    january.hidden = provider.value === "meta11";
+    if (january.hidden) {
+      $("bussiDeskJanuary").hidden = true;
+      january.setAttribute("aria-expanded","false");
+    }
     soundButton91.hidden = !direct;
     bulkExport91.hidden = !direct;
     bulkStatus91.hidden = !direct;
     if (!direct) incomingNotice91.hidden = true;
-    $("deskChannelNumber91").textContent = direct ? "(91) 92012-9392" : "Novus CRM";
+    $("deskChannelNumber91").textContent = direct ? "(91) 92012-9392" : provider.value === "meta11" ? "(11) 5343-0399" : "Novus CRM";
     onlineBadge91.hidden = !direct;
     onlineBadge91.dataset.state = state;
     onlineLabel91.textContent = state === "online" ? "Online" : state === "offline" ? "Sem conexão" : "Sincronizando";
@@ -1741,7 +1747,7 @@
   });
   $("deskProfile91").hidden = provider.value !== "meta91";
   setComposer();
-  window.BussiDesk = {setDirectory(value){directory91=value;renderContacts();restoreConversation91();renderClientInfo91();},setConnection(value){api=value}, start91(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} choose(contact); startSelected91.click();},open(contact){if (isNovus()) {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
+  window.BussiDesk = {setDirectory(value){directory91=value;renderContacts();restoreConversation91();renderClientInfo91();},setConnection(value){api=value}, start91(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} choose(contact); startSelected91.click();},open(contact){if (provider.value !== "meta91") {provider.value="meta91"; provider.dispatchEvent(new Event("change"));} nav.click(); choose(contact);}};
   function refreshDesk91() {
     if (!document.hidden && pane.classList.contains("active")) {
       void loadContacts();
