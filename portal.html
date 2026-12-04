@@ -6,6 +6,8 @@
 <title>BUSSI — CRM, Campanhas e Cobranças</title>
 <script>
 if (new URLSearchParams(location.search).get("canal") === "11") {
+  document.documentElement.classList.add("bussi-v11-route");
+  document.querySelector('meta[name="viewport"]').content += ",viewport-fit=cover";
   document.title = "BUSSI-CRM · Atendimento 11";
   for (const [rel, href] of [["manifest", "bussi-v11.webmanifest"], ["apple-touch-icon", "bussi-v11-180.png"]]) {
     const link = document.createElement("link");
@@ -23,7 +25,6 @@ if (new URLSearchParams(location.search).get("canal") === "11") {
 </script>
 <style>
 .bussi-v11 .bussi-desk-identity { gap: 10px; }
-.bussi-v11 .bussi-desk-identity::before { content: ""; flex: 0 0 130px; height: 31px; background: url("bussi-v11-wordmark.png") left center / contain no-repeat; }
 .bussi-v11 .bussi-desk-identity > :is(h2, .bussi-desk-whatsapp-mark) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 </style>
 <link rel="icon" href="logo-bussi.svg" type="image/svg+xml">
@@ -193,7 +194,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261203-v11-real">
+<link rel="stylesheet" href="bussi-layout.css?v=20261203-v11-mobile">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -295,6 +296,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </section>
 
     <section class="view" id="inbox">
+      <header class="bussi-v11-header">
+        <img src="bussi-v11-wordmark.png" width="155" height="37" alt="BUSSI-CRM">
+        <span>Atendimento 11</span>
+      </header>
       <div class="section bussi-desk-section">
         <div class="sectionhead bussi-desk-toolbar">
           <div class="bussi-desk-identity">
@@ -647,8 +652,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div class="sectionhead"><div><h2>Faturas e Pix</h2><p>Selecione o cliente no CRM e emita a fatura pelo próprio BUSSI. A Nitro participa somente do recebimento Pix.</p></div></div>
         <div class="notice" style="margin-top:12px"><b>BUSSI emite e administra a fatura.</b> O número, cliente, descrição, desconto e valor são registrados no BUSSI. A Nitro somente processa o Pix quando o cliente decide pagar. O modelo visual da fatura e os links existentes foram preservados.</div>
         <div class="section" id="nitroAccess" style="margin-top:12px">
-          <div class="sectionhead"><div><h2>Acesso seguro à emissão no BUSSI</h2><p>Confirme o autenticador no primeiro acesso. Neste navegador, uma sessão financeira válida será lembrada e renovada automaticamente, sem pedir o código a cada visita.</p></div><button id="nitroLogout" class="btn ghost" type="button" hidden>Encerrar sessão de emissão</button></div>
-          <form id="nitroLoginForm" class="grid3"><div class="field"><label for="nitroEmail">E-mail administrativo</label><input id="nitroEmail" type="email" autocomplete="username" required></div><div class="field"><label for="nitroPassword">Senha</label><input id="nitroPassword" type="password" autocomplete="current-password" required></div><div class="field" style="justify-content:end"><button class="btn primary" type="submit">Entrar para emitir faturas</button></div></form>
+          <div class="sectionhead"><div><h2><span class="bussi-standard-login">Acesso seguro à emissão no BUSSI</span><span class="bussi-v11-login">Atendimento 11</span></h2><p>Confirme o autenticador no primeiro acesso. Neste navegador, uma sessão financeira válida será lembrada e renovada automaticamente, sem pedir o código a cada visita.</p></div><button id="nitroLogout" class="btn ghost" type="button" hidden>Encerrar sessão de emissão</button></div>
+          <form id="nitroLoginForm" class="grid3"><div class="field"><label for="nitroEmail">E-mail administrativo</label><input id="nitroEmail" type="email" autocomplete="username" required></div><div class="field"><label for="nitroPassword">Senha</label><input id="nitroPassword" type="password" autocomplete="current-password" required></div><div class="field" style="justify-content:end"><button class="btn primary" type="submit"><span class="bussi-standard-login">Entrar para emitir faturas</span><span class="bussi-v11-login">Entrar</span></button></div></form>
           <form id="nitroVerifyForm" class="grid2" hidden><div class="field"><label for="nitroCode">Código de 6 dígitos do autenticador</label><input id="nitroCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div><div class="field" style="justify-content:end"><button class="btn primary" type="submit">Confirmar autenticador</button></div></form>
           <p id="nitroIssueStatus" aria-live="polite" style="font-size:12px;color:#465966"></p>
           <p id="bussiCloudSyncStatus" aria-live="polite" style="font-size:12px;color:#17634d">Informações salvas neste navegador. Para ativar a nuvem, confirme sua sessão administrativa.</p>
@@ -1260,7 +1265,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
 <script src="bussi-desk.js?v=20261203-consig-11"></script>
-<script src="bussi-nitro.js?v=20261203-v11-app"></script>
+<script src="bussi-nitro.js?v=20261203-v11-mobile"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
 </html>

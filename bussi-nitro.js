@@ -135,6 +135,7 @@
   $("bussiV11Import").onclick = () => {$("bussiDeskBack").click();$("importClients11Open").click();};
   $("bussiV11Refresh").onclick = () => $("bussiDeskRefresh").click();
   $("bussiV11SignOut").onclick = () => $("nitroLogout").click();
+  const app11 = document.documentElement.classList.contains("bussi-v11-route");
   const deskProvider = $("bussiDeskProvider");
   if (deskProvider) {
     setupImport11(deskProvider);
@@ -143,7 +144,7 @@
       if (!endpoint) throw Error("Canal de atendimento inválido.");
       return api("/functions/v1/" + endpoint, body);
     });
-    deskProvider.value = "meta91";
+    deskProvider.value = app11 ? "meta11" : "meta91";
     deskProvider.dispatchEvent(new Event("change"));
   }
   window.BussiClientStages?.setFixturesLoader(() => api("/functions/v1/bussi-whatsapp",{action:"clientes_teste"}));
@@ -614,15 +615,15 @@
     if(assuranceError || assurance?.currentLevel!=="aal2")throw Error("É necessária uma verificação do autenticador para esta sessão.");
     // A validação da função SQL confirma também a condição de administrador.
     await api("/rest/v1/rpc/bussi_dashboard_faturas",{});
-    await window.BussiClientStages?.refreshFixtures();
-    if(typeof enterApp==="function")enterApp();
-    if (deskProvider && new URLSearchParams(location.search).get("canal") === "11") {
+    if (!app11) await window.BussiClientStages?.refreshFixtures();
+    if (app11 && deskProvider) {
       document.documentElement.classList.add("bussi-v11");
       $("bussiV11Nav").hidden = false;
       deskProvider.value = "meta11";
       deskProvider.dispatchEvent(new Event("change"));
       document.querySelector('button[data-view="inbox"]')?.click();
     }
+    if(typeof enterApp==="function")enterApp();
 
     $("nitroLoginForm").hidden=true;$("nitroVerifyForm").hidden=true;
     $("nitroWorkspace").hidden=false;$("nitroLogout").hidden=false;

@@ -1657,3 +1657,34 @@ html.bussi-v11, .bussi-v11 body { background: #000; color-scheme: dark; }
 }
 .bussi-v11 #bussiV11Nav button { padding: 9px 2px; border: 0; border-radius: 16px; background: transparent; color: #cce2d6; font-size: 12px; font-weight: 650; }
 .bussi-v11 #bussiV11Nav button:first-child, .bussi-v11 #bussiV11Nav button:is(:hover,:focus-visible) { background: #0a2f20; color: #6bffad; }
+
+/* Entrada e navegação próprias do aplicativo móvel. */
+.bussi-v11-header, .bussi-v11-login { display: none; }
+.bussi-v11-route .bussi-standard-login { display: none; }
+.bussi-v11-route .bussi-v11-login { display: inline; }
+.bussi-v11-route #authGate { background: #050906; color: #edf6f0; }
+.bussi-v11-route #nitroAccess {
+  width: min(100%, 380px); background: #101d16; color: #edf6f0;
+  border: 1px solid #285d45; border-radius: 20px; box-shadow: none;
+}
+.bussi-v11-route #nitroAccess::before {
+  content: ""; display: block; height: 40px; margin-bottom: 16px;
+  background: url("bussi-v11-wordmark.png") left center / auto 100% no-repeat;
+}
+.bussi-v11-route #nitroAccess .sectionhead p { color: #b7c9be; }
+.bussi-v11-route #nitroAccess .grid3 { grid-template-columns: minmax(0,1fr); }
+.bussi-v11-route #nitroAccess input { font-size: 16px; }
+.bussi-v11 #mainApp { grid-template-columns: minmax(0,1fr); }
+.bussi-v11 #inbox.active { height: 100vh; height: 100dvh; box-sizing: border-box; }
+.bussi-v11 .bussi-v11-header {
+    display: flex; flex: none; align-items: center; justify-content: space-between;
+    gap: 8px; padding: max(8px, env(safe-area-inset-top)) 14px 7px;
+    color: #a8c9b6; font-size: 12px; background: #050906;
+}
+.bussi-v11 #inbox .bussi-desk-section { display: flex; flex-direction: column; gap: 8px; }
+.bussi-v11 #inbox .bussi-desk { flex: 1; height: auto; min-height: 0; }
+.bussi-v11 #inbox .bussi-desk-conversation { background: #050906; }
+.bussi-v11 #inbox:has(.bussi-desk.has-thread) .bussi-desk-toolbar,
+.bussi-v11 #inbox:has(.bussi-desk.has-thread) #bussiV11Nav { display: none; }
+.bussi-v11 #inbox:has(.bussi-desk.has-thread) .bussi-desk-section { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+.bussi-v11 #inbox .bussi-desk-compose-row textarea { font-size: 16px; }
