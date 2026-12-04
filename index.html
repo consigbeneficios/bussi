@@ -194,7 +194,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261203-v11-mobile">
+<link rel="stylesheet" href="bussi-layout.css?v=20261203-v11-chat">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -297,6 +297,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
     <section class="view" id="inbox">
       <header class="bussi-v11-header">
+        <button type="button" class="bussi-v11-back" id="bussiV11Back" aria-label="Voltar às conversas">‹</button>
         <img src="bussi-v11-wordmark.png" width="155" height="37" alt="BUSSI-CRM">
         <span>Atendimento 11</span>
       </header>
@@ -532,7 +533,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
               <label for="bussiDeskText">Mensagem</label>
               <div class="bussi-desk-compose-row">
                 <textarea id="bussiDeskText" rows="1" maxlength="4096" placeholder="Escreva uma resposta" disabled></textarea>
-                <button class="btn primary" type="submit" id="bussiDeskSend" disabled>Enviar</button>
+                <button class="btn primary" type="submit" id="bussiDeskSend" aria-label="Enviar mensagem" disabled><span class="bussi-standard-login">Enviar</span><svg class="bussi-v11-login" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button>
               </div>
               <p id="bussiDeskStatus" role="status"></p>
             </form>
@@ -655,7 +656,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <div class="sectionhead"><div><h2><span class="bussi-standard-login">Acesso seguro à emissão no BUSSI</span><span class="bussi-v11-login">Atendimento 11</span></h2><p>Confirme o autenticador no primeiro acesso. Neste navegador, uma sessão financeira válida será lembrada e renovada automaticamente, sem pedir o código a cada visita.</p></div><button id="nitroLogout" class="btn ghost" type="button" hidden>Encerrar sessão de emissão</button></div>
           <form id="nitroLoginForm" class="grid3"><div class="field"><label for="nitroEmail">E-mail administrativo</label><input id="nitroEmail" type="email" autocomplete="username" required></div><div class="field"><label for="nitroPassword">Senha</label><input id="nitroPassword" type="password" autocomplete="current-password" required></div><div class="field" style="justify-content:end"><button class="btn primary" type="submit"><span class="bussi-standard-login">Entrar para emitir faturas</span><span class="bussi-v11-login">Entrar</span></button></div></form>
           <form id="nitroVerifyForm" class="grid2" hidden><div class="field"><label for="nitroCode">Código de 6 dígitos do autenticador</label><input id="nitroCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div><div class="field" style="justify-content:end"><button class="btn primary" type="submit">Confirmar autenticador</button></div></form>
-          <p id="nitroIssueStatus" aria-live="polite" style="font-size:12px;color:#465966"></p>
+          <button id="bussiV11RetrySession" class="btn ghost" type="button" hidden>Tentar reconectar</button><p id="nitroIssueStatus" aria-live="polite" style="font-size:12px;color:#465966"></p>
           <p id="bussiCloudSyncStatus" aria-live="polite" style="font-size:12px;color:#17634d">Informações salvas neste navegador. Para ativar a nuvem, confirme sua sessão administrativa.</p>
         </div>
         <div id="nitroWorkspace" hidden>
@@ -1265,7 +1266,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
 <script src="bussi-desk.js?v=20261203-consig-11"></script>
-<script src="bussi-nitro.js?v=20261203-v11-mobile"></script>
+<script src="bussi-nitro.js?v=20261203-v11-chat"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
 </html>

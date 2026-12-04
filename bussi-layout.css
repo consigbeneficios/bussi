@@ -1688,3 +1688,44 @@ html.bussi-v11, .bussi-v11 body { background: #000; color-scheme: dark; }
 .bussi-v11 #inbox:has(.bussi-desk.has-thread) #bussiV11Nav { display: none; }
 .bussi-v11 #inbox:has(.bussi-desk.has-thread) .bussi-desk-section { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 .bussi-v11 #inbox .bussi-desk-compose-row textarea { font-size: 16px; }
+
+/* Chat do BUSSI-CRM Mobile V11. */
+.bussi-v11-route :is(input,select,textarea,[contenteditable="true"]) { font-size: max(16px, 1em) !important; }
+.bussi-v11 #inbox .bussi-v11-header { justify-content: flex-start; gap: 10px; }
+.bussi-v11 .bussi-v11-header span { margin-inline-start: auto; }
+.bussi-v11-back { display: none; }
+.bussi-v11 #inbox:has(.has-thread) .bussi-v11-back {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border: 1px solid #39724f; border-radius: 50%; background: #0d1c14;
+  color: #f7f7f7; font-size: 26px; line-height: 1;
+}
+.bussi-v11 #inbox .bussi-desk.has-thread #bussiDeskBack { display: none; }
+.bussi-v11 #inbox .bussi-desk-contact {
+  gap: 8px; align-items: center; padding: 8px;
+  background: linear-gradient(145deg,#06150d,#010503 70%);
+  border-color: #209c68; border-radius: 13px;
+}
+.bussi-v11 #inbox .bussi-desk-contact .bussi-desk-avatar { width: 46px; height: 46px; }
+.bussi-v11 #inbox .bussi-desk-history { background: #000; padding: 8px 0; }
+.bussi-v11 #inbox .bussi-desk-bubble {
+  max-width: 87%; padding: 9px 10px; border-radius: 13px;
+  font-size: 14px; line-height: 1.42; color: #f7f7f7; border: 1px solid #444;
+}
+.bussi-v11 #inbox .bussi-desk-bubble:not(.outbound) { background: #262927; }
+.bussi-v11 #inbox .bussi-desk-bubble.outbound {
+  background: linear-gradient(140deg,#0a3722,#031109); border-color: #16964b;
+}
+.bussi-v11 #inbox .bussi-desk-bubble small { color: #a2ddc2; }
+.bussi-v11 #inbox .bussi-desk-template-actions { display: grid; gap: 5px; padding: 0; }
+.bussi-v11 #inbox .bussi-desk-template-actions li {
+  padding: 6px; margin: 0; border: 1px solid #39724f;
+  border-radius: 7px; background: #0d1c14; color: #f7f7f7;
+}
+.bussi-v11 #inbox .bussi-desk-composer { padding: 6px 0 0; background: #000; }
+.bussi-v11 #inbox .bussi-desk-composer > label { position: absolute; clip-path: inset(50%); }
+.bussi-v11 #inbox .bussi-desk-compose-row textarea { min-height: 44px; border-radius: 25px; }
+.bussi-v11 #inbox #bussiDeskSend {
+  display: grid; place-items: center; inline-size: 44px; block-size: 44px;
+  min-inline-size: 44px; padding: 0; border-radius: 50%; background: #00fa88;
+  color: #06130b; border: 0;
+}

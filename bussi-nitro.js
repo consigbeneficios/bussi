@@ -136,6 +136,7 @@
   $("bussiV11Refresh").onclick = () => $("bussiDeskRefresh").click();
   $("bussiV11SignOut").onclick = () => $("nitroLogout").click();
   const app11 = document.documentElement.classList.contains("bussi-v11-route");
+  $("bussiV11Back").onclick = () => $("bussiDeskBack").click();
   const deskProvider = $("bussiDeskProvider");
   if (deskProvider) {
     setupImport11(deskProvider);
@@ -610,9 +611,11 @@
   }
   async function openVerifiedWorkspace(remembered=false){
     const {data:{user},error:userError}=await auth.auth.getUser();
-    if(userError||!user)throw Error("Sessão inválida. Entre novamente.");
+    if(userError)throw userError;
+    if(!user)throw Object.assign(Error("Sessão inválida. Entre novamente."), {status:401});
     const {data:assurance,error:assuranceError}=await auth.auth.mfa.getAuthenticatorAssuranceLevel();
-    if(assuranceError || assurance?.currentLevel!=="aal2")throw Error("É necessária uma verificação do autenticador para esta sessão.");
+    if(assuranceError)throw assuranceError;
+    if(assurance?.currentLevel!=="aal2")throw Object.assign(Error("É necessária uma verificação do autenticador para esta sessão."), {status:401});
     // A validação da função SQL confirma também a condição de administrador.
     await api("/rest/v1/rpc/bussi_dashboard_faturas",{});
     if (!app11) await window.BussiClientStages?.refreshFixtures();
@@ -669,15 +672,37 @@
   }));
   window.addEventListener("bussi:logout",()=>void auth.auth.signOut({scope:"local"}).finally(()=>{stopCloudSync();showLogin();}));
   // Uma nova visita recupera a sessão AAL2 existente; não substitui MFA por uma flag local.
+  const retrySession = $("bussiV11RetrySession");
+  let restoringSession = false;
   async function restoreVerifiedSession(){
+    if (restoringSession) return;
+    restoringSession = true;
+    if (app11) {
+      $("nitroLoginForm").hidden = true;
+      retrySession.hidden = true;
+      status("Recuperando sua sessão…");
+    }
     try{
-      const {data:{session}}=await auth.auth.getSession();
-      if(!session){showLogin();return;}
+      const {data:{session},error}=await auth.auth.getSession();
+      if(error)throw error;
+      if(!session){showLogin();if(app11)status("");return;}
       await openVerifiedWorkspace(true);
     }catch(error){
+      if (app11 && ![401,403].includes(error?.status) &&
+          !["session_not_found","refresh_token_not_found","refresh_token_already_used"].includes(error?.code)) {
+        retrySession.hidden = false;
+        status("Sua sessão ainda está salva. Tente reconectar.");
+        return;
+      }
       showLogin();
-      status("Sua sessão anterior não pode ser reutilizada. Faça login e confirme o autenticador.");
+      status("Entre novamente e confirme o autenticador para reativar a sessão.");
+    }finally{
+      restoringSession = false;
     }
+  }
+  if (app11) {
+    retrySession.onclick = () => void restoreVerifiedSession();
+    window.addEventListener("online", () => { if (!retrySession.hidden) void restoreVerifiedSession(); });
   }
 
   // Sincronização do CRM: snapshots versionados protegidos por RLS e AAL2.
