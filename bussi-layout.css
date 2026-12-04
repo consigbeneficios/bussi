@@ -1620,3 +1620,40 @@ body { background: var(--bg); color: var(--ink); }
 #inbox .bussi-desk-list,
 #inbox .bussi-desk-threads { background: #1e2227; }
 #inbox .bussi-desk-threads { scrollbar-color: #737c85 #1e2227; }
+
+/* Atendimento conectado no formato mobile do V11. */
+html.bussi-v11, .bussi-v11 body { background: #000; color-scheme: dark; }
+.bussi-v11 .app { display: block; }
+.bussi-v11 .app > .side, .bussi-v11 .main > .top { display: none; }
+.bussi-v11 .content:has(#inbox.active) { width: min(440px, 100%); margin-inline: auto; padding: 0; }
+.bussi-v11 #inbox.active {
+  display: flex; flex-direction: column; height: 100dvh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --desk-surface: #06130c; --desk-control: #0a1f15; --desk-control-line: #269b65;
+  --desk-control-ink: #f2f7f4; --desk-muted: #b6c4bc;
+}
+.bussi-v11 #inbox .bussi-desk-section { height: auto; min-height: 0; flex: 1; margin: 0; border: 0; padding: 9px 10px; background: #000; }
+.bussi-v11 #inbox .bussi-desk-toolbar { display: block; padding: 9px; border: 1px solid #269b65; border-radius: 16px; background: radial-gradient(ellipse at top left,#09291a,#020604 75%); }
+.bussi-v11 #inbox .bussi-desk-identity { justify-content: flex-start; }
+.bussi-v11 #inbox .bussi-desk-header-actions, .bussi-v11 #inbox .bussi-desk-shortcuts { display: none; }
+.bussi-v11 #inbox .bussi-desk { grid-template-columns: minmax(0,1fr); border: 0; background: #000; }
+.bussi-v11 #inbox .bussi-desk:not(.has-thread) .bussi-desk-conversation,
+.bussi-v11 #inbox .bussi-desk.has-thread .bussi-desk-list { display: none; }
+.bussi-v11 #inbox .bussi-desk.has-thread #bussiDeskBack { display: inline-flex; }
+.bussi-v11 #inbox .bussi-desk-list, .bussi-v11 #inbox .bussi-desk-threads { background: #000; }
+.bussi-v11 #inbox #bussiDeskSearch { min-height: 37px; border-radius: 24px; background: #07150d; border-color: #3b7961; }
+.bussi-v11 #inbox .bussi-desk-thread { min-height: 62px; padding-block: 7px; border: 1px solid #29332f; border-radius: 16px; background: linear-gradient(115deg,#101613,#030504 72%); }
+.bussi-v11 #inbox .bussi-desk-thread-name strong { font-size: 15px; }
+.bussi-v11 #inbox .bussi-desk-contact { border: 1px solid #269b65; border-radius: 15px; background: #07160f; }
+.bussi-v11 #inbox .bussi-desk-history { background: #020604; }
+.bussi-v11 #inbox .bussi-desk-bubble:not(.outbound) { background: #111a15; }
+.bussi-v11 #inbox .bussi-desk-bubble.outbound { background: #0a3927; }
+.bussi-v11 #inbox .bussi-desk-compose-row textarea { background: #091810; border-radius: 22px; }
+.bussi-v11 #inbox #bussiDeskSend:not(:disabled) { background: #00e580; color: #06130c; border-color: #00e580; }
+.bussi-v11 #bussiV11Nav:not([hidden]) {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; flex: none;
+  margin: 0 9px max(8px,env(safe-area-inset-bottom)); padding: 5px;
+  border: 1px solid #21724f; border-radius: 23px; background: #06130c;
+}
+.bussi-v11 #bussiV11Nav button { padding: 9px 2px; border: 0; border-radius: 16px; background: transparent; color: #cce2d6; font-size: 12px; font-weight: 650; }
+.bussi-v11 #bussiV11Nav button:first-child, .bussi-v11 #bussiV11Nav button:is(:hover,:focus-visible) { background: #0a2f20; color: #6bffad; }

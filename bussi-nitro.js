@@ -128,6 +128,13 @@
     };
   }
 
+  $("bussiV11Conversations").onclick = () => {
+    if (!$("importClients11Panel").hidden) $("importClients11Open").click();
+    $("bussiDeskBack").click();
+  };
+  $("bussiV11Import").onclick = () => {$("bussiDeskBack").click();$("importClients11Open").click();};
+  $("bussiV11Refresh").onclick = () => $("bussiDeskRefresh").click();
+  $("bussiV11SignOut").onclick = () => $("nitroLogout").click();
   const deskProvider = $("bussiDeskProvider");
   if (deskProvider) {
     setupImport11(deskProvider);
@@ -593,7 +600,7 @@
     fillCampaignRecipients();
     void loadWhatsAppFlow();
   });
-  function showLogin(){jwt=null;factor=null;$("nitroLoginForm").hidden=false;$("nitroVerifyForm").hidden=true;$("nitroWorkspace").hidden=true;$("nitroLogout").hidden=true;$("generateCharge").disabled=true;$("printInvoice").disabled=true;resetRequest();if(typeof showAuth==="function")showAuth();}
+  function showLogin(){document.documentElement.classList.remove("bussi-v11");$("bussiV11Nav").hidden=true;jwt=null;factor=null;$("nitroLoginForm").hidden=false;$("nitroVerifyForm").hidden=true;$("nitroWorkspace").hidden=true;$("nitroLogout").hidden=true;$("generateCharge").disabled=true;$("printInvoice").disabled=true;resetRequest();if(typeof showAuth==="function")showAuth();}
   async function handle(action){
     if(busy)return;
     busy=true;
@@ -610,6 +617,8 @@
     await window.BussiClientStages?.refreshFixtures();
     if(typeof enterApp==="function")enterApp();
     if (deskProvider && new URLSearchParams(location.search).get("canal") === "11") {
+      document.documentElement.classList.add("bussi-v11");
+      $("bussiV11Nav").hidden = false;
       deskProvider.value = "meta11";
       deskProvider.dispatchEvent(new Event("change"));
       document.querySelector('button[data-view="inbox"]')?.click();

@@ -171,7 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261201-chat-grafite">
+<link rel="stylesheet" href="bussi-layout.css?v=20261203-v11-real">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -512,6 +512,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
           </section>
         </div>
       </div>
+      <nav id="bussiV11Nav" aria-label="Atendimento" hidden>
+        <button type="button" id="bussiV11Conversations">Conversas</button>
+        <button type="button" id="bussiV11Import">Importar</button>
+        <button type="button" id="bussiV11Refresh">Atualizar</button>
+        <button type="button" id="bussiV11SignOut">Sair</button>
+      </nav>
     </section>
 
     <section class="view" id="campaigns">
@@ -1232,7 +1238,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
 <script src="bussi-desk.js?v=20261203-consig-11"></script>
-<script src="bussi-nitro.js?v=20261203-atendimento-mobile-11"></script>
+<script src="bussi-nitro.js?v=20261203-v11-real"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
 </html>
