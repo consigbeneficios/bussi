@@ -629,6 +629,10 @@
     $("generateCharge").disabled=false;
     status(remembered?"Sessão reconhecida neste navegador. Autenticador não solicitado novamente.":"Acesso BUSSI confirmado. Sessão lembrada neste navegador.");
     try{await startCloudSync();}catch(err){syncStatus("Nuvem indisponível: alterações continuam salvas neste navegador.",true);}
+    if (document.documentElement.classList.contains("bussi-v11")) {
+      void handle(async () => { fillCampaignRecipients(); await history(); await summary(); });
+      return;
+    }
     fillCampaignRecipients();
     await history();await summary();
   }

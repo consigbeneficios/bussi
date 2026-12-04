@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUSSI — CRM, Campanhas e Cobranças</title>
+<script>
+if (new URLSearchParams(location.search).get("canal") === "11") {
+  document.title = "BUSSI-CRM · Atendimento 11";
+  for (const [rel, href] of [["manifest", "bussi-v11.webmanifest"], ["apple-touch-icon", "bussi-v11-180.png"]]) {
+    const link = document.createElement("link");
+    link.rel = rel;
+    link.href = href;
+    document.head.append(link);
+  }
+  for (const [name, content] of [["apple-mobile-web-app-capable", "yes"], ["apple-mobile-web-app-title", "BUSSI-CRM 11"], ["theme-color", "#000000"]]) {
+    const meta = document.createElement("meta");
+    meta.name = name;
+    meta.content = content;
+    document.head.append(meta);
+  }
+}
+</script>
+<style>
+.bussi-v11 .bussi-desk-identity { gap: 10px; }
+.bussi-v11 .bussi-desk-identity::before { content: ""; flex: 0 0 130px; height: 31px; background: url("bussi-v11-wordmark.png") left center / contain no-repeat; }
+.bussi-v11 .bussi-desk-identity > :is(h2, .bussi-desk-whatsapp-mark) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+</style>
 <link rel="icon" href="logo-bussi.svg" type="image/svg+xml">
 <meta name="description" content="BUSSI — plataforma digital de CRM, campanhas, comunicação, faturas e cobranças.">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -1238,7 +1260,7 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
 <script src="bussi-desk.js?v=20261203-consig-11"></script>
-<script src="bussi-nitro.js?v=20261203-v11-real"></script>
+<script src="bussi-nitro.js?v=20261203-v11-app"></script>
 <script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
 </html>
