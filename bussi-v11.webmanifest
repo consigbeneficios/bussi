@@ -2,7 +2,7 @@
   "id": "./?canal=11",
   "name": "BUSSI-CRM · Atendimento 11",
   "short_name": "BUSSI-CRM 11",
-  "start_url": "./?canal=11",
+  "start_url": "./crm-11.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#000000",

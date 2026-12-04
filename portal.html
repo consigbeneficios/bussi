@@ -6,6 +6,7 @@
 <title>BUSSI — CRM, Campanhas e Cobranças</title>
 <script>
 if (new URLSearchParams(location.search).get("canal") === "11") {
+  location.replace(new URL("crm-11.html", location.href));
   document.documentElement.classList.add("bussi-v11-route");
   document.querySelector('meta[name="viewport"]').content += ",viewport-fit=cover";
   document.title = "BUSSI-CRM · Atendimento 11";
