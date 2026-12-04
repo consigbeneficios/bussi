@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUSSI — CRM, Campanhas e Cobranças</title>
+<script>
+if (new URLSearchParams(location.search).get("canal") === "11") {
+  document.title = "BUSSI-CRM · Atendimento 11";
+  for (const [rel, href] of [["manifest", "bussi-v11.webmanifest"], ["apple-touch-icon", "bussi-v11-180.png"]]) {
+    const link = document.createElement("link");
+    link.rel = rel;
+    link.href = href;
+    document.head.append(link);
+  }
+  for (const [name, content] of [["apple-mobile-web-app-capable", "yes"], ["apple-mobile-web-app-title", "BUSSI-CRM 11"], ["theme-color", "#000000"]]) {
+    const meta = document.createElement("meta");
+    meta.name = name;
+    meta.content = content;
+    document.head.append(meta);
+  }
+}
+</script>
+<style>
+.bussi-v11 .bussi-desk-identity { gap: 10px; }
+.bussi-v11 .bussi-desk-identity::before { content: ""; flex: 0 0 130px; height: 31px; background: url("bussi-v11-wordmark.png") left center / contain no-repeat; }
+.bussi-v11 .bussi-desk-identity > :is(h2, .bussi-desk-whatsapp-mark) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+</style>
 <link rel="icon" href="logo-bussi.svg" type="image/svg+xml">
 <meta name="description" content="BUSSI — plataforma digital de CRM, campanhas, comunicação, faturas e cobranças.">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -171,7 +193,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #dashboardEventRows td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 </style>
-<link rel="stylesheet" href="bussi-layout.css?v=20261124-novus-consulta">
+<link rel="stylesheet" href="bussi-layout.css?v=20261203-v11-real">
 </head>
 <body>
 <div class="authgate" id="authGate"><div class="authcard"><div class="authbrand"><b>CONSIG BENEFÍCIOS</b></div><h2>Acesso seguro</h2><p>Autenticando administrador...</p></div></div>
@@ -182,7 +204,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <button class="active" data-view="dashboard">Visão geral</button>
     <button data-view="crm">CRM / Clientes</button>
     <button data-view="inbox">Atendimento</button>
-    <button data-view="campaigns">Campanhas</button>
+    <button data-view="campaigns" hidden>Campanhas</button>
     <button data-view="charges">Faturas e Pix</button>
     <button data-view="integrations">Integrações</button>
     <button data-view="settings">Configurações</button>
@@ -275,46 +297,236 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <section class="view" id="inbox">
       <div class="section bussi-desk-section">
         <div class="sectionhead bussi-desk-toolbar">
-          <div><h2>Atendimento WhatsApp</h2><p>Consulte as conversas do Novus e abra o atendimento para responder.</p></div>
+          <div class="bussi-desk-identity">
+            <svg class="bussi-desk-whatsapp-mark" viewBox="0 0 24 24" width="23" height="23" role="img" aria-label="WhatsApp"><rect width="24" height="24" rx="3" fill="#28a414"/><path d="M4.1 20l1.1-4A8.3 8.3 0 1 1 9 19.3L4.1 20Z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 7.4c.4-.3.9-.1 1.1.3l.9 1.9c.2.4.1.7-.2.9l-.6.7c.8 1.5 2 2.6 3.4 3.3l.7-.7c.3-.3.6-.3.9-.2l2 .9c.4.2.5.6.3 1-.4 1.1-1.1 1.6-2.2 1.5-3.7-.5-7.1-3.5-7.7-7.3-.1-.9.5-1.8 1.4-2.3Z" fill="#fff"/></svg>
+            <h2>CRM - BUSSI</h2>
+            <div class="bussi-desk-channel-status">
+              <span id="deskChannelNumber91">(91) 92012-9392</span>
+              <span id="deskIncomingNotice91" class="bussi-desk-incoming-notice" role="status" hidden>Nova mensagem recebida</span>
+              <span id="deskOnline91" class="bussi-desk-online" data-state="pending" role="status"><span></span><span id="deskOnlineLabel91">Sincronizando</span></span>
+            </div>
+          </div>
+          <div class="bussi-desk-header-actions" aria-label="Ações do atendimento">
+              <details id="deskBulkExport91" class="bussi-desk-export-menu" hidden>
+                <summary class="btn ghost">Exportar conversas <span aria-hidden="true">⌄</span></summary>
+                <div role="group" aria-label="Tipo de exportação">
+                  <button type="button" class="btn ghost" data-export-type91="todas">Todas</button>
+                  <button type="button" class="btn ghost" data-export-type91="mensagem_enviada">Enviadas</button>
+                  <button type="button" class="btn ghost" data-export-type91="respondeu">Responderam</button>
+                  <button type="button" class="btn ghost" data-export-type91="encerrado">Finalizadas</button>
+                  <button type="button" class="btn ghost" data-export-type91="mensagem_com_erro">Com erros</button>
+                </div>
+              </details>
+              <span id="deskBulkExportStatus91" role="status"></span>
+              <details class="bussi-desk-channel-menu">
+                <summary title="Trocar canal">Canal <span aria-hidden="true">⌄</span></summary>
+                <div class="bussi-desk-channel-options" role="group" aria-label="Canais disponíveis"><button type="button" data-desk-channel="meta91">WhatsApp · (91) 92012-9392</button><button type="button" data-desk-channel="meta11">WhatsApp · (11) 5343-0399</button><button type="button" data-desk-channel="novus">Novus CRM</button></div>
+                <select hidden id="bussiDeskProvider" aria-label="Canal das conversas" class="bussi-desk-select">
+                <option value="meta91">WhatsApp · (91) 92012-9392</option>
+                <option value="meta11">WhatsApp · (11) 5343-0399</option>
+                <option value="novus">Novus CRM</option>
+                </select>
+              </details>
+              <button id="deskNotifySound91" type="button" class="btn ghost" aria-pressed="true">Som ligado</button>
+          </div>
           <div class="toolbar bussi-desk-shortcuts" aria-label="Atalhos do Bussi">
             <button class="btn ghost" type="button" data-desk-view="crm">Clientes</button>
-            <button class="btn ghost" type="button" data-desk-view="campaigns">Campanhas</button>
+            <button class="btn ghost" type="button" data-desk-view="campaigns" hidden>Campanhas</button>
+            <button class="btn ghost" type="button" id="importClients11Open" aria-controls="importClients11Panel" aria-expanded="false" hidden>Importar clientes do 11</button>
+            <button class="btn ghost" type="button" id="showJanuaryDesk" aria-controls="bussiDeskJanuary" aria-expanded="false">Oferta de janeiro</button>
             <button class="btn ghost" type="button" data-desk-view="charges">Faturas e Pix</button>
             <button class="btn ghost" type="button" id="bussiDeskRefresh">Atualizar</button>
             <a class="btn primary" id="bussiDeskOpenNovus" href="https://app.novuscrm.com.br/chat" target="_blank" rel="noopener noreferrer">Abrir atendimento no Novus</a>
           </div>
         </div>
+          <section id="importClients11Panel" class="bussi-desk-january" aria-labelledby="importClients11Title" hidden>
+            <h3 id="importClients11Title">Importar clientes do 11</h3>
+            <p>Use a planilha do CRM com nome, contrato, telefone, CPF/CNPJ, e-mail e valor original. Até 200 clientes por arquivo.</p>
+            <div class="toolbar">
+              <input type="file" id="importClients11File" aria-label="Planilha de clientes do 11" accept=".xlsx,.xls,.csv">
+              <button type="button" class="btn primary" id="importClients11Save" disabled>Salvar clientes no canal 11</button>
+            </div>
+            <p id="importClients11Status" role="status" aria-live="polite"></p>
+          </section>
+          <section id="bussiDeskJanuary" class="bussi-desk-january" aria-labelledby="bussiJanuaryTitle" hidden>
+            <div class="sectionhead">
+              <div><h3 id="bussiJanuaryTitle">Oferta de janeiro</h3><p>(91) 92012-9392 · 50% de desconto</p></div>
+              <button class="btn ghost" id="openJanuaryDesk" type="button">Voltar às conversas</button>
+            </div>
+            <div class="toolbar">
+              <div class="field"><label for="januaryFilter">Filtro</label><select id="januaryFilter"><option value="all">Todos</option><option value="calls">Ligações</option><option value="other">Fora de Ligações</option></select></div>
+              <div class="field"><label for="januaryRecipient">Adicionar contrato ao lote</label><select id="januaryRecipient"><option value="">Selecione um contrato</option></select></div>
+            </div>
+            <p id="januarySelectionCount" role="status">0 de 5 selecionados</p>
+            <ul id="januarySelection" aria-label="Contratos selecionados"></ul>
+            <div class="toolbar">
+              <button class="btn ghost" id="januaryMoveToCalls" type="button" disabled>Mover para Ligações</button>
+              <button class="btn ghost" id="januaryRemoveFromCalls" type="button" disabled>Retirar de Ligações</button>
+            </div>
+            <div class="toolbar">
+              <button class="btn ghost" id="checkJanuaryModels" type="button">Verificar modelos</button>
+              <button class="btn primary" id="sendJanuaryOffer" type="button" disabled>Enviar oferta de janeiro</button>
+              <button class="btn ghost" id="refreshJanuaryFlow" type="button">Atualizar acompanhamento</button>
+            </div>
+            <p id="januaryStatus" role="status" aria-live="polite"></p>
+            <div class="tablewrap"><table class="table">
+              <caption>Acompanhamento das últimas 50 ofertas de janeiro</caption>
+              <thead><tr><th>Cliente</th><th>Oferta</th><th>Confirmação</th><th>Fatura</th><th>Atendimento</th></tr></thead>
+              <tbody id="januaryRows"></tbody>
+            </table></div>
+          </section>
         <div class="bussi-desk">
           <aside class="bussi-desk-list">
-            <div class="bussi-desk-list-header">
-              <h3 class="bussi-desk-list-heading">Conversas</h3>
-              <select id="bussiDeskProvider" aria-label="Origem das conversas">
-                <option value="novus">Novus CRM</option>
-                <option value="meta">Meta direta</option>
-              </select>
-            </div>
+            <details id="deskProfile91" class="bussi-desk-sidebar-menu">
+              <summary><img id="deskBusinessPhoto91" src="logo-bussi.svg" width="30" height="30" alt="" referrerpolicy="no-referrer"><span class="bussi-desk-profile-brand">Consig Benefícios <span class="bussi-desk-profile-dot" aria-hidden="true"></span></span> <span id="deskProfileName91"></span></summary>
+              <div class="bussi-desk-business-profile">
+                <strong id="deskBusinessName91">Perfil comercial do WhatsApp</strong>
+                <p id="deskBusinessDetails91"></p>
+                <button id="deskSyncBusiness91" class="btn ghost" type="button">Sincronizar com WhatsApp</button>
+                <p id="deskBusinessStatus91" role="status"></p>
+              </div>
+              <form id="deskProfileForm91">
+                <label>Status do perfil no BUSSI <input id="deskProfileAbout91" maxlength="139" autocomplete="off"></label>
+                <label>Foto do perfil no BUSSI <input id="deskProfileFile91" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                <label>Nome no Atendimento <input id="deskProfileInput91" maxlength="80" autocomplete="off"></label>
+                <label>Assinatura para respostas <input id="deskSignature91" maxlength="160" autocomplete="off"></label>
+                <button class="btn ghost" type="submit">Salvar perfil</button>
+                <p id="deskProfileStatus91" role="status"></p>
+              </form>
+            </details>
             <label class="bussi-desk-search-label" for="bussiDeskSearch">Buscar conversa</label>
             <input id="bussiDeskSearch" type="search" placeholder="Nome ou telefone">
+            <div class="bussi-desk-sidebar-menu" id="deskDirectory91" hidden>
+              <div class="bussi-desk-actionbar" role="group" aria-label="Modo da lista do 91">
+                <button class="btn ghost" id="deskModeChats91" type="button" aria-pressed="false" hidden>Conversas</button>
+                <button class="btn ghost" id="deskModeContacts91" type="button" aria-pressed="false">Contatos</button>
+              </div>
+              <details id="deskFoldersMenu91" class="bussi-desk-filter-menu"><summary id="deskFoldersToggle91">Pastas · Ativas</summary>
+              <div id="deskFoldersButtons91" class="bussi-desk-segments" role="group" aria-label="Pastas de conversas">
+                <button type="button" data-desk-folder="ativa" aria-pressed="true">Ativas</button>
+                <button type="button" data-desk-folder="arquivar" aria-pressed="false">Arquivadas</button>
+                <button type="button" data-desk-folder="encerrada" aria-pressed="false" hidden>Encerradas</button>
+                <button type="button" data-desk-folder="lixeira" aria-pressed="false">Lixeira</button>
+              </div>
+              </details>
+              <select id="deskChatFolder91" aria-label="Pasta de conversas" hidden>
+                <option value="ativa" selected>Conversas ativas</option><option value="todos">Todos os contratos</option>
+                <option value="arquivar">Arquivadas</option>
+                <option value="encerrada">Encerradas</option>
+                <option value="lixeira">Lixeira</option>
+              </select>
+              <details id="deskFilterMenu91" class="bussi-desk-filter-menu" hidden>
+              <summary id="deskFilterToggle91">Filtrar</summary>
+              <div id="deskContactFilters91" class="bussi-desk-filterbar" role="group" aria-label="Filtrar por etiqueta" hidden>
+                <button type="button" data-desk-filter="pronto" aria-pressed="false" title="Contratos prontos para disparar"><span></span>Contratos prontos para disparar</button>
+                <button type="button" data-desk-filter="enviado" aria-pressed="false"><span></span>Enviado</button>
+                <button type="button" data-desk-filter="encerrado" aria-pressed="false"><span></span>Encerrado</button>
+                <button type="button" data-desk-filter="fechado" aria-pressed="false"><span></span>Contrato fechado</button>
+                <button type="button" data-desk-filter="em_andamento" aria-pressed="false"><span></span>Conversas em andamento</button>
+                <button type="button" data-desk-filter="mensagem_entregue" aria-pressed="false"><span></span>Mensagem entregue</button>
+                <button type="button" data-desk-filter="mensagem_com_erro" aria-pressed="false"><span></span>Com erro</button>
+                <button type="button" data-desk-filter="mensagem_visualizada" aria-pressed="false"><span></span>Visualizadas</button>
+                <button type="button" data-desk-filter="visualizada_sem_resposta" aria-pressed="false"><span></span>Visualizadas sem resposta</button>
+                <button type="button" data-desk-filter="sem_visualizacao_meta" aria-pressed="false"><span></span>Não lidas pela Meta</button>
+                <button type="button" data-desk-filter="ligacoes" aria-pressed="false"><span></span>Ligações</button>
+              </div>
+              </details>
+            </div>
             <div id="bussiDeskThreads" class="bussi-desk-threads" aria-label="Conversas"></div>
             <p id="bussiDeskListStatus" role="status"></p>
-            <button class="btn ghost" type="button" id="bussiDeskMore" hidden>Mais conversas</button>
           </aside>
           <section class="bussi-desk-conversation" aria-labelledby="bussiDeskContact">
             <div class="bussi-desk-contact">
               <button class="btn ghost" type="button" id="bussiDeskBack" aria-label="Voltar às conversas">‹</button>
-              <img src="logo-bussi.svg" width="36" height="36" alt="">
+              <span id="deskContactAvatar91" class="bussi-desk-avatar" aria-hidden="true">•</span>
               <div><h3 id="bussiDeskContact">Selecione uma conversa</h3><p id="bussiDeskPhone"></p></div>
               <span id="bussiDeskWindow"></span>
+              <div id="deskClientInfo91" class="bussi-desk-client-info" hidden>
+                <div class="bussi-desk-contact-summary"><p id="deskClientInvoice91"></p><p id="deskClientOffer91"></p><p id="deskClientData91"></p></div>
+                <div class="bussi-desk-contact-actions" role="group" aria-label="Ações do contato">
+                <button id="deskStartSelected91" class="btn primary" type="button" hidden>Iniciar atendimento</button>
+                <button id="deskManualInvoice91" class="btn primary" type="button" hidden>Gerar fatura manual</button>
+                <button id="deskPrepareOffer91" class="btn primary" type="button" aria-controls="deskDirectOffer91" aria-expanded="false" hidden>Preparar oferta</button>
+                <button id="deskConfirmDirect91" class="btn ghost" type="button" aria-controls="deskConfirmPreview91" aria-expanded="false" hidden>Conferir dados</button>
+                <details class="bussi-desk-manage"><summary>Mais ações <span aria-hidden="true">⌄</span></summary><div class="bussi-desk-manage-menu">
+                <button id="deskContract91" class="btn ghost" type="button" aria-pressed="false" hidden>Marcar contrato fechado</button>
+                <button id="deskCloseSelected91" class="btn ghost" type="button" hidden>Encerrar atendimento</button>
+                <button id="deskExportConversation91" class="btn ghost" type="button" hidden>Exportar conversa</button>
+                <button id="deskActivityToggle91" class="btn ghost" type="button" aria-controls="deskActivity91" aria-expanded="false" hidden>Atividade</button>
+                <button id="deskUseSignature91" class="btn ghost" type="button" hidden>Inserir assinatura</button>
+                <input id="deskClientPhotoFile91" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <button id="deskClientPhoto91" class="btn ghost" type="button" hidden>Alterar foto do contato</button>
+                <button id="deskArchive91" class="btn ghost" type="button" hidden>Arquivar conversa</button>
+                <button id="deskTrash91" class="btn ghost" type="button" hidden>Mover para a lixeira</button>
+                <button id="deskRestore91" class="btn ghost" type="button" hidden>Restaurar conversa</button>
+                </div></details>
+                </div>
+                <div id="deskDirectOffer91" class="bussi-desk-direct-offer" hidden>
+                  <p id="deskDirectOfferSummary91"></p>
+                  <p id="deskDirectOfferStatus91" role="status"></p>
+                  <button id="deskDirectOfferSend91" class="btn primary" type="button">Enviar oferta de janeiro</button>
+                  <button id="deskDirectOfferCancel91" class="btn ghost" type="button">Cancelar</button>
+                </div>
+                <div id="deskConfirmPreview91" class="bussi-desk-confirm-preview" hidden>
+                  <p id="deskConfirmText91" role="status"></p>
+                </div>
+                <ol id="deskActivity91" class="bussi-desk-activity" aria-label="Atividade da oferta" hidden></ol>
+                <div id="deskManualResult91" class="bussi-desk-invoice-result" hidden>
+                  <input id="deskManualUrl91" type="url" readonly aria-label="Link da fatura gerada">
+                  <button id="deskCopyInvoice91" class="btn ghost" type="button">Copiar link</button>
+                  <p id="deskManualStatus91" role="status"></p>
+                </div>
+              </div>
             </div>
             <div class="bussi-desk-history">
               <button class="btn ghost" type="button" id="bussiDeskOlder" hidden>Mensagens anteriores</button>
               <div class="bussi-desk-empty-wrap"><p id="bussiDeskEmpty">Escolha um contato na lista para ler e responder.</p></div>
               <div id="bussiDeskMessages" role="log" aria-label="Mensagens da conversa" aria-live="polite"></div>
             </div>
+            <div id="bussiDeskTools91" class="bussi-desk-actions" hidden>
+              <div class="bussi-desk-actionbar" role="group" aria-label="Ferramentas do WhatsApp">
+                <button type="button" class="btn ghost" aria-expanded="false" aria-controls="deskEmojiPanel91" hidden>Emojis</button>
+                <button type="button" class="btn ghost" aria-expanded="false" aria-controls="deskQuickPanel91">Respostas rápidas</button>
+                <button type="button" class="btn ghost" aria-expanded="false" aria-controls="deskMediaPanel91">Anexar arquivo</button>
+                <button id="bussiDeskRecord91" class="btn ghost" type="button" hidden>Gravar áudio</button>
+                <button type="button" class="btn ghost" aria-expanded="false" aria-controls="deskModelsPanel91">Modelos aprovados</button>
+              </div>
+              <div id="deskEmojiPanel91" class="bussi-desk-actionpanel" aria-label="Escolher emoji" hidden>
+                <button class="btn ghost" type="button" data-desk-emoji="😊" aria-label="Sorriso">😊</button>
+                <button class="btn ghost" type="button" data-desk-emoji="👍" aria-label="Positivo">👍</button>
+                <button class="btn ghost" type="button" data-desk-emoji="✅" aria-label="Confirmado">✅</button>
+                <button class="btn ghost" type="button" data-desk-emoji="🙏" aria-label="Obrigado">🙏</button>
+              </div>
+              <div id="deskQuickPanel91" class="bussi-desk-actionpanel" hidden>
+                <button type="button" class="btn ghost" data-quick-model91="blackatendente">Transferir para um atendente</button>
+                <button type="button" class="btn ghost" data-quick-model91="blackconfirmapag">Confirmamos o seu pagamento</button>
+              </div>
+              <div id="deskMediaPanel91" class="bussi-desk-actionpanel" hidden><label>Anexo ou áudio (até 4 MB) <input id="bussiDeskFile91" type="file" accept="image/jpeg,image/png,application/pdf,video/mp4,audio/mpeg,audio/mp4,audio/aac,audio/amr,audio/ogg"></label>
+                <button id="bussiDeskSendFile91" class="btn primary" type="button">Enviar anexo</button>
+              </div>
+              <div id="deskModelsPanel91" class="bussi-desk-actionpanel" hidden><button id="bussiDeskLoadModels91" class="btn ghost" type="button">Atualizar modelos</button>
+                <select id="bussiDeskModels91" hidden aria-label="Modelo"><option value=""></option></select>
+                <div id="deskModelButtons91" class="bussi-desk-model-buttons" role="group" aria-label="Modelos disponíveis"></div>
+                <p id="deskModelPreview91" style="white-space:pre-wrap;flex-basis:100%;margin:0"></p>
+                <div class="toolbar" id="deskModelFields91"></div>
+                <button id="deskModelOffer91" class="btn ghost" type="button" hidden>Abrir oferta de janeiro</button>
+                <button id="bussiDeskSendModel91" class="btn ghost" type="button">Enviar modelo</button></div>
+              <p id="bussiDeskToolsStatus91" role="status"></p>
+            </div>
             <form id="bussiDeskComposer" class="bussi-desk-composer">
+              <div id="deskReply91" class="bussi-desk-message-context" hidden>
+                <div><strong>Respondendo a</strong><p id="deskReplyText91"></p></div>
+                <button id="deskReplyCancel91" class="btn ghost" type="button">Cancelar</button>
+              </div>
+              <div id="deskEdit91" class="bussi-desk-message-context" hidden>
+                <label for="deskEditText91">Editar no histórico do BUSSI</label>
+                <textarea id="deskEditText91" rows="2" maxlength="4096"></textarea>
+                <button id="deskEditSave91" class="btn primary" type="button">Salvar edição</button>
+                <button id="deskEditCancel91" class="btn ghost" type="button">Cancelar</button>
+              </div>
               <label for="bussiDeskText">Mensagem</label>
               <div class="bussi-desk-compose-row">
-                <textarea id="bussiDeskText" rows="2" maxlength="4096" placeholder="Escreva uma resposta" disabled></textarea>
+                <textarea id="bussiDeskText" rows="1" maxlength="4096" placeholder="Escreva uma resposta" disabled></textarea>
                 <button class="btn primary" type="submit" id="bussiDeskSend" disabled>Enviar</button>
               </div>
               <p id="bussiDeskStatus" role="status"></p>
@@ -322,6 +534,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
           </section>
         </div>
       </div>
+      <nav id="bussiV11Nav" aria-label="Atendimento" hidden>
+        <button type="button" id="bussiV11Conversations">Conversas</button>
+        <button type="button" id="bussiV11Import">Importar</button>
+        <button type="button" id="bussiV11Refresh">Atualizar</button>
+        <button type="button" id="bussiV11SignOut">Sair</button>
+      </nav>
     </section>
 
     <section class="view" id="campaigns">
@@ -367,7 +585,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <details class="bussi-campaign-settings"><summary>Configuração e testes da campanha</summary>
           <div class="bussi-campaign-controls">
             <section class="bussi-campaign-send" aria-labelledby="bussiCampaignSendTitle">
-              <h3 id="bussiCampaignSendTitle">Modelo Black Friday</h3>
+              <h3 id="bussiCampaignSendTitle">Modelo de janeiro</h3>
               <div class="field">
                 <label for="blackFridayRecipient">Cliente</label>
                 <select id="blackFridayRecipient"><option value="">Selecione um cliente</option></select>
@@ -443,7 +661,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <div class="field"><label>Desconto (%)</label><input id="chargeDiscount" type="number" min="50" max="50" step="1" value="50" readonly title="O BUSSI está configurado com desconto de 50% para esta fatura"></div>
           <div class="field"><label>Valor a ser pago</label><input id="chargeFinal" readonly></div>
           <div class="field"><label for="chargeDesc">Descrição da fatura</label><select id="chargeDesc" aria-label="Descrição da fatura">
-            <option value="Black Friday 50% OFF - Referente a Competência: Dezembro">Black Friday 50% OFF - Referente a Competência: Dezembro</option>
             <option value="Black Friday 50% OFF - Referente a Competência: Janeiro">Black Friday 50% OFF - Referente a Competência: Janeiro</option>
           </select></div>
           <div class="field"><label>Vencimento (automático — dia seguinte)</label><input id="chargeDue" type="date" readonly title="O link vence ao final do dia seguinte"></div>
@@ -616,6 +833,8 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.quer
 function openModal(id){$(id).classList.add('open')}function closeModal(id){$(id).classList.remove('open')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
 $('newClient').onclick=()=>{editClientIndex=-1;$('clientModalTitle').textContent='Novo cliente';['cName','cContract','cPhone','cDocument','cEmail','cOriginal','cFinal'].forEach(x=>$(x).value='');$('cEmail').value='sac@consigbeneficio.com.br';openModal('clientModal')};
 function onlyDigits(v){return String(v||'').replace(/\D/g,'')}
+function clientNovusPhone(value){const raw=onlyDigits(value);return /^\d{10,11}$/.test(raw)?'55'+raw:raw}
+function queueNovusClient(client,previous){window.dispatchEvent(new CustomEvent('bussi:client-saved',{detail:{client,previous}}))}
 function seededFake(c){return (/^Cliente Teste (0[1-9]|1[0-9]|20)$/.test(String(c?.name||'')) && /^TESTE-00(0[1-9]|1[0-9]|20)$/.test(String(c?.contract||'')) && onlyDigits(c?.phone).startsWith('0090000')) || (c?.name==='Test'&&c?.contract==='1111'&&c?.phone==='1111111')}
 function checkClient(c, existingIndex=-1){
  const n=String(c.name||'').trim(), contract=String(c.contract||'').trim(), phone=onlyDigits(c.phone), doc=onlyDigits(c.document), email=String(c.email||'').trim();
@@ -627,6 +846,7 @@ function checkClient(c, existingIndex=-1){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return 'Informe um e-mail válido.';
  if(!(Number.isFinite(c.original)&&c.original>0&&c.original<=9999999.99&&Number.isFinite(c.final)&&c.final>0&&c.final<=c.original))return 'Confira os valores originais e com desconto.';
  if(Math.abs(c.final-Math.ceil(Math.round(c.original*100)/2)/100)>.011)return 'Esta emissão exige 50% de desconto. Confira o valor final.';
+ if(clients.some((other,i)=>i!==existingIndex&&clientNovusPhone(other.phone)===clientNovusPhone(phone)))return 'Telefone já cadastrado em outro cliente.';
  if(clients.some((other,i)=>i!==existingIndex&&(String(other.contract||'').trim().toLowerCase()===contract.toLowerCase() || (onlyDigits(other.document)===doc&&doc.length>0))))return 'Contrato ou CPF/CNPJ já cadastrado; use Editar.';
  return '';
 }
@@ -634,8 +854,9 @@ const cleanedClients=clients.filter(c=>!seededFake(c));if(cleanedClients.length!
 $('saveClient').onclick=()=>{
  const c={name:$('cName').value.trim(),contract:$('cContract').value.trim(),phone:$('cPhone').value.trim(),document:onlyDigits($('cDocument').value),email:$('cEmail').value.trim().toLowerCase(),original:parseMoney($('cOriginal').value),final:parseMoney($('cFinal').value)};
  const problem=checkClient(c,editClientIndex);if(problem)return alert(problem);
+ const previous=clients[editClientIndex];
  if(editClientIndex>=0)clients[editClientIndex]=c;else clients.push(c);
- save(K.clients,clients);closeModal('clientModal');renderAll();
+ save(K.clients,clients);queueNovusClient(c,previous);closeModal('clientModal');renderAll();
 };
 function editClient(i){editClientIndex=i;const c=clients[i];$('clientModalTitle').textContent='Editar cliente';$('cName').value=c.name;$('cContract').value=c.contract;$('cPhone').value=c.phone;$('cDocument').value=c.document||'';$('cEmail').value=c.email||'sac@consigbeneficio.com.br';$('cOriginal').value=fmtInput(c.original);$('cFinal').value=fmtInput(c.final);openModal('clientModal')}
 function delClient(i){const c=clients[i];if(!c)return;if(!confirm('Excluir o cadastro de '+c.name+' do CRM?\n\nAs faturas, comprovantes e registros financeiros já emitidos serão preservados.'))return;clients.splice(i,1);save(K.clients,clients);renderAll()}
@@ -655,14 +876,17 @@ $('importFile').onchange=async e=>{
   const ws=wb.Sheets[wb.SheetNames[0]];if(!ws)throw Error('Planilha sem aba de clientes.');
   const rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:true});
   if(rows.length>5000)throw Error('Importe no máximo 5.000 clientes por planilha.');
-  let added=0,skipped=0;const reasons=[];
+  let added=0,updated=0,skipped=0;const reasons=[],changes=[];
   for(const [i,r] of rows.entries()){
    const c={name:String(r['Nome completo']||r.Nome||r.nome||'').trim(),contract:String(r.Contrato||r.contrato||'').trim(),phone:String(r.Telefone||r.telefone||'').trim(),document:onlyDigits(r['CPF/CNPJ']||r.CPF||r.CNPJ||r.document||''),email:String(r['E-mail']||r.Email||r.email||'').trim().toLowerCase(),original:parseMoney(r['Valor original']??r.original??0),final:parseMoney(r['Valor com 50% de desconto']??r['Valor com desconto']??r.final??0)};
-   const problem=checkClient(c);if(problem){skipped++;if(reasons.length<5)reasons.push('Linha '+(i+2)+': '+problem);continue;}
-   clients.push(c);added++;
+   const existing=clients.findIndex(other=>String(other.contract||'').trim().toLowerCase()===c.contract.toLowerCase() && onlyDigits(other.document)===c.document);
+   const problem=checkClient(c,existing);if(problem){skipped++;if(reasons.length<5)reasons.push('Linha '+(i+2)+': '+problem);continue;}
+   changes.push({client:c,previous:clients[existing]});
+   if(existing>=0){clients[existing]=c;updated++;}else{clients.push(c);added++;}
   }
-  if(added)save(K.clients,clients);renderAll();
-  alert(added+' cliente(s) verdadeiro(s) importado(s). '+skipped+' linha(s) ignorada(s).'+(reasons.length?'\n'+reasons.join('\n'):''));
+  if(changes.length){save(K.clients,clients);changes.forEach(({client,previous})=>queueNovusClient(client,previous));}
+  renderAll();
+  alert(added+' cliente(s) novo(s), '+updated+' atualizado(s). '+skipped+' linha(s) ignorada(s).'+(reasons.length?'\n'+reasons.join('\n'):''));
  }catch(err){alert('Falha na importação: '+err.message)}
  finally{e.target.value=''}
 };
@@ -895,7 +1119,7 @@ function restoreChargeDraft(){
  }catch{}
 }
 for(const id of ['chargeClient','chargeClientSearch','chargeOriginal','chargeDiscount','chargeDesc','chargeDue']){
- $(id).addEventListener('input',saveChargeDraft);$(id).addEventListener('change',saveChargeDraft)
+ $(id).addEventListener('input',saveChargeDraft);$(id).addEventListener('change',()=>{saveChargeDraft();if(id==='chargeDesc')window.dispatchEvent(new Event('bussi:datachange'))})
 }
 const settingFields={pixType:'pixType',pixKey:'pixKey',pixName:'pixName',pixCity:'pixCity',pixTxid:'pixTxid',pixDesc:'pixDesc',trackingEndpoint:'trackingEndpoint',trackingEndpoint2:'trackingEndpoint',metaPhoneId:'metaPhoneId',metaWabaId:'metaWabaId',trackingEnv:'trackingEnv',paymentProvider:'paymentProvider',paymentWebhook:'paymentWebhook',paymentStatusEndpoint:'paymentStatusEndpoint',authEmail:'authEmail',authResetEndpoint:'authResetEndpoint'};
 for(const [id,key] of Object.entries(settingFields)){
@@ -1035,8 +1259,8 @@ window.addEventListener('hashchange',abrirAbaFaturas);abrirAbaFaturas();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.94.1/dist/umd/supabase.min.js"></script>
 <script src="bussi-client-stages.js?v=20261123-whatsapp-area"></script>
-<script src="bussi-desk.js?v=20261124-novus-consulta"></script>
-<script src="bussi-nitro.js?v=20261124-comprovante-pay"></script>
-<script src="bussi-preview.js?v=20261123-campanhas-teste" defer></script>
+<script src="bussi-desk.js?v=20261203-consig-11"></script>
+<script src="bussi-nitro.js?v=20261203-v11-app"></script>
+<script src="bussi-preview.js?v=20261130-competencia-janeiro" defer></script>
 </body>
 </html>
