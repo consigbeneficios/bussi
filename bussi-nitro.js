@@ -602,7 +602,7 @@
     fillCampaignRecipients();
     void loadWhatsAppFlow();
   });
-  function showLogin(){document.documentElement.classList.remove("bussi-v11");$("bussiV11Nav").hidden=true;jwt=null;factor=null;$("nitroLoginForm").hidden=false;$("nitroVerifyForm").hidden=true;$("nitroWorkspace").hidden=true;$("nitroLogout").hidden=true;$("generateCharge").disabled=true;$("printInvoice").disabled=true;resetRequest();if(typeof showAuth==="function")showAuth();}
+  function showLogin(){const mobile=$("bussiMobileOriginal"); if(mobile?.hasAttribute("src"))mobile.removeAttribute("src"); document.documentElement.classList.remove("v11-importing");document.documentElement.classList.remove("bussi-v11");$("bussiV11Nav").hidden=true;jwt=null;factor=null;$("nitroLoginForm").hidden=false;$("nitroVerifyForm").hidden=true;$("nitroWorkspace").hidden=true;$("nitroLogout").hidden=true;$("generateCharge").disabled=true;$("printInvoice").disabled=true;resetRequest();if(typeof showAuth==="function")showAuth();}
   async function handle(action){
     if(busy)return;
     busy=true;
@@ -621,6 +621,9 @@
     if (!app11) await window.BussiClientStages?.refreshFixtures();
     if (app11 && deskProvider) {
       document.documentElement.classList.add("bussi-v11");
+      const mobile = $("bussiMobileOriginal");
+      if (!mobile.hasAttribute("src")) mobile.src = mobile.dataset.src;
+      $("bussiMobileReturn").onclick = () => document.documentElement.classList.remove("v11-importing");
       $("bussiV11Nav").hidden = false;
       deskProvider.value = "meta11";
       deskProvider.dispatchEvent(new Event("change"));
